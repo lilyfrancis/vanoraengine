@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing | Lilian Consult — Revenue Infrastructure That Pays For Itself</title>
+<title>Pricing | Vanora Partners Engine — Revenue Infrastructure That Pays For Itself</title>
 <meta name="description" content="Three transparent tiers for B2B revenue infrastructure. From a one-time $2,497 Revenue Sprint to dedicated $2,497/mo Growth plans. All 15 tools included. No retainer lock-in. 100 leads in 90 days guaranteed.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 :root {
-  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
-  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --vanora-navy:#0B1437; --navy-900:#0A0E1A;
+  --vanora-blue:#0066FF; --vanora-cyan:#00D4FF;
   --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
   --info:#6366F1;
   --white:#FFFFFF; --gray-50:#F8FAFC; --gray-100:#F1F5F9; --gray-200:#E2E8F0;
@@ -54,7 +54,7 @@ nav#navbar {
 }
 .logo-mark {
   width:38px; height:38px; border-radius:10px;
-  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan));
+  background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan));
   display:flex; align-items:center; justify-content:center;
   box-shadow:0 4px 14px rgba(0,212,255,0.3);
 }
@@ -69,14 +69,14 @@ nav#navbar {
 }
 .nav-links a::after {
   content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
-  background:var(--lilian-cyan); transition:width 0.25s;
+  background:var(--vanora-cyan); transition:width 0.25s;
 }
 .nav-links a:hover { color:var(--white); }
 .nav-links a:hover::after { width:100%; }
-.nav-links a.active { color:var(--lilian-cyan); }
+.nav-links a.active { color:var(--vanora-cyan); }
 .nav-links a.active::after { width:100%; }
 .nav-cta {
-  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important;
+  background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)) !important;
   color:var(--white) !important; padding:0.6rem 1.2rem !important;
   border-radius:10px; font-weight:600 !important;
   box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:transform 0.2s,box-shadow 0.2s;
@@ -85,7 +85,7 @@ nav#navbar {
 .nav-cta::after { display:none !important; }
 .nav-audit {
   border:1px solid rgba(0,212,255,0.4) !important;
-  color:var(--lilian-cyan) !important;
+  color:var(--vanora-cyan) !important;
   padding:0.55rem 1rem !important; border-radius:10px;
   font-weight:600 !important; font-size:0.86rem !important;
 }
@@ -115,19 +115,19 @@ nav#navbar {
   display:inline-flex; align-items:center; gap:0.5rem;
   padding:0.45rem 1rem; border-radius:100px;
   background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25);
-  color:var(--lilian-cyan); font-size:0.78rem; font-weight:600;
+  color:var(--vanora-cyan); font-size:0.78rem; font-weight:600;
   letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem;
 }
 .eyebrow-dot {
-  width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan);
-  box-shadow:0 0 10px var(--lilian-cyan);
+  width:6px; height:6px; border-radius:50%; background:var(--vanora-cyan);
+  box-shadow:0 0 10px var(--vanora-cyan);
 }
 h1.hero-title {
   font-size:clamp(2.4rem,5.5vw,4.2rem); font-weight:800;
   color:var(--white); line-height:1.05; margin-bottom:1.25rem;
   letter-spacing:-0.025em;
 }
-h1.hero-title span { color:var(--lilian-cyan); }
+h1.hero-title span { color:var(--vanora-cyan); }
 .hero-sub {
   font-size:clamp(1.05rem,1.6vw,1.25rem); color:var(--gray-300);
   max-width:720px; margin:0 auto 2rem; line-height:1.6;
@@ -154,7 +154,7 @@ h1.hero-title span { color:var(--lilian-cyan); }
 }
 .tier-card:hover { transform:translateY(-4px); border-color:rgba(0,212,255,0.25); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
 .tier-card.featured {
-  border:2px solid var(--lilian-cyan);
+  border:2px solid var(--vanora-cyan);
   background:linear-gradient(180deg,rgba(0,102,255,0.08),rgba(0,212,255,0.04));
   box-shadow:0 12px 50px rgba(0,212,255,0.15);
   transform:scale(1.02);
@@ -162,13 +162,13 @@ h1.hero-title span { color:var(--lilian-cyan); }
 @media (max-width:980px) { .tier-card.featured { transform:none; } }
 .featured-badge {
   position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan));
+  background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan));
   color:var(--white); padding:0.4rem 1rem; border-radius:100px;
   font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
   box-shadow:0 6px 18px rgba(0,102,255,0.4);
 }
 .tier-name { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray-400); margin-bottom:0.6rem; }
-.tier-card.featured .tier-name { color:var(--lilian-cyan); }
+.tier-card.featured .tier-name { color:var(--vanora-cyan); }
 .tier-tagline { font-size:1.5rem; font-weight:700; color:var(--white); margin-bottom:1.25rem; line-height:1.25; letter-spacing:-0.01em; }
 
 .tier-price-block { margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.06); }
@@ -194,7 +194,7 @@ h1.hero-title span { color:var(--lilian-cyan); }
   transition:all 0.25s; cursor:pointer; border:none;
 }
 .tier-cta-primary {
-  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan));
+  background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan));
   color:var(--white); box-shadow:0 6px 20px rgba(0,102,255,0.3);
 }
 .tier-cta-primary:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,102,255,0.45); }
@@ -202,12 +202,12 @@ h1.hero-title span { color:var(--lilian-cyan); }
   background:rgba(255,255,255,0.05); color:var(--white);
   border:1px solid rgba(255,255,255,0.15);
 }
-.tier-cta-secondary:hover { background:rgba(255,255,255,0.08); border-color:var(--lilian-cyan); }
+.tier-cta-secondary:hover { background:rgba(255,255,255,0.08); border-color:var(--vanora-cyan); }
 .tier-fineprint { font-size:0.75rem; color:var(--gray-500); margin-top:0.85rem; text-align:center; }
 
 /* ── COMPARISON TABLE ───────────────────────────────── */
 .compare-section { padding:5rem 0; border-top:1px solid rgba(255,255,255,0.05); }
-.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--vanora-cyan); margin-bottom:0.6rem; }
 .section-title { font-size:clamp(2rem,3.5vw,2.75rem); font-weight:800; color:var(--white); line-height:1.15; margin-bottom:1rem; letter-spacing:-0.02em; }
 .section-sub { font-size:1.05rem; color:var(--gray-400); max-width:680px; margin-bottom:2.5rem; line-height:1.55; }
 .compare-table-wrap { background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:20px; overflow:hidden; }
@@ -215,7 +215,7 @@ h1.hero-title span { color:var(--lilian-cyan); }
 .compare-table { width:100%; border-collapse:collapse; min-width:720px; }
 .compare-table th, .compare-table td { padding:1.1rem 1.4rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.05); }
 .compare-table th { background:rgba(0,0,0,0.3); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); }
-.compare-table th.col-featured { color:var(--lilian-cyan); }
+.compare-table th.col-featured { color:var(--vanora-cyan); }
 .compare-table tr:last-child td { border-bottom:none; }
 .compare-table td { font-size:0.92rem; color:var(--gray-300); }
 .compare-table td.feature-name { color:var(--white); font-weight:500; }
@@ -241,7 +241,7 @@ h1.hero-title span { color:var(--lilian-cyan); }
   background:rgba(0,212,255,0.04); border:1px solid rgba(0,212,255,0.15);
   border-radius:18px;
 }
-.tool-stack-title { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:1rem; }
+.tool-stack-title { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--vanora-cyan); margin-bottom:1rem; }
 .tool-stack-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:0.75rem; }
 .tool-pill {
   padding:0.6rem 0.85rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
@@ -257,7 +257,7 @@ h1.hero-title span { color:var(--lilian-cyan); }
 .faq-item { background:rgba(11,20,55,0.55); border:1px solid rgba(255,255,255,0.06); border-radius:14px; overflow:hidden; transition:border-color 0.2s; }
 .faq-item:hover { border-color:rgba(0,212,255,0.2); }
 .faq-q { padding:1.2rem 1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-size:1rem; font-weight:600; color:var(--white); }
-.faq-q::after { content:'+'; font-size:1.6rem; color:var(--lilian-cyan); font-weight:300; transition:transform 0.25s; flex-shrink:0; }
+.faq-q::after { content:'+'; font-size:1.6rem; color:var(--vanora-cyan); font-weight:300; transition:transform 0.25s; flex-shrink:0; }
 .faq-item.open .faq-q::after { transform:rotate(45deg); }
 .faq-a { max-height:0; overflow:hidden; transition:max-height 0.3s ease; padding:0 1.5rem; }
 .faq-item.open .faq-a { max-height:500px; padding:0 1.5rem 1.3rem; }
@@ -278,14 +278,14 @@ h1.hero-title span { color:var(--lilian-cyan); }
   top:-200px; left:50%; transform:translateX(-50%); pointer-events:none;
 }
 .final-cta-card h2 { position:relative; font-size:clamp(2rem,3.5vw,2.75rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
-.final-cta-card h2 span { color:var(--lilian-cyan); }
+.final-cta-card h2 span { color:var(--vanora-cyan); }
 .final-cta-card p { position:relative; font-size:1.05rem; color:var(--gray-300); max-width:560px; margin:0 auto 2rem; line-height:1.6; }
 .final-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
 .btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.75rem; border-radius:12px; font-weight:600; font-size:0.98rem; text-decoration:none; transition:all 0.25s; }
-.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary { background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
 .btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
 .btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
-.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--vanora-cyan); }
 
 /* ── FOOTER ─────────────────────────────────────────── */
 footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
@@ -296,7 +296,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
 .footer-section ul { list-style:none; }
 .footer-section ul li { margin-bottom:0.65rem; }
 .footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
-.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-section a:hover { color:var(--vanora-cyan); }
 .footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
 
 /* ── MOBILE NAV ─────────────────────────────────────── */
@@ -304,7 +304,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
   .menu-toggle { display:block; }
   .nav-links {
     position:fixed; top:0; left:-100%; width:100%; height:100vh;
-    flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem;
+    flex-direction:column; background:var(--vanora-navy); padding:5rem 2rem 2rem;
     transition:left 0.3s; gap:0;
   }
   .nav-links.active { left:0; }
@@ -352,7 +352,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
   transition: background 0.15s, color 0.15s;
 }
 .nav-submenu a::after { display: none !important; }
-.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--vanora-cyan) !important; }
 .nav-submenu a strong { color: var(--white); font-weight: 600; }
 .nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
 .nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
@@ -386,7 +386,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
 
 <!-- Alert bar (matching homepage) -->
 <div class="alert-bar">
-  ⚠️ Free Revenue Audit reveals exactly where your pipeline is leaking — <a href="https://audit.lilianconsult.com">Run Yours Now →</a>
+  ⚠️ Free Revenue Audit reveals exactly where your pipeline is leaking — <a href="https://audit.vanorapartnersengine.com">Run Yours Now →</a>
 </div>
 
 <!-- Nav (matching homepage + new menu items) -->
@@ -440,7 +440,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
           <li class="muted"><span class="feature-x">−</span> <span>Ongoing tool stack access</span></li>
           <li class="muted"><span class="feature-x">−</span> <span>Lead generation guarantee</span></li>
         </ul>
-        <a href="https://calendly.com/lilian-lilianconsult" class="tier-cta tier-cta-secondary">Get Started →</a>
+        <a href="https://calendly.com/lilian-vanorapartnersengine" class="tier-cta tier-cta-secondary">Get Started →</a>
         <div class="tier-fineprint">Delivered in 7 business days</div>
       </div>
 
@@ -460,7 +460,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
         <p class="tier-desc">Our flagship. The complete intent-to-revenue engine deployed and operated for you, with a guarantee.</p>
         <ul class="tier-features">
           <li><span class="feature-check">✓</span> <span><strong>100 qualified leads in 90 days</strong> — guaranteed</span></li>
-          <li><span class="feature-check">✓</span> <span>All 15 enterprise tools included <a href="#tool-stack" style="color:var(--lilian-cyan);text-decoration:underline;font-size:0.84rem;">(see stack)</a></span></li>
+          <li><span class="feature-check">✓</span> <span>All 15 enterprise tools included <a href="#tool-stack" style="color:var(--vanora-cyan);text-decoration:underline;font-size:0.84rem;">(see stack)</a></span></li>
           <li><span class="feature-check">✓</span> <span>500M+ intent signal monitoring</span></li>
           <li><span class="feature-check">✓</span> <span>AI-personalized cold outreach (email + LinkedIn)</span></li>
           <li><span class="feature-check">✓</span> <span>Competitor hijacking campaigns</span></li>
@@ -470,7 +470,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
           <li><span class="feature-check">✓</span> <span>Dedicated revenue strategist + weekly calls</span></li>
           <li><span class="feature-check">✓</span> <span>Email warmup &amp; deliverability management</span></li>
         </ul>
-        <a href="https://calendly.com/lilian-lilianconsult" class="tier-cta tier-cta-primary">Book Strategy Session →</a>
+        <a href="https://calendly.com/lilian-vanorapartnersengine" class="tier-cta tier-cta-primary">Book Strategy Session →</a>
         <div class="tier-fineprint">First leads delivered in 14 days</div>
       </div>
 
@@ -497,14 +497,14 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
           <li><span class="feature-check">✓</span> <span>Quarterly board-ready reports</span></li>
           <li><span class="feature-check">✓</span> <span>Custom KPI &amp; pipeline targets</span></li>
         </ul>
-        <a href="mailto:hello@lilianconsult.com?subject=Enterprise%20Inquiry" class="tier-cta tier-cta-secondary">Contact Sales →</a>
+        <a href="mailto:hello@vanorapartnersengine.com?subject=Enterprise%20Inquiry" class="tier-cta tier-cta-secondary">Contact Sales →</a>
         <div class="tier-fineprint">Custom scoping &amp; quote in 48 hours</div>
       </div>
 
     </div>
 
     <p style="text-align:center; color:var(--gray-500); font-size:0.86rem; max-width:680px; margin:0 auto;">
-      All prices in USD. Local pricing available for Nigeria, UK, and Canada — <a href="mailto:hello@lilianconsult.com" style="color:var(--lilian-cyan);">contact us</a>.
+      All prices in USD. Local pricing available for Nigeria, UK, and Canada — <a href="mailto:hello@vanorapartnersengine.com" style="color:var(--vanora-cyan);">contact us</a>.
       Sprint and Growth available on month-to-month terms. No long contracts, no setup hassles.
     </p>
   </div>
@@ -555,7 +555,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
 <section class="objection-section" id="tool-stack">
   <div class="container">
     <div class="section-eyebrow">Common Questions, Answered Honestly</div>
-    <h2 class="section-title">Yes, There Are A Lot of Tools. Here's <span style="color:var(--lilian-cyan);">Why That's a Feature</span>, Not a Bug.</h2>
+    <h2 class="section-title">Yes, There Are A Lot of Tools. Here's <span style="color:var(--vanora-cyan);">Why That's a Feature</span>, Not a Bug.</h2>
 
     <div class="objection-grid">
       <div class="objection-card">
@@ -622,9 +622,9 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
 
       <div class="faq-item"><button class="faq-q">What size companies do you work with?</button><div class="faq-a"><p>Our sweet spot is <strong>Series A–C B2B SaaS, FinTech, and tech services companies</strong> with 20–200 employees and $5M–$50M ARR. We've taken companies from $5M to $80M ARR. Below that range, the Sprint is usually a better fit. Above $50M ARR, the Enterprise tier is where we deliver the most leverage.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">Do you have local pricing for Nigeria / Africa?</button><div class="faq-a"><p>Yes. We offer Naira-denominated pricing at approximately 30–40% lower than USD rates for companies headquartered in Nigeria, with local invoicing and bank transfers. Email <a href="mailto:hello@lilianconsult.com" style="color:var(--lilian-cyan);">hello@lilianconsult.com</a> with subject "Nigeria Pricing" for a custom quote.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do you have local pricing for Nigeria / Africa?</button><div class="faq-a"><p>Yes. We offer Naira-denominated pricing at approximately 30–40% lower than USD rates for companies headquartered in Nigeria, with local invoicing and bank transfers. Email <a href="mailto:hello@vanorapartnersengine.com" style="color:var(--vanora-cyan);">hello@vanorapartnersengine.com</a> with subject "Nigeria Pricing" for a custom quote.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">What if I just want the audit, not the engine?</button><div class="faq-a"><p>That's exactly what Sprint is for. $2,497 one-time, no commitment, full deliverables in 7 business days. Many of our best Growth clients started with Sprint to validate the methodology before scaling up.</p><p>Or, if you want a free starting point, run our <a href="https://audit.lilianconsult.com" style="color:var(--lilian-cyan);">free Revenue Audit</a> first — it'll give you a Blueprint of leaks in under 60 seconds.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What if I just want the audit, not the engine?</button><div class="faq-a"><p>That's exactly what Sprint is for. $2,497 one-time, no commitment, full deliverables in 7 business days. Many of our best Growth clients started with Sprint to validate the methodology before scaling up.</p><p>Or, if you want a free starting point, run our <a href="https://audit.vanorapartnersengine.com" style="color:var(--vanora-cyan);">free Revenue Audit</a> first — it'll give you a Blueprint of leaks in under 60 seconds.</p></div></div>
 
     </div>
   </div>
@@ -637,8 +637,8 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
       <h2>Still Deciding? <span>Start Free.</span></h2>
       <p>Run our free 60-second Revenue Audit. See your exact leaks. No card, no commitment. If the findings hit home, we'll talk pricing.</p>
       <div class="final-cta-buttons">
-        <a href="https://audit.lilianconsult.com" class="btn-primary">🔍 Run Free Audit Now →</a>
-        <a href="https://calendly.com/lilian-lilianconsult" class="btn-secondary">Book 15-Min Strategy Call</a>
+        <a href="https://audit.vanorapartnersengine.com" class="btn-primary">🔍 Run Free Audit Now →</a>
+        <a href="https://calendly.com/lilian-vanorapartnersengine" class="btn-secondary">Book 15-Min Strategy Call</a>
       </div>
     </div>
   </div>
