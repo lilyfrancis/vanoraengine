@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">
+  <url><loc>https://vanorapartners.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vanorapartners.com/revenue-engine</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://vanorapartners.com/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vanorapartners.com/services.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vanorapartners.com/pricing.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vanorapartners.com/case-studies.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://vanorapartners.com/insights.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://vanorapartners.com/glossary.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://vanorapartners.com/calculator.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://vanorapartners.com/roi-calculator.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://vanorapartners.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

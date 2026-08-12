@@ -1,0 +1,4 @@
+# Netlify redirect rules for vanorapartners.com
+# Misspelled URL permanently redirected to the correct Revenue Engine page.
+/revinue-engine            /revenue-engine/            301
+/revinue-engine/*          /revenue-engine/            301

@@ -1,0 +1,7 @@
+# Apache redirect rules for vanorapartners.com
+# Misspelled URL permanently redirected to the correct Revenue Engine page.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^revinue-engine/?$ /revenue-engine/ [R=301,L]
+RewriteRule ^revinue-engine/(.*)$ /revenue-engine/ [R=301,L]
+</IfModule>
