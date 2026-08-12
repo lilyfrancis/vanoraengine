@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Lilian Consult — 20 Revenue Infrastructure Capabilities</title>
+<meta name="description" content="20 productized services across Revenue Intelligence, AI Outreach, Ads & Media, Automation, and Strategy. Engineered to convert intent into closed pipeline.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
+  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
+  --info:#6366F1; --violet:#7c3aed; --orange:#F97316; --pink:#EC4899;
+  --white:#FFFFFF; --gray-200:#E2E8F0; --gray-300:#CBD5E1; --gray-400:#94A3B8;
+  --gray-500:#64748B; --gray-600:#475569; --gray-700:#334155; --gray-800:#1E293B;
+}
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--navy-900); color:var(--gray-200); line-height:1.6; font-size:16px; }
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+
+/* ── ALERT + NAV ─────────────────── */
+.alert-bar { background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%); color:var(--white); text-align:center; padding:0.5rem 1rem; font-size:0.875rem; font-weight:500; position:relative; z-index:101; }
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
+.nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links a { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links a:hover { color:var(--white); } .nav-links a:hover::after { width:100%; }
+.nav-links a.active { color:var(--lilian-cyan); } .nav-links a.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); }
+.nav-cta::after { display:none !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit:hover { background:rgba(0,212,255,0.08); } .nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* ── HERO WITH BG IMAGE ───────────────────────────── */
+.hero {
+  position:relative; padding:6rem 0 4rem; overflow:hidden;
+  background:
+    linear-gradient(135deg, rgba(11,20,55,0.92) 0%, rgba(10,14,26,0.85) 60%, rgba(0,102,255,0.4) 100%),
+    url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1920&q=80') center/cover no-repeat;
+}
+.hero::before {
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:0.5;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.08) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%);
+}
+.hero::after {
+  content:''; position:absolute; bottom:-1px; left:0; right:0; height:120px;
+  background:linear-gradient(180deg,transparent,var(--navy-900));
+  pointer-events:none; z-index:1;
+}
+.hero-inner { position:relative; z-index:2; text-align:center; max-width:880px; margin:0 auto; }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.12); border:1px solid rgba(0,212,255,0.3); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem; backdrop-filter:blur(10px); }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1 { font-size:clamp(2.4rem,5.5vw,4.4rem); font-weight:800; color:var(--white); line-height:1.05; margin-bottom:1.25rem; letter-spacing:-0.025em; text-shadow:0 4px 24px rgba(0,0,0,0.4); }
+h1 span { background:linear-gradient(135deg,var(--lilian-cyan),#7DD3FC); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-sub { font-size:clamp(1.05rem,1.7vw,1.3rem); color:var(--gray-200); line-height:1.6; margin-bottom:2.5rem; max-width:760px; margin-left:auto; margin-right:auto; text-shadow:0 2px 12px rgba(0,0,0,0.4); }
+
+/* Hero stats */
+.hero-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; max-width:780px; margin:0 auto; }
+@media (max-width:680px) { .hero-stats { grid-template-columns:repeat(2,1fr); } }
+.hero-stat-card { padding:1.25rem 1rem; background:rgba(11,20,55,0.55); backdrop-filter:blur(20px); border:1px solid rgba(0,212,255,0.2); border-radius:16px; text-align:center; }
+.hero-stat-num { font-size:1.6rem; font-weight:800; color:var(--lilian-cyan); line-height:1; margin-bottom:0.35rem; letter-spacing:-0.02em; }
+.hero-stat-label { font-size:0.78rem; color:var(--gray-300); }
+
+/* ── CATEGORY NAV (sticky pills) ──────────────────── */
+.cat-nav { position:sticky; top:71px; z-index:50; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.06); padding:1rem 0; }
+.cat-nav-inner { display:flex; gap:0.6rem; overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none; padding-bottom:0.25rem; }
+.cat-nav-inner::-webkit-scrollbar { display:none; }
+.cat-pill { flex-shrink:0; padding:0.55rem 1.1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:100px; color:var(--gray-300); text-decoration:none; font-size:0.86rem; font-weight:500; transition:all 0.2s; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; }
+.cat-pill:hover { background:rgba(0,212,255,0.08); color:var(--white); border-color:rgba(0,212,255,0.25); }
+.cat-pill.active { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-color:transparent; box-shadow:0 4px 14px rgba(0,102,255,0.3); }
+
+/* ── CATEGORY GROUPS ──────────────────────────────── */
+.cat-group { padding:4rem 0 2rem; scroll-margin-top:140px; }
+.cat-header { display:flex; align-items:center; gap:1rem; margin-bottom:0.4rem; }
+.cat-icon-box { width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+.cat-icon-box.intel { background:linear-gradient(135deg,rgba(0,102,255,0.2),rgba(0,212,255,0.1)); border:1px solid rgba(0,212,255,0.3); }
+.cat-icon-box.outreach { background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(167,139,250,0.1)); border:1px solid rgba(124,58,237,0.3); }
+.cat-icon-box.ads { background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(245,158,11,0.1)); border:1px solid rgba(249,115,22,0.3); }
+.cat-icon-box.auto { background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(52,211,153,0.1)); border:1px solid rgba(16,185,129,0.3); }
+.cat-icon-box.strategy { background:linear-gradient(135deg,rgba(236,72,153,0.2),rgba(244,114,182,0.1)); border:1px solid rgba(236,72,153,0.3); }
+.cat-title { font-size:clamp(1.5rem,2.6vw,2rem); font-weight:800; color:var(--white); line-height:1.15; letter-spacing:-0.02em; }
+.cat-tagline { color:var(--gray-400); font-size:0.95rem; margin-bottom:2rem; padding-left:70px; }
+.cat-tagline strong { color:var(--white); font-weight:600; }
+
+/* Service cards grid */
+.svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+.svc-card { background:rgba(11,20,55,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:1.75rem; display:flex; flex-direction:column; gap:0.95rem; position:relative; transition:all 0.3s; overflow:hidden; }
+.svc-card:hover { transform:translateY(-4px); border-color:rgba(0,212,255,0.25); box-shadow:0 16px 50px rgba(0,0,0,0.35); }
+.svc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.svc-card.cat-intel::before { background:linear-gradient(90deg,var(--lilian-blue),var(--lilian-cyan)); }
+.svc-card.cat-outreach::before { background:linear-gradient(90deg,var(--violet),#A78BFA); }
+.svc-card.cat-ads::before { background:linear-gradient(90deg,var(--orange),var(--warning)); }
+.svc-card.cat-auto::before { background:linear-gradient(90deg,var(--success),#34D399); }
+.svc-card.cat-strategy::before { background:linear-gradient(90deg,var(--pink),#F472B6); }
+
+.svc-card-top { display:flex; align-items:flex-start; gap:0.85rem; }
+.svc-icon { width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+.svc-icon.cat-intel { background:rgba(0,212,255,0.12); border:1px solid rgba(0,212,255,0.2); }
+.svc-icon.cat-outreach { background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.2); }
+.svc-icon.cat-ads { background:rgba(249,115,22,0.12); border:1px solid rgba(249,115,22,0.2); }
+.svc-icon.cat-auto { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.2); }
+.svc-icon.cat-strategy { background:rgba(236,72,153,0.12); border:1px solid rgba(236,72,153,0.2); }
+
+.svc-title { font-size:1.05rem; font-weight:700; color:var(--white); line-height:1.3; letter-spacing:-0.01em; margin-bottom:0.4rem; }
+.svc-tags { display:flex; flex-wrap:wrap; gap:0.35rem; }
+.svc-tag { padding:0.2rem 0.55rem; border-radius:100px; font-size:0.65rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; }
+.tag-core { background:rgba(0,212,255,0.12); color:var(--lilian-cyan); border:1px solid rgba(0,212,255,0.2); }
+.tag-ai { background:rgba(124,58,237,0.12); color:#A78BFA; border:1px solid rgba(124,58,237,0.2); }
+.tag-premium { background:rgba(245,158,11,0.12); color:var(--warning); border:1px solid rgba(245,158,11,0.2); }
+.tag-new { background:rgba(16,185,129,0.12); color:var(--success); border:1px solid rgba(16,185,129,0.2); }
+.tag-unique { background:rgba(236,72,153,0.12); color:#F472B6; border:1px solid rgba(236,72,153,0.2); }
+
+.svc-desc { font-size:0.9rem; color:var(--gray-300); line-height:1.6; flex:1; }
+
+.svc-results { display:flex; flex-direction:column; gap:0.4rem; padding:0.85rem; background:rgba(0,0,0,0.2); border-radius:10px; border:1px solid rgba(255,255,255,0.04); }
+.svc-result { display:flex; align-items:center; gap:0.5rem; font-size:0.78rem; color:var(--gray-300); }
+.svc-result-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.dot-green { background:var(--success); box-shadow:0 0 6px rgba(16,185,129,0.5); }
+.dot-blue { background:var(--lilian-cyan); box-shadow:0 0 6px rgba(0,212,255,0.5); }
+.dot-purple { background:#A78BFA; box-shadow:0 0 6px rgba(124,58,237,0.5); }
+
+.svc-cta { width:100%; padding:0.85rem; background:rgba(0,212,255,0.06); border:1px solid rgba(0,212,255,0.2); border-radius:10px; color:var(--lilian-cyan); font-weight:600; font-size:0.88rem; cursor:pointer; transition:all 0.2s; font-family:inherit; }
+.svc-cta:hover { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-color:transparent; box-shadow:0 6px 20px rgba(0,102,255,0.3); transform:translateY(-1px); }
+.svc-cta.primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-color:transparent; box-shadow:0 4px 14px rgba(0,102,255,0.25); }
+.svc-cta.primary:hover { box-shadow:0 10px 28px rgba(0,102,255,0.45); }
+
+/* ── MODAL OVERLAY ────────────────────────────────── */
+.modal-overlay { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); display:flex; align-items:flex-start; justify-content:center; padding:2rem 1.5rem; opacity:0; visibility:hidden; transition:opacity 0.25s, visibility 0.25s; overflow-y:auto; }
+.modal-overlay.active { opacity:1; visibility:visible; }
+.modal { background:linear-gradient(180deg,rgba(11,20,55,0.98),rgba(10,14,26,0.98)); border:1px solid rgba(0,212,255,0.2); border-radius:24px; padding:2.5rem; max-width:600px; width:100%; position:relative; box-shadow:0 30px 80px rgba(0,0,0,0.5); transform:translateY(-20px); transition:transform 0.3s ease; margin:auto; }
+.modal-overlay.active .modal { transform:translateY(0); }
+.modal-close { position:absolute; top:1.25rem; right:1.25rem; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:var(--white); cursor:pointer; font-size:1.2rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.modal-close:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); transform:rotate(90deg); }
+.modal-eyebrow { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.85rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); color:var(--lilian-cyan); font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1rem; }
+.modal h2 { font-size:1.6rem; font-weight:800; color:var(--white); line-height:1.2; margin-bottom:0.6rem; letter-spacing:-0.02em; padding-right:2.5rem; }
+.modal-sub { font-size:0.94rem; color:var(--gray-400); margin-bottom:1.75rem; line-height:1.55; }
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.85rem; }
+@media (max-width:520px) { .form-row { grid-template-columns:1fr; } }
+.form-field { margin-bottom:0.85rem; }
+.form-label { display:block; font-size:0.78rem; font-weight:600; color:var(--gray-300); margin-bottom:0.4rem; letter-spacing:0.02em; }
+.form-label .req { color:var(--lilian-cyan); }
+.form-input, .form-select, .form-textarea { width:100%; padding:0.75rem 0.95rem; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); border-radius:10px; color:var(--white); font-size:0.92rem; font-family:inherit; transition:all 0.2s; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline:none; border-color:var(--lilian-cyan); background:rgba(0,212,255,0.04); box-shadow:0 0 0 3px rgba(0,212,255,0.12); }
+.form-input::placeholder, .form-textarea::placeholder { color:var(--gray-500); }
+.form-textarea { resize:vertical; min-height:110px; font-family:inherit; line-height:1.55; }
+.form-select { cursor:pointer; appearance:none; background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%2300D4FF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem; }
+.form-select option { background:var(--lilian-navy); color:var(--white); }
+.form-submit { width:100%; padding:1rem; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border:none; border-radius:12px; font-weight:700; font-size:0.98rem; cursor:pointer; transition:all 0.25s; box-shadow:0 6px 20px rgba(0,102,255,0.3); margin-top:0.5rem; font-family:inherit; }
+.form-submit:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,102,255,0.45); }
+.form-submit:disabled { opacity:0.6; cursor:wait; }
+.form-fineprint { font-size:0.76rem; color:var(--gray-500); text-align:center; margin-top:0.85rem; line-height:1.5; }
+
+.form-success { display:none; text-align:center; padding:1rem 0; }
+.form-success.active { display:block; }
+.form-success-icon { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--success),#34D399); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; font-size:1.8rem; box-shadow:0 6px 20px rgba(16,185,129,0.3); }
+.form-success h3 { font-size:1.4rem; color:var(--white); margin-bottom:0.5rem; }
+.form-success p { font-size:0.95rem; color:var(--gray-300); margin-bottom:1.25rem; }
+.form-success button { padding:0.75rem 1.5rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:var(--white); border-radius:10px; font-weight:600; cursor:pointer; transition:all 0.2s; font-family:inherit; }
+.form-success button:hover { background:rgba(255,255,255,0.1); }
+
+/* ── BOTTOM CTA ───────────────────────────────────── */
+.bottom-cta { padding:5rem 0; }
+.bottom-cta-card { background:linear-gradient(135deg,rgba(0,102,255,0.1),rgba(0,212,255,0.05)); border:1px solid rgba(0,212,255,0.18); border-radius:28px; padding:4rem 3rem; text-align:center; position:relative; overflow:hidden; }
+.bottom-cta-card::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,255,0.1),transparent); top:-200px; left:50%; transform:translateX(-50%); pointer-events:none; }
+.bottom-cta-card h2 { position:relative; font-size:clamp(1.8rem,3.2vw,2.6rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.bottom-cta-card h2 span { color:var(--lilian-cyan); }
+.bottom-cta-card p { position:relative; font-size:1.05rem; color:var(--gray-300); max-width:560px; margin:0 auto 2rem; line-height:1.6; }
+.bottom-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.75rem; border-radius:12px; font-weight:600; font-size:0.98rem; text-decoration:none; transition:all 0.25s; cursor:pointer; border:none; font-family:inherit; }
+.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+
+/* Footer */
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
+
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+/* Hover on desktop */
+@media (min-width: 981px) {
+  .nav-dropdown:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.5rem; }
+}
+
+/* Click-open (mobile + fallback) */
+.nav-dropdown.open > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Mobile */
+@media (max-width: 980px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-submenu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: rgba(0, 0, 0, 0.25); border: none; box-shadow: none;
+    margin-top: 0.5rem; padding: 0.25rem 0 0.25rem 1rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-dropdown.open > .nav-submenu { max-height: 800px; padding: 0.5rem 0 0.5rem 1rem; }
+  .nav-submenu a { padding: 0.55rem 0.5rem !important; font-size: 0.92rem !important; }
+}
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>20 Productized Services · 5 Capability Areas</div>
+    <h1>The Complete <span>Revenue Infrastructure</span> Toolkit</h1>
+    <p class="hero-sub">Twenty engineered services across Intelligence, Outreach, Media, Automation, and Strategy. Pick the ones you need. We deploy them in 14 days. You own the outcome.</p>
+    <div class="hero-stats">
+      <div class="hero-stat-card"><div class="hero-stat-num">20+</div><div class="hero-stat-label">Services</div></div>
+      <div class="hero-stat-card"><div class="hero-stat-num">5</div><div class="hero-stat-label">Categories</div></div>
+      <div class="hero-stat-card"><div class="hero-stat-num">14</div><div class="hero-stat-label">Days to Deploy</div></div>
+      <div class="hero-stat-card"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Outcome-Guaranteed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY NAV PILLS (sticky) -->
+<div class="cat-nav">
+  <div class="container">
+    <div class="cat-nav-inner">
+      <a href="#intel" class="cat-pill" data-cat="intel">🎯 Revenue Intelligence</a>
+      <a href="#outreach" class="cat-pill" data-cat="outreach">🤖 AI Outreach</a>
+      <a href="#ads" class="cat-pill" data-cat="ads">📣 Ads &amp; Media</a>
+      <a href="#auto" class="cat-pill" data-cat="auto">⚡ Automation</a>
+      <a href="#strategy" class="cat-pill" data-cat="strategy">📈 Strategy &amp; Growth</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CATEGORY 1: REVENUE INTELLIGENCE ════════ -->
+<section class="cat-group" id="intel">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-icon-box intel">🎯</div>
+      <h2 class="cat-title">Revenue Intelligence</h2>
+      <a href="/services/revenue-intelligence.html" style="margin-left:auto; padding:0.5rem 1rem; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.25); border-radius:100px; color:var(--lilian-cyan); text-decoration:none; font-size:0.82rem; font-weight:600; transition:all 0.2s; display:inline-flex; align-items:center; gap:0.4rem;">Explore in depth →</a>
+    </div>
+    <p class="cat-tagline"><strong>Find buyers before your competitors do.</strong> Detect, score, and prioritize the right accounts using 500M+ live signals.</p>
+
+    <div class="svc-grid">
+
+      <div class="svc-card cat-intel">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-intel">🎯</div>
+          <div>
+            <div class="svc-title">Intent-Based Lead Generation</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span><span class="svc-tag tag-ai">AI</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Detect companies actively researching your category using 500M+ buyer signals across Bombora, 6sense, ZoomInfo, Apollo, and Google Trends. Reach buyers before competitors know they exist.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 500M+ signals monitored</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> 5 intent data sources</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> 5-10× higher response rate</div>
+        </div>
+        <button class="svc-cta primary" data-cat="intel" data-service="Intent-Based Lead Generation">Start Intercepting Buyers →</button>
+      </div>
+
+      <div class="svc-card cat-intel">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-intel">🔥</div>
+          <div>
+            <div class="svc-title">Competitive Recapture™</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span><span class="svc-tag tag-unique">Proprietary</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Legally intercept competitors' unhappy customers the moment they research alternatives. Real-time monitoring of switch triggers — price hikes, outages, bad reviews — fires recapture campaigns automatically.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 20-40% pipeline from competitors</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Real-time trigger monitoring</div>
+        </div>
+        <button class="svc-cta" data-cat="intel" data-service="Competitive Recapture™">Recapture Lost Revenue →</button>
+      </div>
+
+      <div class="svc-card cat-intel">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-intel">🧱</div>
+          <div>
+            <div class="svc-title">Data Enrichment &amp; AI Lead Scoring</div>
+            <div class="svc-tags"><span class="svc-tag tag-ai">AI-Powered</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Enrich every lead with 75+ data points using Clay, Clearbit, and Apollo. AI scoring models prioritize the hottest buyers so your team only talks to ready-to-close prospects.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 75+ data points per lead</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> AI-ranked priority queue</div>
+        </div>
+        <button class="svc-cta" data-cat="intel" data-service="Data Enrichment & AI Lead Scoring">Enrich Your Pipeline →</button>
+      </div>
+
+      <div class="svc-card cat-intel">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-intel">📊</div>
+          <div>
+            <div class="svc-title">Live Revenue Dashboard</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Real-time visibility into leads, pipeline value, meetings booked, and ROI — refreshed every 24 hours. No more guessing or waiting for monthly reports.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Updated daily</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Full pipeline visibility</div>
+        </div>
+        <button class="svc-cta" data-cat="intel" data-service="Live Revenue Dashboard">See a Demo Dashboard →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CATEGORY 2: AI-POWERED OUTREACH ════════ -->
+<section class="cat-group" id="outreach">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-icon-box outreach">🤖</div>
+      <h2 class="cat-title">AI-Powered Outreach</h2>
+      <a href="/services/ai-outreach.html" style="margin-left:auto; padding:0.5rem 1rem; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.25); border-radius:100px; color:var(--lilian-cyan); text-decoration:none; font-size:0.82rem; font-weight:600; transition:all 0.2s; display:inline-flex; align-items:center; gap:0.4rem;">Explore in depth →</a>
+    </div>
+    <p class="cat-tagline"><strong>Reach 380+ qualified prospects daily — personalized to each one.</strong> Every channel orchestrated by AI, every message hand-crafted-feeling.</p>
+
+    <div class="svc-grid">
+
+      <div class="svc-card cat-outreach">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-outreach">🤖</div>
+          <div>
+            <div class="svc-title">AI-Personalized Email Outreach</div>
+            <div class="svc-tags"><span class="svc-tag tag-ai">AI-Powered</span><span class="svc-tag tag-core">GPT-4</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">GPT-4 writes hyper-personalized emails for each prospect using their company data, recent activity, tech stack, and pain points. No templates. Every email feels handcrafted.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 67% avg open rate</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> 18% reply rate</div>
+        </div>
+        <button class="svc-cta primary" data-cat="outreach" data-service="AI-Personalized Email Outreach">Launch AI Email Campaigns →</button>
+      </div>
+
+      <div class="svc-card cat-outreach">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-outreach">🎬</div>
+          <div>
+            <div class="svc-title">AI Video Prospecting</div>
+            <div class="svc-tags"><span class="svc-tag tag-new">New</span><span class="svc-tag tag-ai">AI-Powered</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Personalized AI video messages for each prospect at scale. Each video references their company, role, and challenges — feels 1:1 but runs at 1:1000.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 3× higher reply rate vs text</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Feels 1:1 at 1:1000 scale</div>
+        </div>
+        <button class="svc-cta" data-cat="outreach" data-service="AI Video Prospecting">See AI Video Demo →</button>
+      </div>
+
+      <div class="svc-card cat-outreach">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-outreach">🔗</div>
+          <div>
+            <div class="svc-title">LinkedIn Outreach &amp; Social Selling</div>
+            <div class="svc-tags"><span class="svc-tag tag-ai">AI-Powered</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">AI-orchestrated connection requests, personalized InMails, content engagement, and comment strategies. Build authority and book meetings directly from LinkedIn — on autopilot.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 31% connection accept rate</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Automated engagement loops</div>
+        </div>
+        <button class="svc-cta" data-cat="outreach" data-service="LinkedIn Outreach & Social Selling">Automate LinkedIn →</button>
+      </div>
+
+      <div class="svc-card cat-outreach">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-outreach">💬</div>
+          <div>
+            <div class="svc-title">SMS &amp; WhatsApp Sequences</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Multi-touch follow-ups via SMS and WhatsApp, triggered by buyer behavior. Reach prospects on the channel where they actually respond — their phone.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 22% reply rate</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Behavior-triggered sends</div>
+        </div>
+        <button class="svc-cta" data-cat="outreach" data-service="SMS & WhatsApp Sequences">Add SMS to Your Stack →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CATEGORY 3: ADS & MEDIA ════════ -->
+<section class="cat-group" id="ads">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-icon-box ads">📣</div>
+      <h2 class="cat-title">Ads &amp; Media Buying</h2>
+      <a href="/services/ads-media.html" style="margin-left:auto; padding:0.5rem 1rem; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.25); border-radius:100px; color:var(--lilian-cyan); text-decoration:none; font-size:0.82rem; font-weight:600; transition:all 0.2s; display:inline-flex; align-items:center; gap:0.4rem;">Explore in depth →</a>
+    </div>
+    <p class="cat-tagline"><strong>AI-optimized ad campaigns across 6 platforms.</strong> Steal competitor traffic, target your top 100 accounts, optimize for pipeline — not impressions.</p>
+
+    <div class="svc-grid">
+
+      <div class="svc-card cat-ads">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-ads">📣</div>
+          <div>
+            <div class="svc-title">AI-Powered Ads — All Platforms</div>
+            <div class="svc-tags"><span class="svc-tag tag-ai">AI-Powered</span><span class="svc-tag tag-premium">Premium</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">AI-optimized campaigns across Google, Meta, LinkedIn, TikTok, X, and YouTube. Dynamic creative testing, smart bidding, and real-time optimization that outperforms human media buyers.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 6 platforms managed</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> AI-optimized bidding</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Dynamic creative testing</div>
+        </div>
+        <button class="svc-cta primary" data-cat="ads" data-service="AI-Powered Ads — All Platforms">Launch AI Ad Campaigns →</button>
+      </div>
+
+      <div class="svc-card cat-ads">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-ads">🎯</div>
+          <div>
+            <div class="svc-title">Programmatic Conquest Advertising</div>
+            <div class="svc-tags"><span class="svc-tag tag-new">New</span><span class="svc-tag tag-unique">Competitive Edge</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Retarget prospects who visited competitor websites or pricing pages. Your ads appear the moment they're comparing — stealing their pipeline legally.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Trigger: competitor site visit</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Real-time conquest placement</div>
+        </div>
+        <button class="svc-cta" data-cat="ads" data-service="Programmatic Conquest Advertising">Steal Competitor Traffic →</button>
+      </div>
+
+      <div class="svc-card cat-ads">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-ads">📺</div>
+          <div>
+            <div class="svc-title">Media Buying &amp; Strategic Planning</div>
+            <div class="svc-tags"><span class="svc-tag tag-premium">Premium</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Strategic placement across programmatic display, native, connected TV, and digital out-of-home. Data-driven budget allocation maximizing pipeline per dollar spent.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Programmatic + CTV + native</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Pipeline-per-dollar optimized</div>
+        </div>
+        <button class="svc-cta" data-cat="ads" data-service="Media Buying & Strategic Planning">Plan Your Media Strategy →</button>
+      </div>
+
+      <div class="svc-card cat-ads">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-ads">🔄</div>
+          <div>
+            <div class="svc-title">ABM Retargeting Campaigns</div>
+            <div class="svc-tags"><span class="svc-tag tag-premium">Premium</span><span class="svc-tag tag-core">ABM</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Account-based ad campaigns targeting your dream client list. Personalized creative shown to decision-makers at your top 100 target accounts across every platform they use.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Target top 100 accounts</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Multi-persona targeting</div>
+        </div>
+        <button class="svc-cta" data-cat="ads" data-service="ABM Retargeting Campaigns">Launch ABM Campaigns →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CATEGORY 4: AUTOMATION ════════ -->
+<section class="cat-group" id="auto">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-icon-box auto">⚡</div>
+      <h2 class="cat-title">Automation &amp; Infrastructure</h2>
+      <a href="/services/automation.html" style="margin-left:auto; padding:0.5rem 1rem; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.25); border-radius:100px; color:var(--lilian-cyan); text-decoration:none; font-size:0.82rem; font-weight:600; transition:all 0.2s; display:inline-flex; align-items:center; gap:0.4rem;">Explore in depth →</a>
+    </div>
+    <p class="cat-tagline"><strong>15 tools, 1 system, 24/7 operation.</strong> Lead routing, follow-ups, proposals, CRM — orchestrated automatically without human intervention.</p>
+
+    <div class="svc-grid">
+
+      <div class="svc-card cat-auto">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-auto">⚡</div>
+          <div>
+            <div class="svc-title">Revenue Automation Engine</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span><span class="svc-tag tag-ai">AI</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">15-tool integrated system using Make.com, Zapier, and n8n. Responds to leads in under 5 minutes, books meetings, sends proposals, nurtures prospects — all without human intervention, 24/7/365.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> &lt; 5 min response time</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> 15 tools integrated</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> 24/7/365 operation</div>
+        </div>
+        <button class="svc-cta primary" data-cat="auto" data-service="Revenue Automation Engine">Build Your Engine →</button>
+      </div>
+
+      <div class="svc-card cat-auto">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-auto">🔧</div>
+          <div>
+            <div class="svc-title">Custom Automation Workflows</div>
+            <div class="svc-tags"><span class="svc-tag tag-new">New</span><span class="svc-tag tag-ai">AI-Powered</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Bespoke automation for any business process — lead routing, proposal generation, invoice follow-ups, onboarding, alerts, data syncing, approvals, reporting. If you do it manually, we automate it.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Any process automated</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Make.com / Zapier / n8n</div>
+        </div>
+        <button class="svc-cta" data-cat="auto" data-service="Custom Automation Workflows">Automate Your Workflows →</button>
+      </div>
+
+      <div class="svc-card cat-auto">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-auto">🔗</div>
+          <div>
+            <div class="svc-title">CRM &amp; RevOps Setup</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Full HubSpot or Salesforce implementation — data migration, pipeline architecture, lead scoring rules, lifecycle automation, custom dashboards, and team training. Turnkey from day one.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> HubSpot or Salesforce</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Turnkey in 7 days</div>
+        </div>
+        <button class="svc-cta" data-cat="auto" data-service="CRM & RevOps Setup">Setup Your CRM →</button>
+      </div>
+
+      <div class="svc-card cat-auto">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-auto">🧠</div>
+          <div>
+            <div class="svc-title">AI-Powered SaaS Solutions</div>
+            <div class="svc-tags"><span class="svc-tag tag-new">New</span><span class="svc-tag tag-ai">AI-Powered</span><span class="svc-tag tag-unique">Unique</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Custom AI tools built specifically for your business — predictive lead scoring models, churn prevention engines, AI chatbots that qualify leads, intelligent sales assistants that learn your product.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Custom AI models</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Built for YOUR business</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> You own the IP</div>
+        </div>
+        <button class="svc-cta" data-cat="auto" data-service="AI-Powered SaaS Solutions">Build Custom AI Tools →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CATEGORY 5: STRATEGY ════════ -->
+<section class="cat-group" id="strategy">
+  <div class="container">
+    <div class="cat-header">
+      <div class="cat-icon-box strategy">📈</div>
+      <h2 class="cat-title">Strategy &amp; Growth</h2>
+      <a href="/services/strategy-growth.html" style="margin-left:auto; padding:0.5rem 1rem; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.25); border-radius:100px; color:var(--lilian-cyan); text-decoration:none; font-size:0.82rem; font-weight:600; transition:all 0.2s; display:inline-flex; align-items:center; gap:0.4rem;">Explore in depth →</a>
+    </div>
+    <p class="cat-tagline"><strong>Get found by AI search engines, dominate alternative-to-X searches, and access fractional CRO-level strategy</strong> at a fraction of the cost.</p>
+
+    <div class="svc-grid">
+
+      <div class="svc-card cat-strategy">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-strategy">🌐</div>
+          <div>
+            <div class="svc-title">AI Generative Engine Optimization (GEO)</div>
+            <div class="svc-tags"><span class="svc-tag tag-new">New</span><span class="svc-tag tag-ai">AI-Powered</span><span class="svc-tag tag-unique">Unique</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Optimize your brand to appear when buyers ask ChatGPT, Perplexity, Google SGE, and Claude "what's the best solution for X?" — plus traditional SEO. When AI recommends solutions, the answer will be you.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> ChatGPT + Perplexity + Google SGE</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Traditional SEO included</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> First-mover advantage</div>
+        </div>
+        <button class="svc-cta primary" data-cat="strategy" data-service="AI Generative Engine Optimization (GEO)">Get Found by AI →</button>
+      </div>
+
+      <div class="svc-card cat-strategy">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-strategy">🔍</div>
+          <div>
+            <div class="svc-title">Programmatic SEO at Scale</div>
+            <div class="svc-tags"><span class="svc-tag tag-premium">Premium</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">AI-generated landing pages that dominate "alternative to [competitor]" searches and high-intent keywords at scale. Hundreds of pages, each targeting a specific buyer query, ranking within weeks.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> 100s of pages generated</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> "Alternative to X" domination</div>
+        </div>
+        <button class="svc-cta" data-cat="strategy" data-service="Programmatic SEO at Scale">Dominate Search Results →</button>
+      </div>
+
+      <div class="svc-card cat-strategy">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-strategy">📧</div>
+          <div>
+            <div class="svc-title">Email Deliverability &amp; Domain Warmup</div>
+            <div class="svc-tags"><span class="svc-tag tag-core">Core</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Domain configuration, inbox warmup, sender reputation management, DKIM/SPF/DMARC setup, and spam prevention. Every email lands in the primary inbox — not promotions, not junk.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Primary inbox placement</div>
+          <div class="svc-result"><span class="svc-result-dot dot-blue"></span> Full authentication setup</div>
+        </div>
+        <button class="svc-cta" data-cat="strategy" data-service="Email Deliverability & Domain Warmup">Fix Deliverability →</button>
+      </div>
+
+      <div class="svc-card cat-strategy">
+        <div class="svc-card-top">
+          <div class="svc-icon cat-strategy">📞</div>
+          <div>
+            <div class="svc-title">Revenue Strategy &amp; Consulting</div>
+            <div class="svc-tags"><span class="svc-tag tag-premium">Premium</span></div>
+          </div>
+        </div>
+        <p class="svc-desc">Dedicated revenue strategist for ICP alignment, GTM planning, competitive positioning, pricing strategy, and weekly optimization calls. Think fractional CRO at a fraction of the cost.</p>
+        <div class="svc-results">
+          <div class="svc-result"><span class="svc-result-dot dot-green"></span> Dedicated strategist</div>
+          <div class="svc-result"><span class="svc-result-dot dot-purple"></span> Weekly optimization calls</div>
+        </div>
+        <button class="svc-cta" data-cat="strategy" data-service="Revenue Strategy & Consulting">Get a Revenue Strategist →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <div class="container">
+    <div class="bottom-cta-card">
+      <h2>Not Sure Which Service You Need? <span>We'll Tell You.</span></h2>
+      <p>Run a free 60-second Revenue Audit. We'll surface your specific leaks and recommend the exact 3-4 services that will move the needle fastest.</p>
+      <div class="bottom-cta-buttons">
+        <a href="https://audit.lilianconsult.com" class="btn-primary">🔍 Run Free Audit Now →</a>
+        <button class="btn-secondary" onclick="openModal('','General Inquiry')">💬 Discuss Your Situation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     POPUP MODAL FORM
+════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+
+    <!-- FORM VIEW -->
+    <div id="formView">
+      <div class="modal-eyebrow">📨 Get In Touch</div>
+      <h2 id="modalTitle">Tell Us About Your Project</h2>
+      <p class="modal-sub">We'll review your request and reply within 4 business hours with next steps.</p>
+
+      <form id="contactForm" action="https://formspree.io/f/mjglopnd" method="POST">
+
+        <input type="hidden" name="_subject" id="formSubject" value="New service inquiry from website">
+        <input type="hidden" name="_replyto" id="formReplyTo">
+
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="fName">First Name <span class="req">*</span></label>
+            <input class="form-input" type="text" id="fName" name="firstName" required placeholder="Lilian">
+          </div>
+          <div>
+            <label class="form-label" for="lName">Last Name <span class="req">*</span></label>
+            <input class="form-input" type="text" id="lName" name="lastName" required placeholder="Francis">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="fEmail">Work Email <span class="req">*</span></label>
+          <input class="form-input" type="email" id="fEmail" name="email" required placeholder="you@company.com">
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="fCompany">Company <span class="req">*</span></label>
+            <input class="form-input" type="text" id="fCompany" name="company" required placeholder="Acme Inc.">
+          </div>
+          <div>
+            <label class="form-label" for="fPhone">Phone (optional)</label>
+            <input class="form-input" type="tel" id="fPhone" name="phone" placeholder="+1 234 567 8900">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="fCategory">Service Category <span class="req">*</span></label>
+          <select class="form-select" id="fCategory" name="category" required>
+            <option value="">Select a category</option>
+            <option value="intel">🎯 Revenue Intelligence</option>
+            <option value="outreach">🤖 AI-Powered Outreach</option>
+            <option value="ads">📣 Ads &amp; Media Buying</option>
+            <option value="auto">⚡ Automation &amp; Infrastructure</option>
+            <option value="strategy">📈 Strategy &amp; Growth</option>
+            <option value="general">💬 General Inquiry / Not Sure Yet</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="fService">Specific Service <span class="req">*</span></label>
+          <select class="form-select" id="fService" name="service" required>
+            <option value="">First select a category above</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="fMessage">Tell Us About Your Goals <span class="req">*</span></label>
+          <textarea class="form-textarea" id="fMessage" name="message" required placeholder="What outcome are you hoping to achieve? Any current pain points or context that would help us prepare for our conversation..."></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="submitBtn">Send Message →</button>
+        <p class="form-fineprint">🔒 Your information is private. We'll reply to lilian@lilianconsult.com within 4 business hours.</p>
+      </form>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="form-success" id="successView">
+      <div class="form-success-icon">✓</div>
+      <h3>Message Received!</h3>
+      <p>Thanks for reaching out. Lilian's team will review your request and reply within 4 business hours. In the meantime, you might want to <a href="https://audit.lilianconsult.com" style="color:var(--lilian-cyan);">run our free Revenue Audit</a> for a quick start.</p>
+      <button id="closeSuccess">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+// ── Service catalog: maps category → list of services ──
+const SERVICE_CATALOG = {
+  intel: [
+    'Intent-Based Lead Generation',
+    'Competitive Recapture™',
+    'Data Enrichment & AI Lead Scoring',
+    'Live Revenue Dashboard'
+  ],
+  outreach: [
+    'AI-Personalized Email Outreach',
+    'AI Video Prospecting',
+    'LinkedIn Outreach & Social Selling',
+    'SMS & WhatsApp Sequences'
+  ],
+  ads: [
+    'AI-Powered Ads — All Platforms',
+    'Programmatic Conquest Advertising',
+    'Media Buying & Strategic Planning',
+    'ABM Retargeting Campaigns'
+  ],
+  auto: [
+    'Revenue Automation Engine',
+    'Custom Automation Workflows',
+    'CRM & RevOps Setup',
+    'AI-Powered SaaS Solutions'
+  ],
+  strategy: [
+    'AI Generative Engine Optimization (GEO)',
+    'Programmatic SEO at Scale',
+    'Email Deliverability & Domain Warmup',
+    'Revenue Strategy & Consulting'
+  ],
+  general: ['General Inquiry / Not Sure Yet']
+};
+
+const CATEGORY_LABELS = {
+  intel: '🎯 Revenue Intelligence',
+  outreach: '🤖 AI-Powered Outreach',
+  ads: '📣 Ads & Media Buying',
+  auto: '⚡ Automation & Infrastructure',
+  strategy: '📈 Strategy & Growth',
+  general: '💬 General Inquiry / Not Sure Yet'
+};
+
+// ── Mobile menu ──
+const navToggle = document.getElementById('menuToggle');
+if (navToggle) navToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+// ── Sticky category nav active state on scroll ──
+const sections = document.querySelectorAll('.cat-group');
+const pills = document.querySelectorAll('.cat-pill');
+function updateActivePill() {
+  let current = '';
+  const scrollPos = window.scrollY + 200;
+  sections.forEach(sec => {
+    if (sec.offsetTop <= scrollPos) current = sec.id;
+  });
+  pills.forEach(p => p.classList.toggle('active', p.dataset.cat === current));
+}
+window.addEventListener('scroll', updateActivePill);
+updateActivePill();
+
+// ── Modal logic ──
+const modal = document.getElementById('contactModal');
+const modalClose = document.getElementById('modalClose');
+const modalTitle = document.getElementById('modalTitle');
+const formView = document.getElementById('formView');
+const successView = document.getElementById('successView');
+const closeSuccess = document.getElementById('closeSuccess');
+const fCategory = document.getElementById('fCategory');
+const fService = document.getElementById('fService');
+const formSubject = document.getElementById('formSubject');
+
+function populateServices(category, preselectService) {
+  fService.innerHTML = '';
+  if (!category || !SERVICE_CATALOG[category]) {
+    fService.innerHTML = '<option value="">First select a category above</option>';
+    return;
+  }
+  const services = SERVICE_CATALOG[category];
+  fService.innerHTML = services.map(s =>
+    `<option value="${s}" ${s === preselectService ? 'selected' : ''}>${s}</option>`
+  ).join('');
+}
+
+function openModal(category, service) {
+  // Pre-fill category
+  if (category && SERVICE_CATALOG[category]) {
+    fCategory.value = category;
+    populateServices(category, service);
+    if (modalTitle) modalTitle.textContent = `Inquire About ${service}`;
+    if (formSubject) formSubject.value = `Service Inquiry: ${service} (${CATEGORY_LABELS[category]})`;
+  } else {
+    fCategory.value = '';
+    populateServices('', '');
+    if (modalTitle) modalTitle.textContent = 'Tell Us About Your Project';
+    if (formSubject) formSubject.value = 'General service inquiry from website';
+  }
+
+  // Show modal
+  formView.style.display = 'block';
+  successView.classList.remove('active');
+  modal.classList.remove('active'); // reset for animation
+  document.getElementById('contactModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('contactModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// CTA buttons → open modal with prefill
+document.querySelectorAll('.svc-cta').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat;
+    const service = btn.dataset.service;
+    openModal(cat, service);
+  });
+});
+
+// Close handlers
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+closeSuccess.addEventListener('click', closeModal);
+
+// When category changes, repopulate services
+fCategory.addEventListener('change', () => populateServices(fCategory.value, ''));
+
+// ── Form submission ──
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+
+  // Set reply-to
+  document.getElementById('formReplyTo').value = document.getElementById('fEmail').value;
+
+  try {
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      formView.style.display = 'none';
+      successView.classList.add('active');
+      form.reset();
+    } else {
+      throw new Error('Form submission failed');
+    }
+  } catch (err) {
+    alert('Sorry, there was an error. Please email lilian@lilianconsult.com directly.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message →';
+  }
+});
+
+// Make openModal globally accessible (for the bottom CTA)
+window.openModal = openModal;
+
+
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>

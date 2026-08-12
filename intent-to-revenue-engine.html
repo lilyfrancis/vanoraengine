@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Intent-to-Revenue Engine™ | Lilian Consult — Our Proprietary Framework</title>
+<meta name="description" content="The 5-stage operating system that turns buyer intent into closed revenue. Detect → Score → Engage → Close → Compound. Built by Lilian Consult.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
+  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
+  --info:#6366F1; --violet:#7c3aed;
+  --white:#FFFFFF; --gray-50:#F8FAFC; --gray-100:#F1F5F9; --gray-200:#E2E8F0;
+  --gray-300:#CBD5E1; --gray-400:#94A3B8; --gray-500:#64748B; --gray-600:#475569;
+  --gray-700:#334155; --gray-800:#1E293B; --gray-900:#0F172A;
+}
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--navy-900); color:var(--gray-200); line-height:1.6; font-size:16px; }
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+.container-narrow { max-width:960px; margin:0 auto; padding:0 1.5rem; }
+
+/* ── ALERT + NAV ─────────────────── */
+.alert-bar { background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%); color:var(--white); text-align:center; padding:0.5rem 1rem; font-size:0.875rem; font-weight:500; position:relative; z-index:101; }
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
+.nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links a { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { width:100%; }
+.nav-links a.active { color:var(--lilian-cyan); }
+.nav-links a.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.2s; }
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(0,102,255,0.42); }
+.nav-cta::after { display:none !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit:hover { background:rgba(0,212,255,0.08); }
+.nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* ── HERO ───────────────────────────────────────────── */
+.hero { padding:5rem 0 3rem; position:relative; overflow:hidden; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900); }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4; background-image:linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); }
+.hero-inner { position:relative; z-index:2; text-align:center; max-width:880px; margin:0 auto; }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem; }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1 { font-size:clamp(2.4rem,5.5vw,4.4rem); font-weight:800; color:var(--white); line-height:1.05; margin-bottom:1.25rem; letter-spacing:-0.025em; }
+h1 span { color:var(--lilian-cyan); }
+.hero-sub { font-size:clamp(1.05rem,1.6vw,1.25rem); color:var(--gray-300); line-height:1.6; margin-bottom:2rem; max-width:740px; margin-left:auto; margin-right:auto; }
+
+/* ── ENGINE DIAGRAM ─────────────────────────────────── */
+.engine-section { padding:3rem 0 4rem; }
+.engine-flow { display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; margin-bottom:2.5rem; }
+@media (max-width:980px) { .engine-flow { grid-template-columns:1fr 1fr; } }
+@media (max-width:580px) { .engine-flow { grid-template-columns:1fr; } }
+.stage-card { padding:1.5rem; background:rgba(11,20,55,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:18px; text-align:center; position:relative; transition:all 0.3s; cursor:pointer; }
+.stage-card:hover { transform:translateY(-4px); border-color:rgba(0,212,255,0.3); box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+.stage-num { font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:var(--lilian-cyan); margin-bottom:0.5rem; }
+.stage-icon { font-size:2.2rem; margin-bottom:0.75rem; }
+.stage-name { font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:0.4rem; letter-spacing:-0.01em; }
+.stage-tagline { font-size:0.82rem; color:var(--gray-400); line-height:1.5; }
+
+/* ── DEEP-DIVE STAGES ───────────────────────────────── */
+.stage-section { padding:5rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.stage-section:nth-child(even) { background:rgba(11,20,55,0.3); }
+.stage-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:3rem; align-items:start; }
+@media (max-width:880px) { .stage-grid { grid-template-columns:1fr; gap:2rem; } }
+.stage-side h3 { display:flex; align-items:center; gap:0.85rem; font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.stage-side h3 span.num-badge { width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); display:inline-flex; align-items:center; justify-content:center; font-size:0.95rem; font-weight:800; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.stage-side h2 { font-size:clamp(1.8rem,3.2vw,2.5rem); font-weight:800; color:var(--white); line-height:1.15; margin-bottom:1rem; letter-spacing:-0.02em; }
+.stage-side > p { font-size:1rem; color:var(--gray-300); line-height:1.7; margin-bottom:1.25rem; }
+.stage-side > p strong { color:var(--white); font-weight:600; }
+.stage-stat { padding:1rem 1.25rem; background:linear-gradient(135deg,rgba(0,102,255,0.08),rgba(0,212,255,0.04)); border:1px solid rgba(0,212,255,0.2); border-radius:12px; margin-top:1rem; }
+.stage-stat-label { font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.3rem; }
+.stage-stat-val { font-size:1.5rem; font-weight:800; color:var(--white); letter-spacing:-0.02em; }
+.stage-detail-card { padding:2rem; background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:20px; }
+.detail-block { margin-bottom:1.5rem; }
+.detail-block:last-child { margin-bottom:0; }
+.detail-block h4 { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:0.7rem; }
+.detail-block ul { list-style:none; }
+.detail-block ul li { display:flex; align-items:flex-start; gap:0.65rem; padding:0.45rem 0; font-size:0.93rem; color:var(--gray-200); line-height:1.55; }
+.detail-block ul li::before { content:'→'; color:var(--lilian-cyan); font-weight:700; flex-shrink:0; }
+.detail-block ul li strong { color:var(--white); font-weight:600; }
+.tools-row { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+.tool-pill { padding:0.4rem 0.8rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; font-size:0.78rem; color:var(--gray-200); }
+
+/* ── PRINCIPLES ─────────────────────────────────────── */
+.principles-section { padding:5rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.section-title { font-size:clamp(2rem,3.5vw,2.75rem); font-weight:800; color:var(--white); line-height:1.15; margin-bottom:1rem; letter-spacing:-0.02em; }
+.section-sub { font-size:1.05rem; color:var(--gray-400); max-width:680px; margin-bottom:2.5rem; line-height:1.55; }
+.principles-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+@media (max-width:780px) { .principles-grid { grid-template-columns:1fr; } }
+.principle-card { padding:2rem; background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:18px; }
+.principle-card h3 { font-size:1.2rem; font-weight:700; color:var(--white); margin-bottom:0.7rem; line-height:1.3; }
+.principle-card p { font-size:0.95rem; color:var(--gray-300); line-height:1.7; }
+.principle-card p strong { color:var(--white); }
+
+/* ── COMPARISON TABLE ───────────────────────────────── */
+.compare-section { padding:5rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.compare-table-wrap { background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:20px; overflow:hidden; }
+.compare-scroll { overflow-x:auto; }
+.compare-table { width:100%; border-collapse:collapse; min-width:680px; }
+.compare-table th, .compare-table td { padding:1.1rem 1.4rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.05); }
+.compare-table th { background:rgba(0,0,0,0.3); font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); }
+.compare-table th.col-engine { color:var(--lilian-cyan); }
+.compare-table tr:last-child td { border-bottom:none; }
+.compare-table td { font-size:0.92rem; color:var(--gray-300); }
+.compare-table td.feature-name { color:var(--white); font-weight:500; }
+.compare-table .yes { color:var(--success); font-weight:600; }
+.compare-table .no { color:var(--gray-500); }
+.compare-table .col-engine { background:rgba(0,212,255,0.04); }
+
+/* ── FAQ ─────────────────────────────────────────────── */
+.faq-section { padding:5rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.faq-grid { display:flex; flex-direction:column; gap:0.85rem; max-width:860px; margin:0 auto; }
+.faq-item { background:rgba(11,20,55,0.55); border:1px solid rgba(255,255,255,0.06); border-radius:14px; overflow:hidden; transition:border-color 0.2s; }
+.faq-item:hover { border-color:rgba(0,212,255,0.2); }
+.faq-q { padding:1.2rem 1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-size:1rem; font-weight:600; color:var(--white); }
+.faq-q::after { content:'+'; font-size:1.6rem; color:var(--lilian-cyan); font-weight:300; transition:transform 0.25s; flex-shrink:0; }
+.faq-item.open .faq-q::after { transform:rotate(45deg); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height 0.3s ease; padding:0 1.5rem; }
+.faq-item.open .faq-a { max-height:500px; padding:0 1.5rem 1.3rem; }
+.faq-a p { color:var(--gray-300); font-size:0.94rem; line-height:1.65; }
+
+/* ── FINAL CTA ──────────────────────────────────────── */
+.final-cta { padding:5rem 0; }
+.final-cta-card { background:linear-gradient(135deg,rgba(0,102,255,0.1),rgba(0,212,255,0.05)); border:1px solid rgba(0,212,255,0.18); border-radius:28px; padding:4rem 3rem; text-align:center; position:relative; overflow:hidden; }
+.final-cta-card::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,255,0.1),transparent); top:-200px; left:50%; transform:translateX(-50%); pointer-events:none; }
+.final-cta-card h2 { position:relative; font-size:clamp(2rem,3.5vw,2.75rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.final-cta-card h2 span { color:var(--lilian-cyan); }
+.final-cta-card p { position:relative; font-size:1.05rem; color:var(--gray-300); max-width:560px; margin:0 auto 2rem; line-height:1.6; }
+.final-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.75rem; border-radius:12px; font-weight:600; font-size:0.98rem; text-decoration:none; transition:all 0.25s; }
+.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+
+/* ── FOOTER ─────────────────────────────────────────── */
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+/* Mobile nav */
+@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
+
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+/* Hover on desktop */
+@media (min-width: 981px) {
+  .nav-dropdown:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.5rem; }
+}
+
+/* Click-open (mobile + fallback) */
+.nav-dropdown.open > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Mobile */
+@media (max-width: 980px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-submenu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: rgba(0, 0, 0, 0.25); border: none; box-shadow: none;
+    margin-top: 0.5rem; padding: 0.25rem 0 0.25rem 1rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-dropdown.open > .nav-submenu { max-height: 800px; padding: 0.5rem 0 0.5rem 1rem; }
+  .nav-submenu a { padding: 0.55rem 0.5rem !important; font-size: 0.92rem !important; }
+}
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Our Proprietary Operating System
+    </div>
+    <h1>The <span>Intent-to-Revenue Engine™</span></h1>
+    <p class="hero-sub">A 5-stage operating system that turns invisible buyer intent into closed revenue. Detect → Score → Engage → Close → Compound. Built from 2,400+ B2B audits and refined across 6 industries.</p>
+  </div>
+</section>
+
+<!-- ENGINE FLOW DIAGRAM -->
+<section class="engine-section">
+  <div class="container">
+    <div class="engine-flow">
+      <a href="#stage-1" class="stage-card" style="text-decoration:none;">
+        <div class="stage-num">STAGE 01</div>
+        <div class="stage-icon">📡</div>
+        <div class="stage-name">Detect</div>
+        <div class="stage-tagline">Surface every in-market account 24/7</div>
+      </a>
+      <a href="#stage-2" class="stage-card" style="text-decoration:none;">
+        <div class="stage-num">STAGE 02</div>
+        <div class="stage-icon">🎯</div>
+        <div class="stage-name">Score</div>
+        <div class="stage-tagline">Rank by buying probability + fit</div>
+      </a>
+      <a href="#stage-3" class="stage-card" style="text-decoration:none;">
+        <div class="stage-num">STAGE 03</div>
+        <div class="stage-icon">⚡</div>
+        <div class="stage-name">Engage</div>
+        <div class="stage-tagline">AI-personalized multi-channel outreach</div>
+      </a>
+      <a href="#stage-4" class="stage-card" style="text-decoration:none;">
+        <div class="stage-num">STAGE 04</div>
+        <div class="stage-icon">💎</div>
+        <div class="stage-name">Close</div>
+        <div class="stage-tagline">Hand-off to humans at the right moment</div>
+      </a>
+      <a href="#stage-5" class="stage-card" style="text-decoration:none;">
+        <div class="stage-num">STAGE 05</div>
+        <div class="stage-icon">🔄</div>
+        <div class="stage-name">Compound</div>
+        <div class="stage-tagline">Every deal makes the next one easier</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ STAGE 1: DETECT ════════ -->
+<section class="stage-section" id="stage-1">
+  <div class="container-narrow">
+    <div class="stage-grid">
+      <div class="stage-side">
+        <h3><span class="num-badge">1</span> Stage 01 · Detect</h3>
+        <h2>Surface Every In-Market Buyer Before Your Competitors Even Know They Exist</h2>
+        <p>The traditional B2B funnel starts when someone fills out a form. By then, you're <strong>4th in their evaluation</strong>. The Engine starts 60-90 days earlier — when target accounts <strong>first start researching your category</strong> on G2, Reddit, LinkedIn, podcast sponsors, and competitor review pages.</p>
+        <p>This is not "intent data" the way most platforms sell it. We layer <strong>5 independent signal sources</strong> and reconcile them in real time, so a single noisy signal doesn't trigger outreach but a confluence does.</p>
+        <div class="stage-stat">
+          <div class="stage-stat-label">Average accounts surfaced/month</div>
+          <div class="stage-stat-val">280–620</div>
+        </div>
+      </div>
+
+      <div class="stage-detail-card">
+        <div class="detail-block">
+          <h4>📡 What we monitor</h4>
+          <ul>
+            <li><strong>Third-party intent signals</strong> from 6sense, Bombora, ZoomInfo Intent — 400M+ B2B research events monthly</li>
+            <li><strong>First-party signals</strong> on your own site: page views, content downloads, return visits, time-on-page</li>
+            <li><strong>LinkedIn engagement</strong> with your content, your competitors' content, and category influencers</li>
+            <li><strong>Review-site activity</strong> on G2, Capterra, Trustpilot — including competitor pages</li>
+            <li><strong>Social listening</strong> on Reddit, Twitter, Slack communities for category keywords</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>⚙️ The stack</h4>
+          <div class="tools-row">
+            <span class="tool-pill">📡 6sense</span>
+            <span class="tool-pill">💎 Bombora</span>
+            <span class="tool-pill">🔍 ZoomInfo Intent</span>
+            <span class="tool-pill">🧱 Clay</span>
+            <span class="tool-pill">🔗 LinkedIn Sales Nav</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>📊 Output</h4>
+          <ul>
+            <li>Daily list of <strong>in-market accounts</strong> with confidence scores</li>
+            <li><strong>Topic clusters</strong> showing what each account is researching</li>
+            <li><strong>Stage classification</strong>: problem-aware → solution-aware → vendor-aware → decision</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ STAGE 2: SCORE ════════ -->
+<section class="stage-section" id="stage-2">
+  <div class="container-narrow">
+    <div class="stage-grid">
+      <div class="stage-side">
+        <h3><span class="num-badge">2</span> Stage 02 · Score</h3>
+        <h2>Rank Every Account by Real Buying Probability — Not Vanity Fit</h2>
+        <p>Traditional ICP scoring is static (industry + size + revenue). The Engine adds <strong>two dynamic dimensions</strong>: <em>velocity of intent change</em> (is research accelerating?) and <em>relationship gravity</em> (do they engage with your content, your team, your competitors?).</p>
+        <p>The result: a <strong>0–100 priority score</strong> that updates daily, refreshed against new signal data. Reps stop guessing which accounts to call. Marketing stops spraying generic content. <strong>Everyone works the right list, every day.</strong></p>
+        <div class="stage-stat">
+          <div class="stage-stat-label">Average lift in conversion-to-meeting</div>
+          <div class="stage-stat-val">3.4×</div>
+        </div>
+      </div>
+
+      <div class="stage-detail-card">
+        <div class="detail-block">
+          <h4>🎯 The 3-axis scoring model</h4>
+          <ul>
+            <li><strong>Fit Score (0-40):</strong> ICP match — industry, size, tech stack, geography</li>
+            <li><strong>Intent Score (0-40):</strong> velocity and depth of research signals across our 5 sources</li>
+            <li><strong>Engagement Score (0-20):</strong> relationship signals — content engagement, email opens, LinkedIn touches</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>🔄 How it updates</h4>
+          <ul>
+            <li><strong>Daily refresh</strong> against new signal data</li>
+            <li><strong>Decay logic</strong>: scores naturally fade if no new signals — keeps lists fresh</li>
+            <li><strong>Threshold alerts</strong>: when a score crosses 70, your CRM pings the right rep in Slack within 90 seconds</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>📦 What gets routed where</h4>
+          <ul>
+            <li><strong>Score 80+</strong>: Hot — direct AE outreach, personalized video</li>
+            <li><strong>Score 60–79</strong>: Warm — multi-touch sequence with conditional branching</li>
+            <li><strong>Score 40–59</strong>: Nurture — content drip, intent monitoring continues</li>
+            <li><strong>Score &lt;40</strong>: Hold — re-evaluate weekly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ STAGE 3: ENGAGE ════════ -->
+<section class="stage-section" id="stage-3">
+  <div class="container-narrow">
+    <div class="stage-grid">
+      <div class="stage-side">
+        <h3><span class="num-badge">3</span> Stage 03 · Engage</h3>
+        <h2>AI Personalizes 380+ Touches a Day. Your Reps Never Touch a Cold List.</h2>
+        <p>This is where most "AI outbound" tools fail catastrophically. They generate spammy variants of "Hope you're well, saw your post" with a slightly different first sentence. <strong>Buyers see through it instantly.</strong></p>
+        <p>The Engine uses a <strong>3-layer personalization framework</strong>: contextual (referencing their actual research signals), positional (matching their buying-stage), and human (sounding like Lilian wrote it, not GPT-4). Every email passes through a quality filter before sending. <strong>Reply rates average 8.4% — vs. industry average of 1.4%.</strong></p>
+        <div class="stage-stat">
+          <div class="stage-stat-label">Avg daily personalized touches per client</div>
+          <div class="stage-stat-val">380+</div>
+        </div>
+      </div>
+
+      <div class="stage-detail-card">
+        <div class="detail-block">
+          <h4>🤖 The 3-layer personalization framework</h4>
+          <ul>
+            <li><strong>Contextual:</strong> reference the actual content they engaged with ("noticed you read our piece on X — most teams in your stage struggle with…")</li>
+            <li><strong>Positional:</strong> calibrate the message to their buying stage. Problem-aware buyers get education. Vendor-aware buyers get differentiation.</li>
+            <li><strong>Human:</strong> brand-voice fine-tuned model trained on your founder's actual writing — every email passes a "did Lilian write this?" check</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>📬 Channels we orchestrate</h4>
+          <ul>
+            <li><strong>Email</strong> via Instantly + Lemlist with multi-domain warmup</li>
+            <li><strong>LinkedIn</strong> via HeyReach with safe-rate connection + InMail flows</li>
+            <li><strong>Programmatic display</strong> for top 50 hot accounts (account-based ads)</li>
+            <li><strong>AI video</strong> for hottest 5% (90-second personalized intros)</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>🛡️ Quality gates</h4>
+          <ul>
+            <li><strong>Spam-trigger check</strong> on every email before send</li>
+            <li><strong>Brand-voice check</strong> against your founder's actual writing samples</li>
+            <li><strong>Compliance check</strong> against GDPR, CAN-SPAM, CASL</li>
+            <li><strong>Human review</strong> for top 5% of messages (any account scoring 90+)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ STAGE 4: CLOSE ════════ -->
+<section class="stage-section" id="stage-4">
+  <div class="container-narrow">
+    <div class="stage-grid">
+      <div class="stage-side">
+        <h3><span class="num-badge">4</span> Stage 04 · Close</h3>
+        <h2>The AI Hands Off to Humans at the Exact Moment Humans Win Deals</h2>
+        <p>The Engine's first job is to surface and warm prospects. Its <strong>second job is knowing when to step aside</strong>. The moment an account moves from "responding to outreach" to "asking buying-stage questions," the system routes them to your reps with full conversation history, intent context, and recommended talk track.</p>
+        <p>This means your AEs spend their hours where humans actually beat AI: <strong>discovery calls, trust-building, negotiation, closing</strong>. They walk into every call with 60 days of context and a buyer who's already bought into the conversation.</p>
+        <div class="stage-stat">
+          <div class="stage-stat-label">Avg sales cycle reduction</div>
+          <div class="stage-stat-val">−64%</div>
+        </div>
+      </div>
+
+      <div class="stage-detail-card">
+        <div class="detail-block">
+          <h4>🤝 The handoff trigger logic</h4>
+          <ul>
+            <li><strong>Buying-stage language detection</strong> — "what's your pricing," "do you integrate with X," "can you send a proposal"</li>
+            <li><strong>Multi-stakeholder activity</strong> — when 2+ contacts at the same account engage within 7 days</li>
+            <li><strong>Direct calendar booking</strong> — auto-routed to the right rep based on territory and score</li>
+            <li><strong>Slack alert with full context dossier</strong> — 60 days of intent + engagement history in one card</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>📋 What your AE sees</h4>
+          <ul>
+            <li><strong>Account intelligence brief</strong>: tech stack, recent funding, hiring signals, key stakeholders</li>
+            <li><strong>Intent timeline</strong>: every research signal in chronological order</li>
+            <li><strong>Engagement history</strong>: every email, click, reply, LinkedIn touch</li>
+            <li><strong>Suggested talk track</strong>: AI-generated discovery questions calibrated to their specific signals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ STAGE 5: COMPOUND ════════ -->
+<section class="stage-section" id="stage-5">
+  <div class="container-narrow">
+    <div class="stage-grid">
+      <div class="stage-side">
+        <h3><span class="num-badge">5</span> Stage 05 · Compound</h3>
+        <h2>Every Closed Deal Makes the Next One Easier</h2>
+        <p>Most outbound systems are linear: input effort → output deals. The Engine is <strong>compounding</strong>: every closed-won deal teaches the system who buys, why, and what messaging works for that specific persona.</p>
+        <p>Win/loss data feeds back into Stage 02 (better scoring), Stage 03 (better messaging), and Stage 01 (better signal weighting). After 6 months, your CAC drops, your win rate rises, and your sales cycle shrinks — <strong>without you doing anything different</strong>. The system gets smarter while you sleep.</p>
+        <div class="stage-stat">
+          <div class="stage-stat-label">Avg win rate improvement (Month 6 vs Month 1)</div>
+          <div class="stage-stat-val">+82%</div>
+        </div>
+      </div>
+
+      <div class="stage-detail-card">
+        <div class="detail-block">
+          <h4>🔄 What the compounding loop captures</h4>
+          <ul>
+            <li><strong>Win patterns</strong> — what messaging won, what stage they were in, how long it took</li>
+            <li><strong>Loss patterns</strong> — what objections appeared, who they bought from instead, why</li>
+            <li><strong>Channel attribution</strong> — which signal source generated each win</li>
+            <li><strong>Persona refinement</strong> — what titles actually close vs. what your ICP doc says</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h4>📈 What this means in practice</h4>
+          <ul>
+            <li><strong>Month 1:</strong> baseline performance — you start beating in-house benchmarks</li>
+            <li><strong>Month 3:</strong> messaging is calibrated to your real winning patterns</li>
+            <li><strong>Month 6:</strong> the Engine has learned your buyers better than you have</li>
+            <li><strong>Month 12:</strong> CAC is half what it was, win rate has nearly doubled, and your team is choosing which deals to pursue rather than chasing all of them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS WORKS -->
+<section class="principles-section">
+  <div class="container">
+    <div class="section-eyebrow">The Three Operating Principles</div>
+    <h2 class="section-title">Why Most B2B Funnels Fail — And How the Engine Fixes Them</h2>
+    <p class="section-sub">After running 2,400+ audits, we found that 90% of B2B revenue leaks come down to violations of three operating principles. The Engine is built around all three.</p>
+
+    <div class="principles-grid">
+      <div class="principle-card">
+        <h3>🎯 Principle 1: Visibility Before Volume</h3>
+        <p>Most teams scale outbound volume to compensate for poor targeting. The Engine inverts this — <strong>find the right 200 accounts before you send 200,000 emails</strong>. Result: 80% less volume, 5× the response rate.</p>
+      </div>
+      <div class="principle-card">
+        <h3>⚡ Principle 2: Speed Over Sophistication</h3>
+        <p>A 90-second response to a hot lead beats a 90-minute "personalized" sequence to a cold one. The Engine's intent-to-engagement loop fires within 4 hours — usually before competitors are even aware the account is in-market.</p>
+      </div>
+      <div class="principle-card">
+        <h3>🤖 Principle 3: Humans Where Humans Win</h3>
+        <p>AI handles prospecting (scaled, tireless, consistent). Humans handle closing (empathy, negotiation, trust). <strong>The split saves you 60% of headcount cost</strong> while improving win rates because everyone does what they're best at.</p>
+      </div>
+      <div class="principle-card">
+        <h3>🔄 Principle 4: Compound, Don't Restart</h3>
+        <p>Most agencies run campaigns that end. The Engine builds infrastructure that compounds. Every deal you close trains the system. Six months in, your CAC has halved — not because we worked harder, but because the system knows your buyers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON: ENGINE VS TRADITIONAL -->
+<section class="compare-section">
+  <div class="container">
+    <div class="section-eyebrow">Operating Model Comparison</div>
+    <h2 class="section-title">The Engine vs. Traditional B2B Outbound</h2>
+    <p class="section-sub">Same goal (closed deals). Two completely different operating models. Here's what changes.</p>
+    <div class="compare-table-wrap">
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Traditional Outbound</th>
+              <th class="col-engine">The Intent-to-Revenue Engine™</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="feature-name">Lead source</td><td>Static lists from ZoomInfo</td><td class="col-engine yes">5 live intent signal layers</td></tr>
+            <tr><td class="feature-name">Targeting basis</td><td>ICP fit (industry + size)</td><td class="col-engine yes">Fit + intent velocity + engagement</td></tr>
+            <tr><td class="feature-name">List freshness</td><td>Quarterly refresh</td><td class="col-engine yes">Daily refresh with decay logic</td></tr>
+            <tr><td class="feature-name">Personalization depth</td><td>{first_name} + company name</td><td class="col-engine yes">3-layer (context + position + voice)</td></tr>
+            <tr><td class="feature-name">Daily outreach volume</td><td>50–100 per SDR</td><td class="col-engine yes">380+ AI-personalized</td></tr>
+            <tr><td class="feature-name">Reply rate</td><td>1–2%</td><td class="col-engine yes">8–12%</td></tr>
+            <tr><td class="feature-name">Lead response time</td><td>4–34 hours</td><td class="col-engine yes">90 seconds</td></tr>
+            <tr><td class="feature-name">Sales cycle</td><td>60–120 days</td><td class="col-engine yes">21–45 days</td></tr>
+            <tr><td class="feature-name">Compounding effect</td><td class="no">None — campaigns reset</td><td class="col-engine yes">Win-loss data trains system monthly</td></tr>
+            <tr><td class="feature-name">Cost structure</td><td>$10–30K/mo SDR + tools</td><td class="col-engine yes">$2,497/mo all-in</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-eyebrow">Frequently Asked</div>
+    <h2 class="section-title">Engine Questions, Answered</h2>
+    <div class="faq-grid">
+
+      <div class="faq-item"><button class="faq-q">Is this just another marketing automation platform?</button><div class="faq-a"><p>No. Marketing automation tools (HubSpot, Marketo, Pardot) are <strong>execution layers</strong> — they send the emails you tell them to send. The Engine is an <strong>operating system</strong> — it decides which emails to send, to whom, when, and why. We use marketing automation tools <em>inside</em> the Engine, but they're not the Engine.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How long does it take to deploy the Engine?</button><div class="faq-a"><p>14 days to first qualified leads in your CRM. 30 days to a fully operational system. 90 days to hit our 100-leads guarantee. Setup happens in parallel: while we're building your intent layer, we're also configuring your CRM, training the AI on your brand voice, and seeding your first prospect lists.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">Do I keep ownership of everything if I cancel?</button><div class="faq-a"><p>Yes. Your CRM data, prospect lists, sender reputation, domain warmup, and all campaign assets are yours. We hand off everything in transition with 30 days of consulting to ensure your team can run the Engine independently. The only thing you lose is access to our managed tool seats — but we'll show you how to procure them yourself if you want to continue.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">What industries does the Engine work for?</button><div class="faq-a"><p>Best fit: B2B SaaS, FinTech, MarTech, professional services, and B2B-focused tech services with deal sizes above $10K ACV. Not a fit: pure B2C, transactional commerce, or extremely long-cycle (12+ month) enterprise procurement. If you sell to other businesses and your buying committee includes 2+ stakeholders, the Engine works.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">Can the Engine work with our existing CRM and stack?</button><div class="faq-a"><p>Yes. The Engine sits <em>on top of</em> your CRM (HubSpot or Salesforce) and your existing tools. We don't replace what's working — we orchestrate it, fill the gaps, and add the missing intent + AI layers. Most clients keep 60–80% of their existing stack and we layer the Engine over it.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How is this different from hiring an SDR team?</button><div class="faq-a"><p>An SDR team can run ~80 personalized touches per day per rep. The Engine runs 380+ per day across all channels. An SDR team costs $720K/year fully loaded for 6 reps. The Engine costs $30K/year all-in. An SDR team's intelligence resets when reps churn (avg tenure 14 months). The Engine compounds intelligence forever.</p><p>Most importantly: <strong>SDRs hate prospecting and love closing</strong>. The Engine lets your humans do the work they actually enjoy — discovery, demos, negotiation, closing — while AI handles the soul-crushing volume game.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">What if our buyers can't be reached through these channels?</button><div class="faq-a"><p>If your buyers are senior executives at Fortune 500s, our channels work. If your buyers are on LinkedIn, our channels work. If your buyers read trade publications or attend industry events, our channels work — we layer in those signals too. The Engine works for ~95% of B2B sales contexts. The 5% where it doesn't (e.g., government RFP-only procurement) we'll tell you upfront during discovery.</p></div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-card">
+      <h2>See the Engine Running on <span>Your Pipeline.</span></h2>
+      <p>Run a free Revenue Audit and see exactly which Engine stages your business is missing. No pitch, no commitment — just clarity on what's broken and what to fix first.</p>
+      <div class="final-cta-buttons">
+        <a href="https://audit.lilianconsult.com" class="btn-primary">🔍 Run Free Audit Now →</a>
+        <a href="https://calendly.com/lilian-lilianconsult" class="btn-secondary">Book 15-Min Strategy Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+const toggle = document.getElementById('menuToggle');
+toggle.addEventListener('click', () => links.classList.toggle('active'));
+
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => item.classList.toggle('open'));
+});
+
+document.querySelectorAll('a[href^="#stage-"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>

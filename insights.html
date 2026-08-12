@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Infrastructure Insights | Lilian Consult — AI-Powered RevOps Thought Leadership</title>
+<meta name="description" content="Strategic analysis on intent-based selling, AI-powered revenue operations, competitor hijacking, and B2B pipeline engineering. By Lilian Francis.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
+  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
+  --info:#6366F1; --violet:#7c3aed;
+  --white:#FFFFFF; --gray-50:#F8FAFC; --gray-100:#F1F5F9; --gray-200:#E2E8F0;
+  --gray-300:#CBD5E1; --gray-400:#94A3B8; --gray-500:#64748B; --gray-600:#475569;
+  --gray-700:#334155; --gray-800:#1E293B; --gray-900:#0F172A;
+}
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--navy-900); color:var(--gray-200); line-height:1.6; font-size:16px; }
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+.container-narrow { max-width:880px; margin:0 auto; padding:0 1.5rem; }
+
+/* NAV */
+.alert-bar { background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%); color:var(--white); text-align:center; padding:0.5rem 1rem; font-size:0.875rem; font-weight:500; position:relative; z-index:101; }
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
+.nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links a { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links a:hover { color:var(--white); } .nav-links a:hover::after { width:100%; }
+.nav-links a.active { color:var(--lilian-cyan); } .nav-links a.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.2s; }
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(0,102,255,0.42); }
+.nav-cta::after { display:none !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit:hover { background:rgba(0,212,255,0.08); } .nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* HERO */
+.hero { padding:4.5rem 0 3rem; position:relative; overflow:hidden; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900); }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4; background-image:linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); }
+.hero-inner { position:relative; z-index:2; text-align:center; max-width:780px; margin:0 auto; }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; color:var(--white); line-height:1.1; margin-bottom:1.25rem; letter-spacing:-0.025em; }
+h1 span { color:var(--lilian-cyan); }
+.hero-sub { font-size:clamp(1.05rem,1.6vw,1.2rem); color:var(--gray-300); line-height:1.6; }
+
+/* FEATURED ARTICLE */
+.featured-section { padding:3.5rem 0; }
+.featured-card { background:rgba(11,20,55,0.6); border:1px solid rgba(0,212,255,0.2); border-radius:24px; padding:2.5rem; position:relative; overflow:hidden; }
+.featured-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--lilian-blue),var(--lilian-cyan),var(--success)); }
+.featured-tag { display:inline-block; padding:0.35rem 0.85rem; border-radius:100px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.featured-meta { display:flex; flex-wrap:wrap; gap:1rem; font-size:0.82rem; color:var(--gray-400); margin-bottom:1rem; }
+.featured-meta span strong { color:var(--lilian-cyan); }
+.featured-card h2 { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.featured-lede { font-size:1.05rem; color:var(--gray-300); line-height:1.7; margin-bottom:1.5rem; max-width:760px; }
+.featured-cta { display:inline-flex; align-items:center; gap:0.4rem; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.25s; }
+.featured-cta:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,102,255,0.45); }
+
+/* GRID */
+.grid-section { padding:3rem 0 5rem; border-top:1px solid rgba(255,255,255,0.05); }
+.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.section-title { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.section-sub { font-size:1rem; color:var(--gray-400); max-width:680px; margin-bottom:2.25rem; }
+.insights-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+@media (max-width:880px) { .insights-grid { grid-template-columns:1fr; } }
+.insight-card { padding:2rem; background:rgba(11,20,55,0.55); border:1px solid rgba(255,255,255,0.06); border-radius:18px; text-decoration:none; transition:all 0.3s; display:flex; flex-direction:column; gap:0.85rem; position:relative; }
+.insight-card:hover { transform:translateY(-3px); border-color:rgba(0,212,255,0.25); box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+.insight-tag { display:inline-block; align-self:flex-start; padding:0.3rem 0.75rem; border-radius:100px; font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+.tag-revops { background:rgba(0,212,255,0.12); color:var(--lilian-cyan); border:1px solid rgba(0,212,255,0.25); }
+.tag-strategy { background:rgba(124,58,237,0.12); color:#A78BFA; border:1px solid rgba(124,58,237,0.25); }
+.tag-ai { background:rgba(16,185,129,0.12); color:var(--success); border:1px solid rgba(16,185,129,0.25); }
+.tag-enterprise { background:rgba(245,158,11,0.12); color:var(--warning); border:1px solid rgba(245,158,11,0.25); }
+.insight-meta { font-size:0.78rem; color:var(--gray-500); }
+.insight-card h3 { font-size:1.25rem; font-weight:700; color:var(--white); line-height:1.3; letter-spacing:-0.01em; }
+.insight-card p { font-size:0.94rem; color:var(--gray-400); line-height:1.6; flex:1; }
+.insight-card .read-more { color:var(--lilian-cyan); font-weight:600; font-size:0.88rem; display:inline-flex; align-items:center; gap:0.3rem; }
+.coming-soon-overlay { position:absolute; top:1rem; right:1rem; padding:0.3rem 0.65rem; background:rgba(245,158,11,0.15); color:var(--warning); border:1px solid rgba(245,158,11,0.3); border-radius:100px; font-size:0.65rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; }
+
+/* SUBSCRIBE */
+.subscribe-section { padding:5rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.subscribe-card { background:linear-gradient(135deg,rgba(0,102,255,0.08),rgba(0,212,255,0.04)); border:1px solid rgba(0,212,255,0.18); border-radius:24px; padding:3rem 2.5rem; text-align:center; }
+.subscribe-card h2 { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:0.85rem; letter-spacing:-0.02em; }
+.subscribe-card p { font-size:1rem; color:var(--gray-300); max-width:560px; margin:0 auto 1.5rem; line-height:1.6; }
+.subscribe-card .channels { display:flex; justify-content:center; flex-wrap:wrap; gap:0.85rem; }
+.channel-pill { padding:0.85rem 1.5rem; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--white); text-decoration:none; font-weight:600; font-size:0.92rem; display:inline-flex; align-items:center; gap:0.5rem; transition:all 0.25s; }
+.channel-pill:hover { background:rgba(255,255,255,0.08); border-color:var(--lilian-cyan); transform:translateY(-2px); }
+
+/* FOOTER */
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
+
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+/* Hover on desktop */
+@media (min-width: 981px) {
+  .nav-dropdown:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.5rem; }
+}
+
+/* Click-open (mobile + fallback) */
+.nav-dropdown.open > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Mobile */
+@media (max-width: 980px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-submenu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: rgba(0, 0, 0, 0.25); border: none; box-shadow: none;
+    margin-top: 0.5rem; padding: 0.25rem 0 0.25rem 1rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-dropdown.open > .nav-submenu { max-height: 800px; padding: 0.5rem 0 0.5rem 1rem; }
+  .nav-submenu a { padding: 0.55rem 0.5rem !important; font-size: 0.92rem !important; }
+}
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Thought Leadership · Revenue Infrastructure</div>
+    <h1>Strategic Insights on <span>Modern RevOps</span></h1>
+    <p class="hero-sub">Field-tested frameworks on intent-based selling, AI-powered automation, and competitive interception. Written for B2B operators by Lilian Francis.</p>
+  </div>
+</section>
+
+<!-- FEATURED ARTICLE -->
+<section class="featured-section">
+  <div class="container">
+    <div class="featured-card">
+      <span class="featured-tag">⭐ Featured Analysis</span>
+      <div class="featured-meta">
+        <span><strong>Revenue Operations</strong></span>
+        <span>·</span>
+        <span>8 min read</span>
+        <span>·</span>
+        <span>Updated April 2026</span>
+      </div>
+      <h2>Why 70% of CRM Data Is Wasted — And the System That Fixes It</h2>
+      <p class="featured-lede">Your HubSpot has thousands of contacts. Your Salesforce has decades of history. Your reps say "we have the data, we just don't know what to do with it." This is the most expensive lie in B2B revenue operations — and the fix isn't more dashboards. It's a structural rebuild of how data flows from intent to action.</p>
+      <a href="#read-featured" class="featured-cta">Read Full Analysis →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE GRID -->
+<section class="grid-section">
+  <div class="container">
+    <div class="section-eyebrow">All Insights</div>
+    <h2 class="section-title">Strategic Analysis</h2>
+    <p class="section-sub">Long-form analysis on revenue engineering. New articles added monthly.</p>
+
+    <div class="insights-grid">
+
+      <!-- Article 1: Featured (links to in-page) -->
+      <a href="#read-featured" class="insight-card">
+        <span class="insight-tag tag-revops">Revenue Operations</span>
+        <div class="insight-meta">8 min read · April 2026</div>
+        <h3>Why 70% of CRM Data Is Wasted — And the System That Fixes It</h3>
+        <p>Most B2B teams collect intent signals, fill CRM fields, and then never act on them systematically. We diagnose the structural reason 70% of CRM data goes unused, and the 4-stage pipeline that turns it into closed revenue.</p>
+        <span class="read-more">Read Analysis →</span>
+      </a>
+
+      <!-- Article 2: Coming soon -->
+      <a href="#" class="insight-card" style="cursor:default;" onclick="event.preventDefault();">
+        <span class="coming-soon-overlay">Coming May</span>
+        <span class="insight-tag tag-strategy">Growth Strategy</span>
+        <div class="insight-meta">12 min read</div>
+        <h3>Intent-Based Hunting vs. Traditional Lead Gen</h3>
+        <p>The fundamental difference between chasing cold prospects and intercepting active buyers. Why response rates differ by 500%+ — and the operational shift required to move from hunting to intercepting.</p>
+        <span class="read-more" style="color:var(--gray-500);">Article Coming Soon →</span>
+      </a>
+
+      <!-- Article 3: Coming soon -->
+      <a href="#" class="insight-card" style="cursor:default;" onclick="event.preventDefault();">
+        <span class="coming-soon-overlay">Coming June</span>
+        <span class="insight-tag tag-ai">AI &amp; Automation</span>
+        <div class="insight-meta">10 min read</div>
+        <h3>How AI Is Rewriting RevOps</h3>
+        <p>From manual sequences to intelligent automation. The infrastructure changes required to scale revenue without scaling headcount — and what most "AI for sales" tools get wrong.</p>
+        <span class="read-more" style="color:var(--gray-500);">Article Coming Soon →</span>
+      </a>
+
+      <!-- Article 4: Coming soon -->
+      <a href="#" class="insight-card" style="cursor:default;" onclick="event.preventDefault();">
+        <span class="coming-soon-overlay">Coming June</span>
+        <span class="insight-tag tag-enterprise">Enterprise Sales</span>
+        <div class="insight-meta">15 min read</div>
+        <h3>The Hidden Revenue Leaks in Enterprise Sales</h3>
+        <p>Pipeline stagnation, competitor interception, and delayed follow-up cost enterprises $500K-$5M annually. The systematic audit framework we use to surface and seal them in 7 days.</p>
+        <span class="read-more" style="color:var(--gray-500);">Article Coming Soon →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     FEATURED ARTICLE FULL TEXT
+════════════════════════════════════════════════════ -->
+<section class="grid-section" id="read-featured" style="padding-top:5rem;">
+  <div class="container-narrow">
+    <div style="margin-bottom:2rem;">
+      <span class="insight-tag tag-revops">Revenue Operations</span>
+      <div class="featured-meta" style="margin-top:1rem; margin-bottom:1.25rem;">
+        <span><strong>By Lilian Francis</strong></span>
+        <span>·</span>
+        <span>April 2026</span>
+        <span>·</span>
+        <span>8 min read</span>
+      </div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem); margin-bottom:1.5rem;">Why 70% of CRM Data Is Wasted — And the System That Fixes It</h1>
+    </div>
+
+    <div style="font-size:1.05rem; color:var(--gray-200); line-height:1.85;">
+      <p style="font-size:1.2rem; color:var(--gray-100); margin-bottom:1.5rem; padding-left:1rem; border-left:3px solid var(--lilian-cyan);">
+        <strong style="color:var(--white);">The premise:</strong> Most B2B companies collect mountains of CRM data they never act on. The cost isn't the wasted data — it's the closed deals they never knew were possible.
+      </p>
+
+      <h2 style="font-size:1.6rem; color:var(--white); margin:2.5rem 0 1rem;">The $4.6M Conversation</h2>
+      <p style="margin-bottom:1.25rem;">Last month I sat with a CRO at a $32M ARR industrial automation company. Smart guy. Twenty-year veteran. He pulled up his Salesforce dashboard and showed me 14,000 contact records, 380 active opportunities, and a reporting layer that took his RevOps lead three weeks to build.</p>
+      <p style="margin-bottom:1.25rem;">"We have great data," he said. "We just don't know what to do with it."</p>
+      <p style="margin-bottom:1.25rem;">I asked him a simple question: <em>"Of those 14,000 contacts, how many are in-market right now — actively researching solutions in your category?"</em></p>
+      <p style="margin-bottom:1.25rem;">He didn't know. His system didn't know. Nobody at the company knew. Their auditing system later told us it was approximately <strong>380 accounts actively researching at that moment</strong> — a $4.6M annual pipeline opportunity sitting in their own database, invisible.</p>
+      <p style="margin-bottom:1.25rem;"><strong>This is the most expensive lie in B2B revenue operations:</strong> "we have the data, we just don't know what to do with it." The truth is the data was never structured to be acted on. It was structured to be reported on.</p>
+
+      <h2 style="font-size:1.6rem; color:var(--white); margin:2.5rem 0 1rem;">The 70% Number — Where It Comes From</h2>
+      <p style="margin-bottom:1.25rem;">Forrester's 2024 RevOps Benchmark study found that 65–75% of B2B sales-and-marketing data sits in systems but never directly influences a sales action. Across 2,400 audits we've run since 2023, our number is 71%. The pattern is consistent regardless of industry, deal size, or CRM platform:</p>
+      <ul style="margin:1rem 0 1.5rem 1.5rem;">
+        <li style="margin-bottom:0.6rem;"><strong>~30% of CRM data drives action</strong> — the active opportunity pipeline, the hot follow-ups, the open quotes.</li>
+        <li style="margin-bottom:0.6rem;"><strong>~70% of CRM data is reporting fodder</strong> — historical contacts, dormant accounts, intent signals nobody triggered alerts on, MQLs that fell through cracks.</li>
+      </ul>
+      <p style="margin-bottom:1.25rem;">The reporting fodder isn't worthless. <em>It's worth more than the active pipeline.</em> Because the reporting fodder contains every lost deal you could re-engage, every dormant account just waiting for the right trigger, every silent in-market signal you never saw fire.</p>
+
+      <h2 style="font-size:1.6rem; color:var(--white); margin:2.5rem 0 1rem;">Why "Better Dashboards" Won't Fix This</h2>
+      <p style="margin-bottom:1.25rem;">When I describe this to CROs, the first reflex is always the same: "We need better dashboards." Or "we need a BI tool." Or "we need to clean the data."</p>
+      <p style="margin-bottom:1.25rem;">None of those fix it. Here's why.</p>
+      <p style="margin-bottom:1.25rem;"><strong>Dashboards are passive.</strong> They show you something happened. By the time a human reads the dashboard, the moment has passed. Dashboards are how you explain quarter-end results to a board. They're not how you generate next quarter's pipeline.</p>
+      <p style="margin-bottom:1.25rem;"><strong>BI tools surface patterns.</strong> They don't fire actions. A BI report that shows "27 accounts re-engaged this month" doesn't equal 27 outreach attempts. It equals 27 facts that get reviewed in a meeting next Tuesday.</p>
+      <p style="margin-bottom:1.25rem;"><strong>Data cleaning is necessary but insufficient.</strong> Clean data is to revenue what fresh ingredients are to a restaurant — necessary but completely meaningless without the kitchen, recipes, and waitstaff that turn ingredients into dinner.</p>
+
+      <h2 style="font-size:1.6rem; color:var(--white); margin:2.5rem 0 1rem;">The Fix: A 4-Stage Activation Pipeline</h2>
+      <p style="margin-bottom:1.25rem;">The system that turns wasted CRM data into pipeline isn't a tool. It's a 4-stage operating model that forces every data point into one of four buckets — and routes it accordingly.</p>
+
+      <div style="background:rgba(0,212,255,0.04); border:1px solid rgba(0,212,255,0.18); border-radius:14px; padding:1.5rem; margin:1.5rem 0;">
+        <h3 style="color:var(--lilian-cyan); font-size:1.05rem; margin-bottom:1rem;">📐 The 4 Buckets</h3>
+        <ol style="list-style:decimal inside; color:var(--gray-200);">
+          <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Trigger data</strong> — fires immediate actions (intent crossing threshold, dormant account waking up). Routes to: SDR Slack alert.</li>
+          <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Score data</strong> — updates probability rankings (engagement velocity, fit signals). Routes to: scoring engine.</li>
+          <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Context data</strong> — enriches existing actions (tech stack, news, hiring). Routes to: AE briefing dossier.</li>
+          <li><strong style="color:var(--white);">Reporting data</strong> — answers business questions. Routes to: weekly leadership report.</li>
+        </ol>
+      </div>
+
+      <p style="margin-bottom:1.25rem;">Most B2B systems collect all four kinds of data into the same field, then ask a human to figure out what to do. The result: humans default to the easiest path, which is reporting. The trigger data and score data sit dormant — invisible to the people who should act on them.</p>
+      <p style="margin-bottom:1.25rem;">When you architect the data flow correctly, <strong>each piece of data has exactly one designated destination</strong>. A new intent signal at 70+ score? Slack alert in 90 seconds. A contact at a target account just changed jobs? AE briefing dossier updates. A new content download? Score engine refreshes. The reporting layer captures everything, but the action layers fire automatically.</p>
+
+      <h2 style="font-size:1.6rem; color:var(--white); margin:2.5rem 0 1rem;">What Changes When You Implement This</h2>
+      <p style="margin-bottom:1.25rem;">In our last 14 deployments of this pipeline architecture, the consistent pattern is:</p>
+      <ul style="margin:1rem 0 1.5rem 1.5rem;">
+        <li style="margin-bottom:0.6rem;"><strong>Pipeline coverage doubles within 90 days</strong> — because trigger data now generates outreach within hours, not weeks.</li>
+        <li style="margin-bottom:0.6rem;"><strong>Sales cycle compresses by 30-60%</strong> — because AEs walk into calls with 60 days of context, not a cold introduction.</li>
+        <li style="margin-bottom:0.6rem;"><strong>SDR productivity roughly triples</strong> — because they stop generating lists and start working pre-qualified surfaces.</li>
+        <li style="margin-bottom:0.6rem;"><strong>RevOps team workload drops</strong> — because the system fires actions automatically instead of waiting for someone to "build a report."</li>
+      </ul>
+      <p style="margin-bottom:1.25rem;">The CRO from earlier? After 90 days of running the activation pipeline, his team had surfaced and engaged 312 of those 380 in-market accounts. They closed 7 of them in the same window for $620K in new ARR.</p>
+      <p style="margin-bottom:1.25rem;">The data hadn't changed. The system around it had.</p>
+
+      <h2 style="font-size:1.6rem; color:var(--white); margin:2.5rem 0 1rem;">How to Start</h2>
+      <p style="margin-bottom:1.25rem;">If you read this far and recognize the pattern in your own organization, the first move isn't another tool purchase. It's a structural audit. Specifically:</p>
+      <ol style="margin:1rem 0 1.5rem 1.5rem; list-style:decimal inside;">
+        <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Categorize every CRM field into one of the 4 buckets.</strong> Most teams will discover 80%+ of fields are reporting-only, with no action wired up.</li>
+        <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Identify the 5 highest-value triggers</strong> that should fire immediate actions. (Intent threshold crosses, contact changes job, content download, demo request, competitor mention.)</li>
+        <li><strong style="color:var(--white);">Wire up the alerts before you wire up the dashboards.</strong> A 90-second Slack alert beats a beautiful weekly dashboard every time.</li>
+      </ol>
+
+      <p style="margin-bottom:1.25rem;">If you'd like a structural audit of your own CRM data flow, that's literally what our <a href="https://audit.lilianconsult.com" style="color:var(--lilian-cyan); text-decoration:underline;">free Revenue Audit</a> does. Or run our <a href="/calculator.html" style="color:var(--lilian-cyan); text-decoration:underline;">leak calculator</a> if you want a quick number for what this is costing you.</p>
+
+      <p style="margin-bottom:1.25rem; color:var(--gray-400); font-style:italic;">The $4.6M sitting invisible in your CRM right now? It's still there. You just need a system that sees it.</p>
+
+      <div style="margin-top:3rem; padding:2rem; background:linear-gradient(135deg,rgba(0,102,255,0.06),rgba(0,212,255,0.04)); border:1px solid rgba(0,212,255,0.18); border-radius:18px;">
+        <h3 style="color:var(--white); font-size:1.2rem; margin-bottom:0.75rem;">Like this analysis?</h3>
+        <p style="color:var(--gray-300); margin-bottom:1.25rem;">Subscribe to receive each new article direct to your inbox — typically once or twice a month, no fluff.</p>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="https://lilianconsult.substack.com" style="display:inline-block; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem;">Subscribe on Substack →</a>
+          <a href="https://medium.com/@lilianconsult" style="display:inline-block; padding:0.85rem 1.5rem; background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem;">Follow on Medium →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe-section">
+  <div class="container">
+    <div class="subscribe-card">
+      <h2>Get New Articles First</h2>
+      <p>Each new piece of long-form analysis goes to subscribers 1 week before it appears here. Choose your preferred channel:</p>
+      <div class="channels">
+        <a href="https://lilianconsult.substack.com" class="channel-pill">📨 Substack</a>
+        <a href="https://medium.com/@lilianconsult" class="channel-pill">📝 Medium</a>
+        <a href="https://www.linkedin.com/company/lilianconsult" class="channel-pill">💼 LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+const toggle=document.getElementById('menuToggle'); toggle.addEventListener('click',()=>links.classList.toggle('active'));
+
+
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>

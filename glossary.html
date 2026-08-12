@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RevOps Glossary | Lilian Consult — B2B Revenue Operations Terms Defined</title>
+<meta name="description" content="The definitive glossary of B2B revenue operations: ABM, ICP, GEO, intent data, lead scoring, programmatic SEO, and 25+ more terms with clear definitions and why each matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
+  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
+  --info:#6366F1; --violet:#7c3aed; --orange:#F97316; --pink:#EC4899;
+  --white:#FFFFFF; --gray-200:#E2E8F0; --gray-300:#CBD5E1; --gray-400:#94A3B8;
+  --gray-500:#64748B; --gray-600:#475569; --gray-700:#334155;
+}
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--navy-900); color:var(--gray-200); line-height:1.6; font-size:16px; }
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+.container-narrow { max-width:960px; margin:0 auto; padding:0 1.5rem; }
+
+.alert-bar { background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%); color:var(--white); text-align:center; padding:0.5rem 1rem; font-size:0.875rem; font-weight:500; position:relative; z-index:101; }
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
+.nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links > li > a, .nav-links > li > .nav-dropdown-toggle { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
+.nav-links > li > a::after, .nav-links > li > .nav-dropdown-toggle::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links > li > a:hover, .nav-links > li > .nav-dropdown-toggle:hover { color:var(--white); }
+.nav-links > li > a:hover::after, .nav-links > li > .nav-dropdown-toggle:hover::after { width:100%; }
+.nav-links a.active, .nav-links .nav-dropdown-toggle.active { color:var(--lilian-cyan); }
+.nav-links a.active::after, .nav-links .nav-dropdown-toggle.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); }
+.nav-cta::after { display:none !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit:hover { background:rgba(0,212,255,0.08); }
+.nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* HERO */
+.hero { padding:4.5rem 0 3rem; position:relative; overflow:hidden; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900); }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4; background-image:linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); }
+.hero-inner { position:relative; z-index:2; text-align:center; max-width:780px; margin:0 auto; }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; color:var(--white); line-height:1.1; margin-bottom:1.25rem; letter-spacing:-0.025em; }
+h1 span { color:var(--lilian-cyan); }
+.hero-sub { font-size:clamp(1.05rem,1.6vw,1.2rem); color:var(--gray-300); line-height:1.6; margin-bottom:1.5rem; }
+
+/* Footer */
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+@media (max-width:980px) {
+  .menu-toggle { display:block; }
+  .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; }
+  .nav-links.active { left:0; }
+  .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .nav-links a, .nav-links .nav-dropdown-toggle { font-size:1.1rem; }
+}
+
+/* GLOSSARY SPECIFIC */
+.glossary-section { padding:2rem 0 4rem; }
+
+/* Quick nav grid: A-Z + topic tags */
+.gloss-quicknav { display:flex; flex-direction:column; gap:1.25rem; padding:1.75rem; background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:18px; margin-bottom:2.5rem; }
+.gloss-quicknav h3 { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); }
+.gloss-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.gloss-tag { padding:0.4rem 0.9rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:100px; color:var(--gray-300); text-decoration:none; font-size:0.82rem; font-weight:500; transition:all 0.2s; cursor:pointer; }
+.gloss-tag:hover { background:rgba(0,212,255,0.1); border-color:rgba(0,212,255,0.3); color:var(--lilian-cyan); transform:translateY(-1px); }
+.gloss-tag.active { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); border-color:transparent; color:var(--white); box-shadow:0 4px 14px rgba(0,102,255,0.3); }
+
+/* Search */
+.gloss-search-wrap { position:relative; }
+.gloss-search { width:100%; padding:0.95rem 1.1rem 0.95rem 3rem; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); border-radius:12px; color:var(--white); font-size:1rem; font-family:inherit; transition:all 0.2s; }
+.gloss-search:focus { outline:none; border-color:var(--lilian-cyan); background:rgba(0,212,255,0.04); box-shadow:0 0 0 3px rgba(0,212,255,0.1); }
+.gloss-search::placeholder { color:var(--gray-500); }
+.gloss-search-icon { position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--gray-400); font-size:1.1rem; pointer-events:none; }
+
+/* Term cards */
+.gloss-grid { display:flex; flex-direction:column; gap:1rem; }
+.gloss-term { padding:2rem; background:rgba(11,20,55,0.55); border:1px solid rgba(255,255,255,0.07); border-radius:18px; transition:all 0.25s; scroll-margin-top:140px; }
+.gloss-term:hover { border-color:rgba(0,212,255,0.2); }
+.gloss-term-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+.gloss-term-title { font-size:1.4rem; font-weight:800; color:var(--white); letter-spacing:-0.01em; }
+.gloss-term-title small { font-weight:500; color:var(--gray-400); font-size:1rem; margin-left:0.5rem; }
+.gloss-term-cat { padding:0.35rem 0.85rem; border-radius:100px; font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; flex-shrink:0; }
+.cat-intel-pill { background:rgba(0,212,255,0.12); color:var(--lilian-cyan); border:1px solid rgba(0,212,255,0.25); }
+.cat-outreach-pill { background:rgba(124,58,237,0.12); color:#A78BFA; border:1px solid rgba(124,58,237,0.25); }
+.cat-ads-pill { background:rgba(249,115,22,0.12); color:var(--orange); border:1px solid rgba(249,115,22,0.25); }
+.cat-auto-pill { background:rgba(16,185,129,0.12); color:var(--success); border:1px solid rgba(16,185,129,0.25); }
+.cat-strategy-pill { background:rgba(236,72,153,0.12); color:#F472B6; border:1px solid rgba(236,72,153,0.25); }
+.cat-general-pill { background:rgba(245,158,11,0.12); color:var(--warning); border:1px solid rgba(245,158,11,0.25); }
+.gloss-term-def { font-size:1rem; color:var(--gray-200); line-height:1.7; margin-bottom:1rem; }
+.gloss-term-def strong { color:var(--white); }
+.gloss-term-why { padding:1rem 1.25rem; background:rgba(0,0,0,0.2); border-left:3px solid var(--lilian-cyan); border-radius:0 10px 10px 0; margin-bottom:1rem; font-size:0.92rem; color:var(--gray-300); line-height:1.65; }
+.gloss-term-why strong { color:var(--white); }
+.gloss-term-link { display:inline-flex; align-items:center; gap:0.4rem; color:var(--lilian-cyan); text-decoration:none; font-size:0.88rem; font-weight:600; transition:gap 0.2s; }
+.gloss-term-link:hover { gap:0.6rem; }
+
+/* No results state */
+.gloss-empty { text-align:center; padding:3rem; color:var(--gray-400); }
+.gloss-empty-icon { font-size:3rem; margin-bottom:1rem; opacity:0.5; }
+
+/* Final CTA */
+.final-cta { padding:5rem 0; }
+.final-cta-card { background:linear-gradient(135deg,rgba(0,102,255,0.1),rgba(0,212,255,0.05)); border:1px solid rgba(0,212,255,0.18); border-radius:28px; padding:3.5rem 2.5rem; text-align:center; position:relative; overflow:hidden; }
+.final-cta-card::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,255,0.1),transparent); top:-200px; left:50%; transform:translateX(-50%); pointer-events:none; }
+.final-cta-card h2 { position:relative; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.final-cta-card h2 span { color:var(--lilian-cyan); }
+.final-cta-card p { position:relative; font-size:1rem; color:var(--gray-300); max-width:540px; margin:0 auto 1.75rem; line-height:1.6; }
+.final-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.6rem; border-radius:12px; font-weight:600; font-size:0.95rem; text-decoration:none; transition:all 0.25s; }
+.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Free Resource · 25 Terms · No Signup</div>
+    <h1>The <span>RevOps Glossary</span></h1>
+    <p class="hero-sub">Every B2B revenue acronym defined plainly, with practical context on why each one matters for your pipeline. From ABM to Workflow Automation — bookmark this page.</p>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="glossary-section">
+  <div class="container-narrow">
+
+    <!-- Quick nav -->
+    <div class="gloss-quicknav">
+      <div>
+        <h3 style="margin-bottom:0.6rem;">🔎 Search</h3>
+        <div class="gloss-search-wrap">
+          <span class="gloss-search-icon">🔍</span>
+          <input class="gloss-search" id="glossSearch" type="search" placeholder="Search terms (e.g., 'lead scoring', 'GEO')…">
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:0.6rem;">📂 Filter by Category</h3>
+        <div class="gloss-tags" id="glossTags">
+          <a class="gloss-tag active" data-filter="all">🔍 All Terms</a><a class="gloss-tag" data-filter="intel">🎯 Revenue Intelligence (5)</a><a class="gloss-tag" data-filter="outreach">🤖 AI Outreach (2)</a><a class="gloss-tag" data-filter="ads">📣 Ads & Media (4)</a><a class="gloss-tag" data-filter="auto">⚡ Automation (5)</a><a class="gloss-tag" data-filter="strategy">📈 Strategy & Growth (5)</a><a class="gloss-tag" data-filter="general">📊 General B2B (4)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms -->
+    <div class="gloss-grid" id="glossGrid">
+      
+    <article class="gloss-term" id="abm" data-cat="intel" data-search="abm account-based marketing a b2b sales and marketing strategy that focuses resources on a specific list of high-value target accounts, treating each account as a market of one with personalized campaigns, content, and outreach.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">ABM <small>(Account-Based Marketing)</small></h2>
+        <span class="gloss-term-cat cat-intel-pill">Revenue Intelligence</span>
+      </div>
+      <p class="gloss-term-def">A B2B sales and marketing strategy that focuses resources on a specific list of high-value target accounts, treating each account as a market of one with personalized campaigns, content, and outreach.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Most B2B buyers are decision committees of 5-10 people. ABM coordinates messaging across the whole committee instead of converting one MQL at a time. The result: bigger deals, shorter cycles.</div>
+      <a href="/services/ads-media.html" class="gloss-term-link">Related service: Ads Media →</a>
+    </article>
+    <article class="gloss-term" id="acv" data-cat="general" data-search="acv annual contract value the total revenue from a single customer over a 12-month period, normalized regardless of contract length. (a 3-year, $300k deal has $100k acv.)">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">ACV <small>(Annual Contract Value)</small></h2>
+        <span class="gloss-term-cat cat-general-pill">General B2B</span>
+      </div>
+      <p class="gloss-term-def">The total revenue from a single customer over a 12-month period, normalized regardless of contract length. (A 3-year, $300K deal has $100K ACV.)</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> ACV is the cleanest way to compare deal sizes across customers. CAC, CAC payback, and unit economics all depend on ACV. The number that determines whether your business is healthy.</div>
+      <a href="/pricing.html" class="gloss-term-link">Related service: /Pricing →</a>
+    </article>
+    <article class="gloss-term" id="ai-personalization" data-cat="outreach" data-search="ai personalization multi-layer personalization at scale use of generative ai (typically gpt-4 or claude) to write outreach messages that reference each prospect's specific company, role, signals, and pain points. when done right, every email feels handcraf">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">AI Personalization <small>(Multi-Layer Personalization at Scale)</small></h2>
+        <span class="gloss-term-cat cat-outreach-pill">AI Outreach</span>
+      </div>
+      <p class="gloss-term-def">Use of generative AI (typically GPT-4 or Claude) to write outreach messages that reference each prospect's specific company, role, signals, and pain points. When done right, every email feels handcrafted; when done wrong, every email feels spammy.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> The difference between 1% reply rates and 8% reply rates often comes down to personalization layer count: contextual + positional + voice. Tools that only do {first_name} get filtered as spam. Tools with 3 layers convert.</div>
+      <a href="/services/ai-outreach.html" class="gloss-term-link">Related service: Ai Outreach →</a>
+    </article>
+    <article class="gloss-term" id="buyer-intent" data-cat="intel" data-search="buyer intent or "intent data" behavioral signals that indicate a company is actively researching solutions in your category. includes searches, content downloads, review-site visits, and competitor research.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Buyer Intent <small>(or "Intent Data")</small></h2>
+        <span class="gloss-term-cat cat-intel-pill">Revenue Intelligence</span>
+      </div>
+      <p class="gloss-term-def">Behavioral signals that indicate a company is actively researching solutions in your category. Includes searches, content downloads, review-site visits, and competitor research.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Without intent data, you're calling cold prospects who aren't ready to buy. With intent data, you're calling warm prospects who are 5-10× more likely to engage. It's the single biggest lever in modern B2B outbound.</div>
+      <a href="/methodologies/intent-based-hunting.html" class="gloss-term-link">Related service: Intent Based Hunting →</a>
+    </article>
+    <article class="gloss-term" id="cac" data-cat="general" data-search="cac customer acquisition cost the total sales and marketing cost to acquire one new customer. includes salaries, tools, ads, content, and agency fees — divided by closed-won customers in the period.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">CAC <small>(Customer Acquisition Cost)</small></h2>
+        <span class="gloss-term-cat cat-general-pill">General B2B</span>
+      </div>
+      <p class="gloss-term-def">The total sales and marketing cost to acquire one new customer. Includes salaries, tools, ads, content, and agency fees — divided by closed-won customers in the period.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> CAC measures how efficiently you're growing. CAC payback period (CAC / monthly gross profit) is the single best health metric for B2B. Under 12 months = healthy. Over 24 months = the business has a problem.</div>
+      <a href="/calculator.html" class="gloss-term-link">Related service: /Calculator →</a>
+    </article>
+    <article class="gloss-term" id="cold-outreach" data-cat="outreach" data-search="cold outreach cold email & linkedin outbound contact with prospects who haven't expressed interest in your product. done well, it generates qualified meetings. done poorly, it generates spam complaints, blacklisted domains, and zero pip">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Cold Outreach <small>(Cold Email & LinkedIn)</small></h2>
+        <span class="gloss-term-cat cat-outreach-pill">AI Outreach</span>
+      </div>
+      <p class="gloss-term-def">Outbound contact with prospects who haven't expressed interest in your product. Done well, it generates qualified meetings. Done poorly, it generates spam complaints, blacklisted domains, and zero pipeline.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Cold outreach is dead — but only the bad version. AI-personalized, intent-triggered cold outreach generates 4-7× the meetings of traditional cold blasts at a fraction of the cost.</div>
+      <a href="/services/ai-outreach.html" class="gloss-term-link">Related service: Ai Outreach →</a>
+    </article>
+    <article class="gloss-term" id="competitor-hijacking" data-cat="general" data-search="competitor hijacking defection-triggered outreach the systematic process of identifying competitors' unhappy customers (via review-site complaints, linkedin engagement, social listening) and engaging them with personalized outreach during their switc">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Competitor Hijacking <small>(Defection-Triggered Outreach)</small></h2>
+        <span class="gloss-term-cat cat-general-pill">General B2B</span>
+      </div>
+      <p class="gloss-term-def">The systematic process of identifying competitors' unhappy customers (via review-site complaints, LinkedIn engagement, social listening) and engaging them with personalized outreach during their switching window.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Your best new customer is your competitor's worst current one. Competitor Hijacking is the highest-converting B2B channel that exists — 22-34% reply rates and 60-day cycles — because the buyer has already decided to switch.</div>
+      <a href="/methodologies/competitor-hijacking.html" class="gloss-term-link">Related service: Competitor Hijacking →</a>
+    </article>
+    <article class="gloss-term" id="conquest-advertising" data-cat="ads" data-search="conquest advertising programmatic conquest a b2b paid media tactic where you target prospects who are visiting your competitors' websites, pricing pages, or review pages — serving them ads that highlight your differentiation at the moment of c">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Conquest Advertising <small>(Programmatic Conquest)</small></h2>
+        <span class="gloss-term-cat cat-ads-pill">Ads & Media</span>
+      </div>
+      <p class="gloss-term-def">A B2B paid media tactic where you target prospects who are visiting your competitors' websites, pricing pages, or review pages — serving them ads that highlight your differentiation at the moment of comparison.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> When a buyer is on a competitor's pricing page, they're 80% closer to a decision than the average prospect. Conquest ads intercept that decision moment legally and convert at 3-5× standard B2B ad rates.</div>
+      <a href="/services/ads-media.html" class="gloss-term-link">Related service: Ads Media →</a>
+    </article>
+    <article class="gloss-term" id="cpm---cpc" data-cat="ads" data-search="cpm / cpc cost per mille / click cpm is the cost to serve 1,000 ad impressions. cpc is the cost per click. these are the two most-quoted ad metrics — and the two most useless for measuring b2b success.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">CPM / CPC <small>(Cost Per Mille / Click)</small></h2>
+        <span class="gloss-term-cat cat-ads-pill">Ads & Media</span>
+      </div>
+      <p class="gloss-term-def">CPM is the cost to serve 1,000 ad impressions. CPC is the cost per click. These are the two most-quoted ad metrics — and the two most useless for measuring B2B success.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> B2B paid media should be measured in pipeline dollars, not impressions or clicks. Optimizing for low CPC often means buying low-quality traffic that doesn't convert. The right metric is cost-per-meeting or cost-per-pipeline-dollar.</div>
+      <a href="/services/ads-media.html" class="gloss-term-link">Related service: Ads Media →</a>
+    </article>
+    <article class="gloss-term" id="crm" data-cat="auto" data-search="crm customer relationship management the central database where all sales activity lives — accounts, contacts, opportunities, activities, notes, communication history. examples: salesforce, hubspot, pipedrive, close.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">CRM <small>(Customer Relationship Management)</small></h2>
+        <span class="gloss-term-cat cat-auto-pill">Automation</span>
+      </div>
+      <p class="gloss-term-def">The central database where all sales activity lives — accounts, contacts, opportunities, activities, notes, communication history. Examples: Salesforce, HubSpot, Pipedrive, Close.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Your CRM is the source of truth for revenue. Bad CRM hygiene = bad forecasting = missed quota = panic. Good CRM architecture is the foundation every other revenue tool depends on.</div>
+      <a href="/services/automation.html" class="gloss-term-link">Related service: Automation →</a>
+    </article>
+    <article class="gloss-term" id="ctr" data-cat="ads" data-search="ctr click-through rate the percentage of ad impressions that result in clicks. calculated as clicks / impressions × 100.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">CTR <small>(Click-Through Rate)</small></h2>
+        <span class="gloss-term-cat cat-ads-pill">Ads & Media</span>
+      </div>
+      <p class="gloss-term-def">The percentage of ad impressions that result in clicks. Calculated as clicks / impressions × 100.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> A high CTR feels good but means nothing if those clicks don't convert. We track CTR but optimize for downstream metrics: meeting bookings, opportunity creation, closed-won.</div>
+      <a href="/services/ads-media.html" class="gloss-term-link">Related service: Ads Media →</a>
+    </article>
+    <article class="gloss-term" id="domain-warmup" data-cat="strategy" data-search="domain warmup email sender reputation building the process of gradually building sender reputation on a new domain or mailbox by slowly increasing daily send volume, achieving inbox engagement, and authenticating with dkim/spf/dmarc.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Domain Warmup <small>(Email Sender Reputation Building)</small></h2>
+        <span class="gloss-term-cat cat-strategy-pill">Strategy & Growth</span>
+      </div>
+      <p class="gloss-term-def">The process of gradually building sender reputation on a new domain or mailbox by slowly increasing daily send volume, achieving inbox engagement, and authenticating with DKIM/SPF/DMARC.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> A cold domain that sends 100 emails on day one will land in spam folders for years. A warmed domain hits primary inbox at 95%+. Skipping warmup is the #1 reason cold email programs fail.</div>
+      <a href="/services/strategy-growth.html" class="gloss-term-link">Related service: Strategy Growth →</a>
+    </article>
+    <article class="gloss-term" id="email-deliverability" data-cat="strategy" data-search="email deliverability inbox placement performance the percentage of sent emails that land in the recipient's primary inbox vs. promotions, junk, or spam folders. affected by sender reputation, content, authentication, and engagement signals.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Email Deliverability <small>(Inbox Placement Performance)</small></h2>
+        <span class="gloss-term-cat cat-strategy-pill">Strategy & Growth</span>
+      </div>
+      <p class="gloss-term-def">The percentage of sent emails that land in the recipient's primary inbox vs. promotions, junk, or spam folders. Affected by sender reputation, content, authentication, and engagement signals.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> You can have the best-written email in the world. If it lands in spam, your reply rate is zero. Deliverability is the silent killer of most B2B email programs — and the easiest to diagnose with the right monitoring.</div>
+      <a href="/services/strategy-growth.html" class="gloss-term-link">Related service: Strategy Growth →</a>
+    </article>
+    <article class="gloss-term" id="geo" data-cat="strategy" data-search="geo generative engine optimization the practice of optimizing your brand to be cited and recommended by ai search engines (chatgpt, perplexity, google sge, claude) when buyers ask category-defining questions.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">GEO <small>(Generative Engine Optimization)</small></h2>
+        <span class="gloss-term-cat cat-strategy-pill">Strategy & Growth</span>
+      </div>
+      <p class="gloss-term-def">The practice of optimizing your brand to be cited and recommended by AI search engines (ChatGPT, Perplexity, Google SGE, Claude) when buyers ask category-defining questions.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> AI is becoming the new search layer. When a buyer asks ChatGPT 'what's the best B2B revenue platform?' — the brands cited in the answer get the meeting. GEO is the SEO of 2026. First movers win the decade.</div>
+      <a href="/services/strategy-growth.html" class="gloss-term-link">Related service: Strategy Growth →</a>
+    </article>
+    <article class="gloss-term" id="icp" data-cat="intel" data-search="icp ideal customer profile a detailed description of the company most likely to become a high-value, long-retention customer. includes industry, size, revenue, tech stack, geography, and behavioral fit signals.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">ICP <small>(Ideal Customer Profile)</small></h2>
+        <span class="gloss-term-cat cat-intel-pill">Revenue Intelligence</span>
+      </div>
+      <p class="gloss-term-def">A detailed description of the company most likely to become a high-value, long-retention customer. Includes industry, size, revenue, tech stack, geography, and behavioral fit signals.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> A bad ICP wastes 80% of outbound effort on companies that will never buy. A precise ICP focuses every resource on the accounts most likely to convert. The clearer your ICP, the more efficient every campaign.</div>
+      <a href="/services/revenue-intelligence.html" class="gloss-term-link">Related service: Revenue Intelligence →</a>
+    </article>
+    <article class="gloss-term" id="lead-routing" data-cat="auto" data-search="lead routing intelligent lead distribution the automated assignment of new leads to specific reps based on territory, account ownership, icp fit, intent score, language, or product line — fired within seconds of lead creation.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Lead Routing <small>(Intelligent Lead Distribution)</small></h2>
+        <span class="gloss-term-cat cat-auto-pill">Automation</span>
+      </div>
+      <p class="gloss-term-def">The automated assignment of new leads to specific reps based on territory, account ownership, ICP fit, intent score, language, or product line — fired within seconds of lead creation.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> The lead arrives → they wait 34 hours → competitor calls them first. Lead routing fixes the response-time problem that costs B2B teams 60% of inbound interest. The fastest router wins.</div>
+      <a href="/services/automation.html" class="gloss-term-link">Related service: Automation →</a>
+    </article>
+    <article class="gloss-term" id="lead-scoring" data-cat="auto" data-search="lead scoring predictive priority ranking a system that assigns numerical scores to leads based on fit, intent, and engagement — letting your team prioritize the hottest prospects first.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Lead Scoring <small>(Predictive Priority Ranking)</small></h2>
+        <span class="gloss-term-cat cat-auto-pill">Automation</span>
+      </div>
+      <p class="gloss-term-def">A system that assigns numerical scores to leads based on fit, intent, and engagement — letting your team prioritize the hottest prospects first.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Without scoring, every lead gets equal attention or random attention. With scoring, your team focuses on the 20% of leads driving 80% of pipeline. Modern AI scoring uses 75+ data points; manual scoring uses 5-10.</div>
+      <a href="/services/revenue-intelligence.html" class="gloss-term-link">Related service: Revenue Intelligence →</a>
+    </article>
+    <article class="gloss-term" id="mql" data-cat="intel" data-search="mql marketing qualified lead a lead who has shown enough interest (content downloads, repeat visits, form fills) to meet a marketing-defined threshold for being passed to sales — but isn't yet sales-qualified.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">MQL <small>(Marketing Qualified Lead)</small></h2>
+        <span class="gloss-term-cat cat-intel-pill">Revenue Intelligence</span>
+      </div>
+      <p class="gloss-term-def">A lead who has shown enough interest (content downloads, repeat visits, form fills) to meet a marketing-defined threshold for being passed to sales — but isn't yet sales-qualified.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> MQLs are the handoff point between marketing and sales. Most teams have unclear MQL definitions, leading to friction and lost leads. A well-defined MQL with intent + fit + engagement signals is the foundation of pipeline coverage.</div>
+      <a href="/services/revenue-intelligence.html" class="gloss-term-link">Related service: Revenue Intelligence →</a>
+    </article>
+    <article class="gloss-term" id="pipeline-coverage" data-cat="general" data-search="pipeline coverage forecast health ratio the ratio of total open pipeline to remaining quota. a 4× coverage means open pipeline is 4× the remaining number you need to close.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Pipeline Coverage <small>(Forecast Health Ratio)</small></h2>
+        <span class="gloss-term-cat cat-general-pill">General B2B</span>
+      </div>
+      <p class="gloss-term-def">The ratio of total open pipeline to remaining quota. A 4× coverage means open pipeline is 4× the remaining number you need to close.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Without coverage, you're flying blind on next quarter. Healthy B2B teams maintain 3-4× coverage. Below 2.5×, you're virtually guaranteed to miss quota. The leading indicator of revenue performance.</div>
+      <a href="/methodologies/intent-based-hunting.html" class="gloss-term-link">Related service: Intent Based Hunting →</a>
+    </article>
+    <article class="gloss-term" id="programmatic-seo" data-cat="strategy" data-search="programmatic seo scaled page generation using ai to generate hundreds of unique landing pages targeting specific buyer queries — typically "alternative to [competitor]" patterns, location pages, or use-case combinations.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Programmatic SEO <small>(Scaled Page Generation)</small></h2>
+        <span class="gloss-term-cat cat-strategy-pill">Strategy & Growth</span>
+      </div>
+      <p class="gloss-term-def">Using AI to generate hundreds of unique landing pages targeting specific buyer queries — typically "alternative to [competitor]" patterns, location pages, or use-case combinations.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Manual content creation produces 1-2 pages per week. Programmatic SEO produces 200+ ranked pages per month. The math is undeniable: more high-intent landing pages = more captured demand.</div>
+      <a href="/services/strategy-growth.html" class="gloss-term-link">Related service: Strategy Growth →</a>
+    </article>
+    <article class="gloss-term" id="retargeting" data-cat="ads" data-search="retargeting behavioral ad re-engagement showing ads to people who have previously visited your website, watched your videos, or engaged with your content — keeping you top-of-mind during their consideration period.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Retargeting <small>(Behavioral Ad Re-engagement)</small></h2>
+        <span class="gloss-term-cat cat-ads-pill">Ads & Media</span>
+      </div>
+      <p class="gloss-term-def">Showing ads to people who have previously visited your website, watched your videos, or engaged with your content — keeping you top-of-mind during their consideration period.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> B2B buying decisions take 60-180 days. Most prospects forget you 48 hours after their first visit. Retargeting closes that gap by reminding them you exist when they're back in research mode.</div>
+      <a href="/services/ads-media.html" class="gloss-term-link">Related service: Ads Media →</a>
+    </article>
+    <article class="gloss-term" id="revops" data-cat="auto" data-search="revops revenue operations the unified team that owns systems, data, and processes across marketing, sales, and customer success — eliminating silos and aligning everyone around revenue.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">RevOps <small>(Revenue Operations)</small></h2>
+        <span class="gloss-term-cat cat-auto-pill">Automation</span>
+      </div>
+      <p class="gloss-term-def">The unified team that owns systems, data, and processes across marketing, sales, and customer success — eliminating silos and aligning everyone around revenue.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Marketing, sales, and CS used to operate as separate fiefdoms with conflicting metrics. RevOps unifies them around shared metrics (ACV, CAC payback, retention) and shared infrastructure. The future of B2B is RevOps-led.</div>
+      <a href="/services/automation.html" class="gloss-term-link">Related service: Automation →</a>
+    </article>
+    <article class="gloss-term" id="seo" data-cat="strategy" data-search="seo search engine optimization the practice of optimizing your website and content to rank on google and bing for queries your buyers are searching. includes technical seo, on-page content, and backlinks.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">SEO <small>(Search Engine Optimization)</small></h2>
+        <span class="gloss-term-cat cat-strategy-pill">Strategy & Growth</span>
+      </div>
+      <p class="gloss-term-def">The practice of optimizing your website and content to rank on Google and Bing for queries your buyers are searching. Includes technical SEO, on-page content, and backlinks.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> SEO is still 40-60% of high-quality B2B inbound. Even with AI search rising, traditional Google still drives the majority of intent traffic. Companies that abandon SEO are leaving pipeline on the table.</div>
+      <a href="/services/strategy-growth.html" class="gloss-term-link">Related service: Strategy Growth →</a>
+    </article>
+    <article class="gloss-term" id="sql" data-cat="intel" data-search="sql sales qualified lead a lead that sales has personally vetted as a real opportunity — meeting bant or similar qualification criteria — and is now in active opportunity tracking in the crm.">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">SQL <small>(Sales Qualified Lead)</small></h2>
+        <span class="gloss-term-cat cat-intel-pill">Revenue Intelligence</span>
+      </div>
+      <p class="gloss-term-def">A lead that sales has personally vetted as a real opportunity — meeting BANT or similar qualification criteria — and is now in active opportunity tracking in the CRM.</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> SQLs are the leading indicator of next-quarter revenue. SQL volume × win rate × ACV = forecast. Pipeline coverage is just the SQL count divided by quota.</div>
+      <a href="/methodologies/intent-based-hunting.html" class="gloss-term-link">Related service: Intent Based Hunting →</a>
+    </article>
+    <article class="gloss-term" id="workflow-automation" data-cat="auto" data-search="workflow automation cross-system orchestration tools like n8n, make.com, and zapier that connect different software systems, enabling actions to fire across them automatically based on triggers (form submission, status change, calendar event, etc)">
+      <div class="gloss-term-header">
+        <h2 class="gloss-term-title">Workflow Automation <small>(Cross-System Orchestration)</small></h2>
+        <span class="gloss-term-cat cat-auto-pill">Automation</span>
+      </div>
+      <p class="gloss-term-def">Tools like n8n, Make.com, and Zapier that connect different software systems, enabling actions to fire across them automatically based on triggers (form submission, status change, calendar event, etc).</p>
+      <div class="gloss-term-why"><strong>Why this matters:</strong> Most B2B teams have 15-20 disconnected tools. Workflow automation is the glue that turns them into one self-running system. The difference between a team running tools and a team running infrastructure.</div>
+      <a href="/services/automation.html" class="gloss-term-link">Related service: Automation →</a>
+    </article>
+    </div>
+
+    <div class="gloss-empty" id="glossEmpty" style="display:none;">
+      <div class="gloss-empty-icon">📭</div>
+      <h3 style="color:var(--white); font-size:1.2rem; margin-bottom:0.4rem;">No terms found</h3>
+      <p>Try a different search or clear the filter.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-card">
+      <h2>Now You Know the Terms. <span>Let's Build the System.</span></h2>
+      <p>Knowing the vocabulary is step one. Building the infrastructure is step two. Run our free Revenue Audit and we'll show you which of these capabilities are missing in your stack.</p>
+      <div class="final-cta-buttons">
+        <a href="https://audit.lilianconsult.com" class="btn-primary">🔍 Run Free Audit Now →</a>
+        <a href="https://calendly.com/lilian-lilianconsult" class="btn-secondary">Book 15-Min Strategy Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script>
+const toggle=document.getElementById('menuToggle');
+if(toggle) toggle.addEventListener('click',()=>links.classList.toggle('active'));
+
+(function(){
+  const search=document.getElementById('glossSearch');
+  const tags=document.querySelectorAll('#glossTags .gloss-tag');
+  const grid=document.getElementById('glossGrid');
+  const empty=document.getElementById('glossEmpty');
+  const terms=document.querySelectorAll('.gloss-term');
+  let activeFilter='all';
+  
+  function applyFilters(){
+    const query=search.value.toLowerCase().trim();
+    let visible=0;
+    terms.forEach(term => {
+      const matchesCat = activeFilter==='all' || term.dataset.cat===activeFilter;
+      const matchesSearch = !query || term.dataset.search.includes(query);
+      const show = matchesCat && matchesSearch;
+      term.style.display = show ? 'block' : 'none';
+      if(show) visible++;
+    });
+    empty.style.display = visible===0 ? 'block' : 'none';
+    grid.style.display = visible===0 ? 'none' : 'flex';
+  }
+  
+  search.addEventListener('input',applyFilters);
+  tags.forEach(tag => tag.addEventListener('click',()=>{
+    tags.forEach(t => t.classList.remove('active'));
+    tag.classList.add('active');
+    activeFilter=tag.dataset.filter;
+    applyFilters();
+  }));
+})();
+
+
+
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>

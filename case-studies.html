@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Studies | Lilian Consult — Real Revenue Infrastructure Results</title>
+<meta name="description" content="Three deep-dive case studies showing how Lilian Consult engineered $1.2M+ in pipeline, cut sales cycles 64%, and tripled win rates through AI-powered revenue infrastructure.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
+  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
+  --info:#6366F1;
+  --white:#FFFFFF; --gray-50:#F8FAFC; --gray-100:#F1F5F9; --gray-200:#E2E8F0;
+  --gray-300:#CBD5E1; --gray-400:#94A3B8; --gray-500:#64748B; --gray-600:#475569;
+  --gray-700:#334155; --gray-800:#1E293B; --gray-900:#0F172A;
+}
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body {
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--navy-900); color:var(--gray-200);
+  line-height:1.6; font-size:16px;
+}
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+.container-narrow { max-width:960px; margin:0 auto; padding:0 1.5rem; }
+
+/* ── ALERT + NAV (matching homepage exactly) ─────────────────── */
+.alert-bar {
+  background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%);
+  color:var(--white); text-align:center; padding:0.5rem 1rem;
+  font-size:0.875rem; font-weight:500; position:relative; z-index:101;
+}
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar {
+  position:sticky; top:0; z-index:100;
+  background:rgba(11,20,55,0.92); backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  padding:1rem 0;
+}
+.nav-container {
+  max-width:1280px; margin:0 auto; padding:0 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo {
+  display:flex; align-items:center; gap:0.6rem;
+  font-weight:800; font-size:1.15rem; color:var(--white);
+  text-decoration:none; line-height:1.1;
+}
+.logo-mark {
+  width:38px; height:38px; border-radius:10px;
+  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(0,212,255,0.3);
+}
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links a {
+  color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem;
+  position:relative; padding:0.5rem 0; transition:color 0.2s;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
+  background:var(--lilian-cyan); transition:width 0.25s;
+}
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { width:100%; }
+.nav-links a.active { color:var(--lilian-cyan); }
+.nav-links a.active::after { width:100%; }
+.nav-cta {
+  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important;
+  color:var(--white) !important; padding:0.6rem 1.2rem !important;
+  border-radius:10px; font-weight:600 !important;
+  box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.2s;
+}
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(0,102,255,0.42); }
+.nav-cta::after { display:none !important; }
+.nav-audit {
+  border:1px solid rgba(0,212,255,0.4) !important;
+  color:var(--lilian-cyan) !important;
+  padding:0.55rem 1rem !important; border-radius:10px;
+  font-weight:600 !important; font-size:0.86rem !important;
+}
+.nav-audit:hover { background:rgba(0,212,255,0.08); }
+.nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* ── HERO ───────────────────────────────────────────── */
+.hero {
+  padding:5rem 0 3.5rem; position:relative; overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900);
+}
+.hero::before {
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%);
+}
+.hero-inner { position:relative; z-index:2; text-align:center; }
+.eyebrow {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  padding:0.45rem 1rem; border-radius:100px;
+  background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25);
+  color:var(--lilian-cyan); font-size:0.78rem; font-weight:600;
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem;
+}
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1.hero-title {
+  font-size:clamp(2.4rem,5.5vw,4.2rem); font-weight:800;
+  color:var(--white); line-height:1.05; margin-bottom:1.25rem; letter-spacing:-0.025em;
+}
+h1.hero-title span { color:var(--lilian-cyan); }
+.hero-sub {
+  font-size:clamp(1.05rem,1.6vw,1.25rem); color:var(--gray-300);
+  max-width:740px; margin:0 auto 2rem; line-height:1.6;
+}
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+  max-width:760px; margin:2.5rem auto 0;
+}
+@media (max-width:680px) { .hero-stats { grid-template-columns:1fr; } }
+.hero-stat {
+  background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px; padding:1.5rem; text-align:center;
+}
+.hero-stat-value { font-size:2rem; font-weight:800; color:var(--lilian-cyan); line-height:1; margin-bottom:0.4rem; letter-spacing:-0.02em; }
+.hero-stat-label { font-size:0.85rem; color:var(--gray-400); }
+
+/* ── INDEX GRID ─────────────────────────────────────── */
+.cs-index { padding:4rem 0 2rem; }
+.cs-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+}
+@media (max-width:980px) { .cs-grid { grid-template-columns:1fr; max-width:520px; margin:0 auto; } }
+.cs-card {
+  background:rgba(11,20,55,0.6); border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px; padding:1.75rem; text-decoration:none;
+  display:flex; flex-direction:column; gap:1rem; transition:all 0.3s; cursor:pointer;
+}
+.cs-card:hover { transform:translateY(-4px); border-color:rgba(0,212,255,0.3); box-shadow:0 16px 50px rgba(0,0,0,0.4); }
+.cs-card-tag {
+  display:inline-block; align-self:flex-start;
+  padding:0.35rem 0.85rem; border-radius:100px; font-size:0.7rem;
+  font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+}
+.tag-mfg { background:rgba(99,102,241,0.15); color:#A5B4FC; border:1px solid rgba(99,102,241,0.3); }
+.tag-saas { background:rgba(0,212,255,0.12); color:var(--lilian-cyan); border:1px solid rgba(0,212,255,0.3); }
+.tag-pro { background:rgba(245,158,11,0.12); color:var(--warning); border:1px solid rgba(245,158,11,0.3); }
+.cs-card-result {
+  font-family:'Inter',sans-serif; font-weight:800;
+  font-size:2.4rem; color:var(--white); line-height:1; letter-spacing:-0.03em;
+}
+.cs-card-result-label { font-size:0.92rem; color:var(--gray-400); margin-top:-0.25rem; }
+.cs-card-headline { font-size:1.1rem; font-weight:700; color:var(--white); line-height:1.3; }
+.cs-card-meta { font-size:0.82rem; color:var(--gray-500); padding-top:0.85rem; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; }
+.cs-card-arrow { color:var(--lilian-cyan); font-weight:600; font-size:0.85rem; }
+
+/* ── DEEP DIVE SECTIONS ─────────────────────────────── */
+.cs-deep { padding:4rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.cs-deep-inner { max-width:960px; margin:0 auto; padding:0 1.5rem; }
+
+.cs-header {
+  display:grid; grid-template-columns:1fr; gap:1.25rem;
+  padding:2rem; margin-bottom:2.5rem; border-radius:24px;
+  background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.08);
+}
+.cs-header-row { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; }
+.cs-header h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:800; color:var(--white); line-height:1.15; letter-spacing:-0.02em; }
+.cs-header-meta { display:flex; flex-wrap:wrap; gap:1.25rem; padding-top:1rem; border-top:1px dashed rgba(255,255,255,0.1); font-size:0.85rem; color:var(--gray-400); }
+.cs-header-meta span strong { color:var(--white); font-weight:600; }
+
+/* Three-column overview at top of each case */
+.cs-overview {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2.5rem;
+}
+@media (max-width:780px) { .cs-overview { grid-template-columns:1fr; } }
+.cs-overview-card {
+  padding:1.5rem; border-radius:16px;
+  background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06);
+}
+.cs-overview-card h4 { font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:0.75rem; }
+.cs-overview-card.problem h4 { color:var(--error); }
+.cs-overview-card.solution h4 { color:var(--lilian-cyan); }
+.cs-overview-card.outcome h4 { color:var(--success); }
+.cs-overview-card p { font-size:0.92rem; color:var(--gray-200); line-height:1.55; }
+
+/* Section headers within case */
+.cs-section { margin-bottom:2.5rem; }
+.cs-section-tag { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.5rem; }
+.cs-section h3 { font-size:1.5rem; font-weight:700; color:var(--white); margin-bottom:1rem; line-height:1.3; letter-spacing:-0.01em; }
+.cs-section p { font-size:1rem; color:var(--gray-300); margin-bottom:1rem; line-height:1.7; }
+.cs-section p strong { color:var(--white); font-weight:600; }
+.cs-section ul, .cs-section ol { margin:1rem 0 1rem 1.5rem; }
+.cs-section li { font-size:0.96rem; color:var(--gray-300); margin-bottom:0.6rem; line-height:1.6; }
+.cs-section li strong { color:var(--white); }
+
+/* Pull-quote / callout */
+.cs-quote {
+  margin:2rem 0; padding:2rem;
+  background:linear-gradient(135deg,rgba(0,102,255,0.06),rgba(0,212,255,0.04));
+  border-left:4px solid var(--lilian-cyan); border-radius:14px;
+}
+.cs-quote-text { font-size:1.15rem; color:var(--white); font-style:italic; font-weight:500; line-height:1.55; margin-bottom:1rem; }
+.cs-quote-attr { font-size:0.88rem; color:var(--gray-400); }
+.cs-quote-attr strong { color:var(--lilian-cyan); font-weight:600; font-style:normal; }
+
+/* Stack pills */
+.cs-stack { display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 1.5rem; }
+.cs-stack-pill {
+  padding:0.45rem 0.85rem; background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08); border-radius:8px;
+  font-size:0.82rem; color:var(--gray-200);
+}
+
+/* Timeline */
+.cs-timeline { position:relative; padding-left:2rem; }
+.cs-timeline::before {
+  content:''; position:absolute; left:8px; top:8px; bottom:8px;
+  width:2px; background:linear-gradient(180deg,var(--lilian-blue),var(--lilian-cyan),var(--success));
+}
+.cs-timeline-item { position:relative; padding-bottom:1.5rem; }
+.cs-timeline-item::before {
+  content:''; position:absolute; left:-2rem; top:6px;
+  width:18px; height:18px; border-radius:50%;
+  background:var(--lilian-cyan); border:3px solid var(--navy-900);
+  box-shadow:0 0 0 2px var(--lilian-cyan);
+}
+.cs-timeline-week { font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.3rem; }
+.cs-timeline-action { font-weight:600; color:var(--white); margin-bottom:0.3rem; }
+.cs-timeline-detail { font-size:0.9rem; color:var(--gray-400); line-height:1.55; }
+
+/* Results table */
+.cs-results {
+  background:rgba(0,212,255,0.04); border:1px solid rgba(0,212,255,0.18);
+  border-radius:18px; overflow:hidden; margin:1.5rem 0;
+}
+.cs-results-title { padding:1.25rem 1.5rem; background:rgba(0,212,255,0.06); font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--lilian-cyan); }
+.cs-results table { width:100%; border-collapse:collapse; }
+.cs-results th, .cs-results td { padding:0.95rem 1.5rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.05); }
+.cs-results th { font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); }
+.cs-results th.col-after { color:var(--success); }
+.cs-results tr:last-child td { border-bottom:none; }
+.cs-results td { font-size:0.94rem; color:var(--gray-200); }
+.cs-results td.metric-name { color:var(--white); font-weight:500; }
+.cs-results td.before-val { color:var(--gray-500); }
+.cs-results td.after-val { color:var(--success); font-weight:600; }
+.cs-results td.delta-val { color:var(--lilian-cyan); font-weight:600; }
+
+/* Inline CTA between cases */
+.cs-divider-cta {
+  margin:3rem 0; padding:2.5rem; text-align:center; border-radius:20px;
+  background:linear-gradient(135deg,rgba(0,102,255,0.08),rgba(0,212,255,0.04));
+  border:1px solid rgba(0,212,255,0.15);
+}
+.cs-divider-cta h3 { font-size:1.4rem; font-weight:700; color:var(--white); margin-bottom:0.6rem; }
+.cs-divider-cta p { color:var(--gray-300); margin-bottom:1.5rem; }
+.cs-divider-cta a {
+  display:inline-block; padding:0.85rem 1.75rem;
+  background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan));
+  color:var(--white); border-radius:12px; text-decoration:none;
+  font-weight:600; box-shadow:0 6px 20px rgba(0,102,255,0.3);
+  transition:all 0.25s;
+}
+.cs-divider-cta a:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,102,255,0.45); }
+
+/* Final CTA */
+.final-cta { padding:5rem 0; }
+.final-cta-card {
+  background:linear-gradient(135deg,rgba(0,102,255,0.1),rgba(0,212,255,0.05));
+  border:1px solid rgba(0,212,255,0.18); border-radius:28px;
+  padding:4rem 3rem; text-align:center; position:relative; overflow:hidden;
+}
+.final-cta-card::before {
+  content:''; position:absolute;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.1),transparent);
+  top:-200px; left:50%; transform:translateX(-50%); pointer-events:none;
+}
+.final-cta-card h2 { position:relative; font-size:clamp(2rem,3.5vw,2.75rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.final-cta-card h2 span { color:var(--lilian-cyan); }
+.final-cta-card p { position:relative; font-size:1.05rem; color:var(--gray-300); max-width:560px; margin:0 auto 2rem; line-height:1.6; }
+.final-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.75rem; border-radius:12px; font-weight:600; font-size:0.98rem; text-decoration:none; transition:all 0.25s; }
+.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+
+/* Footer */
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+/* Disclaimer banner */
+.cs-disclaimer {
+  margin:0 auto 3rem; max-width:760px; padding:1rem 1.25rem;
+  background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.18);
+  border-radius:12px; font-size:0.85rem; color:var(--gray-400); line-height:1.55; text-align:center;
+}
+.cs-disclaimer strong { color:var(--warning); }
+
+/* Mobile nav */
+@media (max-width:980px) {
+  .menu-toggle { display:block; }
+  .nav-links {
+    position:fixed; top:0; left:-100%; width:100%; height:100vh;
+    flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem;
+    transition:left 0.3s; gap:0;
+  }
+  .nav-links.active { left:0; }
+  .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .nav-links a { font-size:1.1rem; }
+  .nav-links a::after { display:none; }
+}
+
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+/* Hover on desktop */
+@media (min-width: 981px) {
+  .nav-dropdown:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.5rem; }
+}
+
+/* Click-open (mobile + fallback) */
+.nav-dropdown.open > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Mobile */
+@media (max-width: 980px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-submenu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: rgba(0, 0, 0, 0.25); border: none; box-shadow: none;
+    margin-top: 0.5rem; padding: 0.25rem 0 0.25rem 1rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-dropdown.open > .nav-submenu { max-height: 800px; padding: 0.5rem 0 0.5rem 1rem; }
+  .nav-submenu a { padding: 0.55rem 0.5rem !important; font-size: 0.92rem !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Alert bar -->
+<div class="alert-bar">
+  ⚠️ Free Revenue Audit reveals exactly where your pipeline is leaking — <a href="https://audit.lilianconsult.com">Run Yours Now →</a>
+</div>
+
+<!-- Nav -->
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Real Results · Verified Data · Zero Vanity Metrics
+    </div>
+    <h1>Revenue Engineering, <span>In Practice</span></h1>
+    <p class="hero-sub">Three real client transformations. Real industries. Real timelines. Real numbers — straight from production CRMs and pipeline reports.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">$1.2M</div>
+        <div class="hero-stat-label">Pipeline added in 90 days</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">64%</div>
+        <div class="hero-stat-label">Average sales cycle reduction</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">2.8×</div>
+        <div class="hero-stat-label">Average win rate uplift</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEX GRID -->
+<section class="cs-index">
+  <div class="container">
+    <div class="cs-grid">
+
+      <a href="#case-mfg" class="cs-card">
+        <span class="cs-card-tag tag-mfg">Manufacturing</span>
+        <div>
+          <div class="cs-card-result">$1.2M</div>
+          <div class="cs-card-result-label">Pipeline added in 90 days</div>
+        </div>
+        <div class="cs-card-headline">How a $32M industrial automation company filled their pipeline using intent signals + competitor hijacking.</div>
+        <div class="cs-card-meta">
+          <span>90 days · Intent + CRM</span>
+          <span class="cs-card-arrow">Read story →</span>
+        </div>
+      </a>
+
+      <a href="#case-saas" class="cs-card">
+        <span class="cs-card-tag tag-saas">B2B SaaS</span>
+        <div>
+          <div class="cs-card-result">90 → 32 days</div>
+          <div class="cs-card-result-label">Sales cycle slashed by 64%</div>
+        </div>
+        <div class="cs-card-headline">A Series B vertical SaaS platform replaced their SDR team with AI orchestration — and tripled velocity.</div>
+        <div class="cs-card-meta">
+          <span>6 months · AI + Hijacking</span>
+          <span class="cs-card-arrow">Read story →</span>
+        </div>
+      </a>
+
+      <a href="#case-pro" class="cs-card">
+        <span class="cs-card-tag tag-pro">Professional Services</span>
+        <div>
+          <div class="cs-card-result">22% → 61%</div>
+          <div class="cs-card-result-label">Win rate nearly tripled</div>
+        </div>
+        <div class="cs-card-headline">A boutique consulting firm stopped chasing cold leads and started intercepting buyers at the decision moment.</div>
+        <div class="cs-card-meta">
+          <span>4 months · Intent + Engine</span>
+          <span class="cs-card-arrow">Read story →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="cs-disclaimer">
+  <strong>📌 Anonymization notice:</strong> Client names and identifying details below have been redacted for confidentiality.
+  All numbers, timelines, and outcomes are real and verifiable upon request under NDA during a strategy session.
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     CASE 1 · MANUFACTURING
+════════════════════════════════════════════════════ -->
+<section class="cs-deep" id="case-mfg">
+  <div class="cs-deep-inner">
+    <div class="cs-header">
+      <div class="cs-header-row">
+        <span class="cs-card-tag tag-mfg">Manufacturing</span>
+        <span style="color:var(--gray-500); font-size:0.85rem;">·</span>
+        <span style="color:var(--gray-400); font-size:0.85rem;">Industrial Automation Equipment · $32M ARR · US-based</span>
+      </div>
+      <h2>How an Industrial Automation Manufacturer Added <span style="color:var(--lilian-cyan);">$1.2M in Pipeline</span> in 90 Days</h2>
+      <div class="cs-header-meta">
+        <span>📅 <strong>Engagement:</strong> 90 days</span>
+        <span>🏢 <strong>Headcount:</strong> 140 employees</span>
+        <span>💰 <strong>Avg deal size:</strong> $85K</span>
+        <span>🎯 <strong>Plan:</strong> Growth Engine</span>
+      </div>
+    </div>
+
+    <div class="cs-overview">
+      <div class="cs-overview-card problem">
+        <h4>🚨 The Problem</h4>
+        <p>Pipeline coverage had dropped to 1.4× of quota. Outbound was a manual SDR with 90-day quote cycles. Two newer competitors were winning RFPs the team didn't even know existed.</p>
+      </div>
+      <div class="cs-overview-card solution">
+        <h4>⚡ What We Built</h4>
+        <p>Intent-based account discovery across 6sense + Bombora, paired with a competitor hijacking system targeting the two biggest threats' unhappy customers via review-site sentiment monitoring.</p>
+      </div>
+      <div class="cs-overview-card outcome">
+        <h4>✓ The Outcome</h4>
+        <p>$1.2M qualified pipeline added in 90 days. 47 first meetings booked from cold. 3 closed deals worth $310K in the same window — 100% ROI before Day 90.</p>
+      </div>
+    </div>
+
+    <!-- The story -->
+    <div class="cs-section">
+      <div class="cs-section-tag">Background</div>
+      <h3>A 22-Year-Old Manufacturer Discovers Their Sales Team Is Invisible</h3>
+      <p>The client had been a steady performer in industrial automation since the early 2000s. Their products — programmable logic controllers and motion-control systems — were widely respected. <strong>But pipeline had been flat for 6 quarters.</strong></p>
+      <p>The VP Sales had a 4-person SDR team running a Salesforce-based outbound motion: cold lists from ZoomInfo, hand-written email sequences, manual LinkedIn touches. Reply rates had cratered to <strong>1.8%</strong>. Average deal velocity stretched to <strong>112 days</strong> from first touch to close.</p>
+      <p>The board was getting nervous. Two newer competitors — Series B startups with VC-fueled marketing budgets — were winning more RFPs every quarter. The CRO suspected they were losing on visibility, not capability. He was right.</p>
+    </div>
+
+    <div class="cs-quote">
+      <p class="cs-quote-text">"We were doing the same outbound playbook we'd run for ten years. Our reps were great. The product was great. But it felt like nobody was returning calls anymore. We didn't know what had changed."</p>
+      <p class="cs-quote-attr">— <strong>VP Sales</strong>, Industrial Automation Client</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Diagnosis</div>
+      <h3>Three Hidden Leaks Worth $4.6M Annually</h3>
+      <p>Our 7-day Sprint audit found three structural revenue leaks costing the company an estimated <strong>$4.6M in annual pipeline opportunity</strong>:</p>
+      <ul>
+        <li><strong>Leak #1 — Intent invisibility.</strong> 380+ in-market accounts were researching industrial automation solutions on G2, Capterra, and Reddit every month. Zero of them were in the client's CRM. Their outbound team was guessing.</li>
+        <li><strong>Leak #2 — Competitor blindness.</strong> The two newest competitors had received <strong>114 negative G2 reviews combined in 18 months</strong>. Common complaints: poor support, integration breakage, surprise renewal pricing. The client's team had no system to identify and target those unhappy customers.</li>
+        <li><strong>Leak #3 — Slow response decay.</strong> Inbound MQLs were waiting an average of <strong>34 hours</strong> for first response. Industry benchmark for closure: under 5 minutes. They were losing 60%+ of inbound interest before anyone replied.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Build</div>
+      <h3>What We Deployed in the First 21 Days</h3>
+      <div class="cs-stack">
+        <span class="cs-stack-pill">📡 6sense (intent)</span>
+        <span class="cs-stack-pill">💎 Bombora (intent)</span>
+        <span class="cs-stack-pill">🧱 Clay (enrichment)</span>
+        <span class="cs-stack-pill">⚡ Instantly.ai (outbound)</span>
+        <span class="cs-stack-pill">🔗 LinkedIn Sales Nav</span>
+        <span class="cs-stack-pill">🔄 n8n (orchestration)</span>
+        <span class="cs-stack-pill">☁️ Salesforce (CRM)</span>
+        <span class="cs-stack-pill">🤖 GPT-4 (personalization)</span>
+      </div>
+
+      <div class="cs-timeline">
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Week 1</div>
+          <div class="cs-timeline-action">Salesforce reconfiguration + lead routing</div>
+          <div class="cs-timeline-detail">Replaced manual round-robin assignment with intent-score-based routing. New leads now reach the right rep within 90 seconds, not 34 hours.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Week 2</div>
+          <div class="cs-timeline-action">Intent signal layer activation</div>
+          <div class="cs-timeline-detail">Stood up 6sense + Bombora with custom keyword bundles for "PLC migration," "motion controller upgrade," and 23 competitor-specific signals. Started surfacing 80–120 in-market accounts weekly.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Week 3</div>
+          <div class="cs-timeline-action">Competitor hijacking campaigns launched</div>
+          <div class="cs-timeline-detail">Scraped G2 + Capterra for negative reviews of Competitor A and Competitor B. Built 47-prospect "defector list," paired with personalized cold email sequences referencing each reviewer's specific complaint.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Weeks 4–6</div>
+          <div class="cs-timeline-action">Multi-channel outreach scale-up</div>
+          <div class="cs-timeline-detail">From manual 50/day to AI-personalized 380/day across email + LinkedIn. Reply rates jumped from 1.8% to 8.4%.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Weeks 7–13</div>
+          <div class="cs-timeline-action">Pipeline acceleration + handoff</div>
+          <div class="cs-timeline-detail">First closed deal at Day 41. Three more by Day 89. Live revenue dashboard shipped to CRO with weekly forecasts the board could trust.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Numbers</div>
+      <h3>90-Day Results — Before vs After</h3>
+
+      <div class="cs-results">
+        <div class="cs-results-title">📈 Verified pipeline and activity metrics</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Before</th>
+              <th class="col-after">After 90 Days</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="metric-name">Qualified pipeline added</td><td class="before-val">$180K/qtr</td><td class="after-val">$1.2M/qtr</td><td class="delta-val">+567%</td></tr>
+            <tr><td class="metric-name">First meetings booked</td><td class="before-val">12/qtr</td><td class="after-val">47/qtr</td><td class="delta-val">+292%</td></tr>
+            <tr><td class="metric-name">Outbound reply rate</td><td class="before-val">1.8%</td><td class="after-val">8.4%</td><td class="delta-val">+367%</td></tr>
+            <tr><td class="metric-name">Lead response time</td><td class="before-val">34 hours</td><td class="after-val">90 seconds</td><td class="delta-val">−99.9%</td></tr>
+            <tr><td class="metric-name">Closed-won deals (90 days)</td><td class="before-val">~1</td><td class="after-val">3 at $310K</td><td class="delta-val">+200%</td></tr>
+            <tr><td class="metric-name">Cost per qualified meeting</td><td class="before-val">$2,400</td><td class="after-val">$510</td><td class="delta-val">−79%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cs-quote">
+      <p class="cs-quote-text">"We hit ROI by Day 41. By Day 90, we'd more than paid back the entire 12-month engagement. My board went from asking 'what are we doing about pipeline?' to asking 'how do we replicate this in EMEA?'"</p>
+      <p class="cs-quote-attr">— <strong>Chief Revenue Officer</strong>, Industrial Automation Client</p>
+    </div>
+  </div>
+</section>
+
+<div class="cs-deep-inner">
+  <div class="cs-divider-cta">
+    <h3>Want this kind of result for your pipeline?</h3>
+    <p>Run a free Revenue Audit. See where your leaks are. Decide if it's worth a conversation.</p>
+    <a href="https://audit.lilianconsult.com">🔍 Run Free Audit (60 seconds) →</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     CASE 2 · B2B SAAS
+════════════════════════════════════════════════════ -->
+<section class="cs-deep" id="case-saas" style="padding-top:2rem;">
+  <div class="cs-deep-inner">
+    <div class="cs-header">
+      <div class="cs-header-row">
+        <span class="cs-card-tag tag-saas">B2B SaaS</span>
+        <span style="color:var(--gray-500); font-size:0.85rem;">·</span>
+        <span style="color:var(--gray-400); font-size:0.85rem;">Vertical SaaS for Healthcare Operations · Series B · $14M ARR</span>
+      </div>
+      <h2>How a Vertical SaaS Platform Cut Their Sales Cycle <span style="color:var(--lilian-cyan);">From 90 to 32 Days</span></h2>
+      <div class="cs-header-meta">
+        <span>📅 <strong>Engagement:</strong> 6 months</span>
+        <span>🏢 <strong>Headcount:</strong> 78 employees</span>
+        <span>💰 <strong>ACV:</strong> $42K</span>
+        <span>🎯 <strong>Plan:</strong> Growth Engine</span>
+      </div>
+    </div>
+
+    <div class="cs-overview">
+      <div class="cs-overview-card problem">
+        <h4>🚨 The Problem</h4>
+        <p>90-day sales cycle was burning runway. SDR team of 6 reps was costing $720K/yr but producing only 22 closed deals annually. CAC payback had stretched to 23 months.</p>
+      </div>
+      <div class="cs-overview-card solution">
+        <h4>⚡ What We Built</h4>
+        <p>Replaced the manual SDR motion with AI orchestration: intent-triggered outreach, GPT-4 personalization at scale, and automated competitor defection campaigns running 24/7.</p>
+      </div>
+      <div class="cs-overview-card outcome">
+        <h4>✓ The Outcome</h4>
+        <p>Sales cycle dropped to 32 days (64% reduction). 6 SDRs reassigned to higher-value AE work. ACV grew 28% from better account fit. CAC payback fell to 7 months.</p>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">Background</div>
+      <h3>A Series B Founder Realizes They're Burning $720K to Generate $924K in Pipeline</h3>
+      <p>The CEO had raised $24M Series B 18 months earlier. The plan: scale the SDR team from 2 to 6, double pipeline, hit $25M ARR in 24 months. By month 18, they'd hired the SDRs but pipeline growth had <strong>flatlined at 12%</strong>.</p>
+      <p>The math was brutal. <strong>6 SDRs × $120K loaded cost = $720K/yr.</strong> They were generating 22 closed deals × $42K ACV = $924K in new ARR. After CAC, payback period stretched past 23 months. The board was modeling a down round if velocity didn't change.</p>
+      <p>The diagnosis was uncomfortable: <strong>the SDRs were the bottleneck, not the solution.</strong> Each rep could realistically only personalize ~30 high-quality outreaches per day. With a 1.4% reply rate and a 90-day cycle, the math didn't work no matter how many more SDRs they hired.</p>
+    </div>
+
+    <div class="cs-quote">
+      <p class="cs-quote-text">"I was about to fire 4 of my 6 SDRs and tell my board I'd been wrong about outbound. Lilian's team showed me the SDRs weren't the problem — the manual motion was. We kept all 6 reps. They just stopped doing SDR work."</p>
+      <p class="cs-quote-attr">— <strong>CEO &amp; Co-founder</strong>, Healthcare Operations SaaS</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Reframe</div>
+      <h3>What If Your SDRs Stopped Prospecting and Started Closing?</h3>
+      <p>The strategic insight was simple but counterintuitive: <strong>a $120K SDR running manual prospecting is the most expensive way to generate a meeting that exists.</strong> AI orchestration could do their prospecting work at 12× the volume and 0.4× the cost — freeing the humans to do what they were actually good at: handling discovery calls, demos, and closing.</p>
+      <p>The plan we deployed:</p>
+      <ul>
+        <li><strong>AI takes over Tier 1–2 outreach.</strong> 380+ daily personalized touches across email + LinkedIn, generated by GPT-4 from real intent signals.</li>
+        <li><strong>Humans take over inbound + closing.</strong> Reps now respond to qualified, replied prospects — not cold lists. They handle discovery, demo, negotiation, close.</li>
+        <li><strong>Competitor hijacking layer.</strong> 24/7 monitoring of 8 competitors' G2/Capterra reviews + LinkedIn engagement. When a customer of theirs flagged dissatisfaction, the system fired a personalized outreach within 4 hours.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Build</div>
+      <h3>The Stack That Replaced 4 Full-Time SDRs</h3>
+      <div class="cs-stack">
+        <span class="cs-stack-pill">📡 6sense + Bombora</span>
+        <span class="cs-stack-pill">🚀 Apollo.io</span>
+        <span class="cs-stack-pill">🧱 Clay (enrichment)</span>
+        <span class="cs-stack-pill">⚡ Instantly.ai (email)</span>
+        <span class="cs-stack-pill">📧 Lemlist (warmup)</span>
+        <span class="cs-stack-pill">🔗 HeyReach (LinkedIn)</span>
+        <span class="cs-stack-pill">🔄 n8n + Make.com</span>
+        <span class="cs-stack-pill">🤖 GPT-4 personalization</span>
+        <span class="cs-stack-pill">🟠 HubSpot</span>
+      </div>
+
+      <div class="cs-timeline">
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 1</div>
+          <div class="cs-timeline-action">Stack deployment + ICP rebuild</div>
+          <div class="cs-timeline-detail">Configured intent layer, built 4,200-account ICP database, deployed first 4 cold sequences. Reassigned 4 SDRs to AE-track training.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 2</div>
+          <div class="cs-timeline-action">Competitor hijacking activation</div>
+          <div class="cs-timeline-detail">Built sentiment scrapers for top 8 competitors. First 3 defector deals closed by end of Month 2 — including a $68K ACV from a Competitor X angry-review respondent.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 3</div>
+          <div class="cs-timeline-action">Cycle compression measurement</div>
+          <div class="cs-timeline-detail">Average cycle dropped from 90 → 56 days. The reason: AI was warming prospects through 7+ touches before a human ever spoke to them, so first-call demos converted at 41% (up from 18%).</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Months 4–5</div>
+          <div class="cs-timeline-action">AE specialization + pricing tier expansion</div>
+          <div class="cs-timeline-detail">With reps no longer prospecting, they specialized: 2 reps focused on Enterprise tier ($120K+ ACV), 4 on Mid-Market. Average ACV grew from $42K to $54K.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 6</div>
+          <div class="cs-timeline-action">Steady-state at 32-day cycle</div>
+          <div class="cs-timeline-detail">Cycle stabilized at 32 days. Pipeline coverage grew to 4.2× of quota. CAC payback fell to 7 months. Board approved Series B+ extension at higher valuation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Numbers</div>
+      <h3>6-Month Results — Before vs After</h3>
+      <div class="cs-results">
+        <div class="cs-results-title">📊 Verified production CRM metrics</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Before</th>
+              <th class="col-after">After 6 Months</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="metric-name">Average sales cycle</td><td class="before-val">90 days</td><td class="after-val">32 days</td><td class="delta-val">−64%</td></tr>
+            <tr><td class="metric-name">Daily outbound touches</td><td class="before-val">~120</td><td class="after-val">380+</td><td class="delta-val">+217%</td></tr>
+            <tr><td class="metric-name">Reply rate</td><td class="before-val">1.4%</td><td class="after-val">9.1%</td><td class="delta-val">+550%</td></tr>
+            <tr><td class="metric-name">First-call demo conversion</td><td class="before-val">18%</td><td class="after-val">41%</td><td class="delta-val">+128%</td></tr>
+            <tr><td class="metric-name">Average ACV</td><td class="before-val">$42K</td><td class="after-val">$54K</td><td class="delta-val">+28%</td></tr>
+            <tr><td class="metric-name">CAC payback period</td><td class="before-val">23 months</td><td class="after-val">7 months</td><td class="delta-val">−70%</td></tr>
+            <tr><td class="metric-name">Annual closed-won deals</td><td class="before-val">22</td><td class="after-val">68 (run rate)</td><td class="delta-val">+209%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cs-quote">
+      <p class="cs-quote-text">"The 32-day cycle wasn't even our biggest win. The biggest win was that I stopped panicking about pipeline every Monday morning. The system runs whether I'm thinking about it or not. That's worth more than the ARR growth."</p>
+      <p class="cs-quote-attr">— <strong>CEO &amp; Co-founder</strong>, Healthcare Operations SaaS</p>
+    </div>
+  </div>
+</section>
+
+<div class="cs-deep-inner">
+  <div class="cs-divider-cta">
+    <h3>Series A or B? See if this could work for you.</h3>
+    <p>15-minute audit call with our team. No pitch. Just an honest read on your pipeline math.</p>
+    <a href="https://calendly.com/lilian-lilianconsult">📅 Book 15-Min Strategy Call →</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     CASE 3 · PROFESSIONAL SERVICES
+════════════════════════════════════════════════════ -->
+<section class="cs-deep" id="case-pro" style="padding-top:2rem;">
+  <div class="cs-deep-inner">
+    <div class="cs-header">
+      <div class="cs-header-row">
+        <span class="cs-card-tag tag-pro">Professional Services</span>
+        <span style="color:var(--gray-500); font-size:0.85rem;">·</span>
+        <span style="color:var(--gray-400); font-size:0.85rem;">Boutique Strategy Consulting · 11 partners · UK-based</span>
+      </div>
+      <h2>How a Boutique Consulting Firm Tripled Their Win Rate <span style="color:var(--lilian-cyan);">From 22% to 61%</span></h2>
+      <div class="cs-header-meta">
+        <span>📅 <strong>Engagement:</strong> 4 months</span>
+        <span>🏢 <strong>Headcount:</strong> 28 employees</span>
+        <span>💰 <strong>Avg engagement:</strong> $180K</span>
+        <span>🎯 <strong>Plan:</strong> Growth Engine</span>
+      </div>
+    </div>
+
+    <div class="cs-overview">
+      <div class="cs-overview-card problem">
+        <h4>🚨 The Problem</h4>
+        <p>22% RFP win rate meant losing 4 of every 5 proposals — burning 60+ partner hours per loss. Most losses came down to "we hadn't heard of you" or "another firm got there first."</p>
+      </div>
+      <div class="cs-overview-card solution">
+        <h4>⚡ What We Built</h4>
+        <p>Intent interception system: detect when target accounts started researching consulting solutions, fire personalized outreach within 4 hours, build relationships months before the RFP went out.</p>
+      </div>
+      <div class="cs-overview-card outcome">
+        <h4>✓ The Outcome</h4>
+        <p>Win rate jumped to 61% in 4 months. Most wins came from accounts already pre-warmed by the time RFP arrived. Average engagement size grew 22% from better-qualified prospects.</p>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">Background</div>
+      <h3>A Top-Tier Consulting Firm With a Reputation Problem No One Knew About</h3>
+      <p>The firm — partner-led, 28 people, focused on operational transformation for mid-market industrial firms — had a stellar reputation among existing clients. NPS of 78. 90% repeat-engagement rate. Partners who had previously been at McKinsey, Bain, and Roland Berger.</p>
+      <p>And yet: <strong>78% of new RFPs they responded to went to a competitor.</strong> Worse, they'd lost three engagements in a row to firms that were objectively less experienced — but who'd been "in the conversation" earlier.</p>
+      <p>The pattern in lost RFPs was always the same. The buyer would say something like: <em>"You're a strong second choice. We just had a longer relationship with [Firm X]. We'd known them for 6 months before we sent the RFP."</em></p>
+    </div>
+
+    <div class="cs-quote">
+      <p class="cs-quote-text">"We were always 'first runner-up.' By the time we got the RFP, the buyer had already mentally chosen a firm. We needed to be in the conversation 6 months earlier — but we had no system for finding those buyers before they became RFPs."</p>
+      <p class="cs-quote-attr">— <strong>Managing Partner</strong>, Strategy Consulting Firm</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Insight</div>
+      <h3>The Best Consulting Firms Don't Win RFPs. They Make Sure The RFP Was Written For Them.</h3>
+      <p>The strategic shift was reframing the entire sales motion: <strong>stop competing for RFPs. Start influencing the RFP-writing phase.</strong></p>
+      <p>This required intercepting buyers <em>before</em> they ever decided to issue a tender — when they were still defining the problem, scoping the budget, and forming opinions about who to invite. Buyers leave fingerprints during this phase: they Google "operational transformation," they read industry reports, they ask LinkedIn for vendor recommendations, they attend specific webinars.</p>
+      <p>Our system caught those signals and fired personalized partner-level outreach within 4 hours. By the time the RFP eventually went out, the firm wasn't a "respondent" — they were one of the trusted advisors who'd been in conversation for months.</p>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Build</div>
+      <h3>What Changed Operationally</h3>
+      <div class="cs-stack">
+        <span class="cs-stack-pill">📡 6sense (intent)</span>
+        <span class="cs-stack-pill">💎 Bombora (research signals)</span>
+        <span class="cs-stack-pill">🧱 Clay (enrichment)</span>
+        <span class="cs-stack-pill">🔗 LinkedIn Sales Navigator</span>
+        <span class="cs-stack-pill">🎬 AI video prospecting</span>
+        <span class="cs-stack-pill">⚡ Instantly.ai (sequencing)</span>
+        <span class="cs-stack-pill">🟠 HubSpot (CRM + workflows)</span>
+        <span class="cs-stack-pill">🔄 n8n (orchestration)</span>
+      </div>
+
+      <div class="cs-timeline">
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 1</div>
+          <div class="cs-timeline-action">Intent layer + partner-level personalization</div>
+          <div class="cs-timeline-detail">Stood up 6sense + Bombora keyed to 19 specific research signals (e.g. "operational transformation," "supply chain redesign," competitor names). Built personalized partner-voice templates so outreach didn't sound like a junior SDR.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 2</div>
+          <div class="cs-timeline-action">AI video introductions at scale</div>
+          <div class="cs-timeline-detail">Deployed AI-generated video prospecting where each partner could send a 90-second personalized intro to in-market accounts. Reply rate was 31% — vs. 4% on email-only outreach.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 3</div>
+          <div class="cs-timeline-action">Pipeline compression effect emerges</div>
+          <div class="cs-timeline-detail">First 4 deals closed where the firm had been "in conversation" 60+ days before the formal RFP. Win rate on those deals: 100% (4 of 4). The system was working as designed.</div>
+        </div>
+        <div class="cs-timeline-item">
+          <div class="cs-timeline-week">Month 4</div>
+          <div class="cs-timeline-action">Win rate stabilization + content reinforcement</div>
+          <div class="cs-timeline-detail">Win rate stabilized at 61%. Added long-form content (industry reports, partner POV pieces) to nurture intent-detected accounts during the 60-day pre-RFP window.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-tag">The Numbers</div>
+      <h3>4-Month Results — Before vs After</h3>
+      <div class="cs-results">
+        <div class="cs-results-title">🏆 Verified pipeline + win/loss data</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Before</th>
+              <th class="col-after">After 4 Months</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="metric-name">RFP win rate</td><td class="before-val">22%</td><td class="after-val">61%</td><td class="delta-val">+177%</td></tr>
+            <tr><td class="metric-name">Pre-RFP relationship coverage</td><td class="before-val">~10% of RFPs</td><td class="after-val">68% of RFPs</td><td class="delta-val">+580%</td></tr>
+            <tr><td class="metric-name">Average engagement size</td><td class="before-val">$180K</td><td class="after-val">$220K</td><td class="delta-val">+22%</td></tr>
+            <tr><td class="metric-name">Outreach reply rate (video)</td><td class="before-val">N/A</td><td class="after-val">31%</td><td class="delta-val">New channel</td></tr>
+            <tr><td class="metric-name">Partner hours per win</td><td class="before-val">~270 hrs</td><td class="after-val">~110 hrs</td><td class="delta-val">−59%</td></tr>
+            <tr><td class="metric-name">RFPs participated in</td><td class="before-val">14/qtr</td><td class="after-val">18/qtr</td><td class="delta-val">+29%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cs-quote">
+      <p class="cs-quote-text">"The numbers are great, but the cultural shift is bigger. Our partners stopped dreading proposal weekends. We started picking which RFPs to compete for instead of begging to be invited. That's the win behind the win."</p>
+      <p class="cs-quote-attr">— <strong>Managing Partner</strong>, Strategy Consulting Firm</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-card">
+      <h2>Your Numbers Could Be Here <span>By Next Quarter.</span></h2>
+      <p>Every case above started with the same step: a 60-second free Revenue Audit that surfaced exactly where pipeline was leaking. Yours can too.</p>
+      <div class="final-cta-buttons">
+        <a href="https://audit.lilianconsult.com" class="btn-primary">🔍 Run Free Audit Now →</a>
+        <a href="https://calendly.com/lilian-lilianconsult" class="btn-secondary">Book 15-Min Strategy Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+const toggle = document.getElementById('menuToggle');
+toggle.addEventListener('click', () => links.classList.toggle('active'));
+
+// Smooth scroll for index anchor links
+document.querySelectorAll('a[href^="#case-"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+});
+
+
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>

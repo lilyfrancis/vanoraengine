@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Lilian Francis | Lilian Consult — Revenue Systems Architect</title>
+<meta name="description" content="Meet Lilian Francis — Revenue Systems Architect with 10+ years engineering AI-powered B2B growth infrastructure across Nigeria, UK, US and Canada.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root { --lilian-navy:#0B1437; --navy-900:#0A0E1A; --lilian-blue:#0066FF; --lilian-cyan:#00D4FF; --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626; --info:#6366F1; --violet:#7c3aed; --white:#FFFFFF; --gray-50:#F8FAFC; --gray-200:#E2E8F0; --gray-300:#CBD5E1; --gray-400:#94A3B8; --gray-500:#64748B; --gray-600:#475569; --gray-700:#334155; --gray-800:#1E293B; --gray-900:#0F172A; }
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--navy-900); color:var(--gray-200); line-height:1.6; font-size:16px; }
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+.container-narrow { max-width:880px; margin:0 auto; padding:0 1.5rem; }
+
+.alert-bar { background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%); color:var(--white); text-align:center; padding:0.5rem 1rem; font-size:0.875rem; font-weight:500; position:relative; z-index:101; }
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
+.nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links a { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links a:hover { color:var(--white); } .nav-links a:hover::after { width:100%; }
+.nav-links a.active { color:var(--lilian-cyan); } .nav-links a.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); }
+.nav-cta::after { display:none !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit:hover { background:rgba(0,212,255,0.08); } .nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* HERO */
+.hero { padding:5rem 0 3rem; position:relative; overflow:hidden; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900); }
+.hero-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center; position:relative; z-index:2; }
+@media (max-width:880px) { .hero-grid { grid-template-columns:1fr; gap:2rem; } }
+.hero-photo { width:100%; aspect-ratio:1; max-width:380px; border-radius:24px; background:linear-gradient(135deg,rgba(0,102,255,0.2),rgba(0,212,255,0.1)); border:2px solid rgba(0,212,255,0.25); display:flex; align-items:center; justify-content:center; font-size:5rem; box-shadow:0 20px 60px rgba(0,0,0,0.4); position:relative; overflow:hidden; }
+.hero-photo img { width:100%; height:100%; object-fit:cover; border-radius:22px; }
+.hero-photo-fallback { font-size:7rem; }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; color:var(--white); line-height:1.05; margin-bottom:0.85rem; letter-spacing:-0.025em; }
+.hero-title { font-size:1.05rem; color:var(--lilian-cyan); font-weight:600; margin-bottom:1.5rem; }
+.hero-bio-lede { font-size:1.05rem; color:var(--gray-300); line-height:1.7; }
+
+/* STATS */
+.stats-section { padding:3rem 0; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+@media (max-width:880px) { .stats-grid { grid-template-columns:repeat(2,1fr); } }
+.stat-card { padding:1.75rem 1.5rem; background:rgba(11,20,55,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:18px; text-align:center; }
+.stat-num { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--lilian-cyan); line-height:1; margin-bottom:0.4rem; letter-spacing:-0.02em; }
+.stat-label { font-size:0.85rem; color:var(--gray-400); }
+
+/* STORY */
+.story-section { padding:4rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.story-block { margin-bottom:2.5rem; }
+.story-block:last-child { margin-bottom:0; }
+.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.story-block h2 { font-size:clamp(1.6rem,2.8vw,2.1rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1.25rem; letter-spacing:-0.02em; }
+.story-block p { font-size:1rem; color:var(--gray-300); line-height:1.8; margin-bottom:1.25rem; }
+.story-block p strong { color:var(--white); }
+
+/* PILLAR CARDS */
+.pillars-section { padding:4rem 0; border-top:1px solid rgba(255,255,255,0.05); background:rgba(11,20,55,0.3); }
+.pillars-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+@media (max-width:880px) { .pillars-grid { grid-template-columns:1fr; } }
+.pillar-card { padding:2rem; background:rgba(11,20,55,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:18px; }
+.pillar-icon { font-size:2rem; margin-bottom:1rem; }
+.pillar-card h3 { font-size:1.2rem; font-weight:700; color:var(--white); margin-bottom:0.6rem; }
+.pillar-card p { font-size:0.94rem; color:var(--gray-300); line-height:1.65; }
+
+/* GLOBAL */
+.global-section { padding:4rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.global-card { padding:2.5rem; background:rgba(11,20,55,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:24px; }
+.global-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.5rem; }
+@media (max-width:680px) { .global-grid { grid-template-columns:repeat(2,1fr); } }
+.global-flag { padding:1.25rem; background:rgba(0,0,0,0.2); border-radius:14px; text-align:center; }
+.global-flag-emoji { font-size:2.2rem; margin-bottom:0.4rem; }
+.global-flag-country { font-size:0.95rem; font-weight:700; color:var(--white); margin-bottom:0.2rem; }
+.global-flag-city { font-size:0.78rem; color:var(--gray-400); }
+
+.section-title { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.section-sub { font-size:1rem; color:var(--gray-400); max-width:680px; margin-bottom:2rem; }
+
+/* FINAL CTA */
+.final-cta { padding:5rem 0; }
+.final-cta-card { background:linear-gradient(135deg,rgba(0,102,255,0.1),rgba(0,212,255,0.05)); border:1px solid rgba(0,212,255,0.18); border-radius:28px; padding:4rem 3rem; text-align:center; position:relative; overflow:hidden; }
+.final-cta-card::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,255,0.1),transparent); top:-200px; left:50%; transform:translateX(-50%); pointer-events:none; }
+.final-cta-card h2 { position:relative; font-size:clamp(1.8rem,3.2vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.final-cta-card h2 span { color:var(--lilian-cyan); }
+.final-cta-card p { position:relative; font-size:1rem; color:var(--gray-300); max-width:560px; margin:0 auto 2rem; line-height:1.6; }
+.final-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.75rem; border-radius:12px; font-weight:600; font-size:0.95rem; text-decoration:none; transition:all 0.25s; }
+.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
+
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+/* Hover on desktop */
+@media (min-width: 981px) {
+  .nav-dropdown:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.5rem; }
+}
+
+/* Click-open (mobile + fallback) */
+.nav-dropdown.open > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Mobile */
+@media (max-width: 980px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-submenu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: rgba(0, 0, 0, 0.25); border: none; box-shadow: none;
+    margin-top: 0.5rem; padding: 0.25rem 0 0.25rem 1rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-dropdown.open > .nav-submenu { max-height: 800px; padding: 0.5rem 0 0.5rem 1rem; }
+  .nav-submenu a { padding: 0.55rem 0.5rem !important; font-size: 0.92rem !important; }
+}
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-photo">
+        <img src="images/lilyfrancis.png" alt="Lilian Francis — Founder &amp; Chief Revenue Architect, Lilian Consult" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <span class="hero-photo-fallback" style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">👩🏾‍💼</span>
+      </div>
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Founder &amp; Chief Revenue Architect</div>
+        <h1>Meet <span style="color:var(--lilian-cyan);">Lilian Francis</span></h1>
+        <p class="hero-title">Revenue Systems Architect · 10+ Years Engineering B2B Growth Infrastructure</p>
+        <p class="hero-bio-lede">Lilian doesn't run campaigns. She engineers the infrastructure that makes campaigns unnecessary — systematic revenue engines that turn buyer intent into closed deals while founders sleep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">$450M+</div><div class="stat-label">Pipeline Engineered</div></div>
+      <div class="stat-card"><div class="stat-num">150+</div><div class="stat-label">Systems Deployed</div></div>
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Countries Operating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="container-narrow">
+
+    <div class="story-block">
+      <div class="section-eyebrow">The Origin</div>
+      <h2>Why I Stopped Running Campaigns and Started Engineering Revenue</h2>
+      <p>For the first six years of my career, I did what most B2B marketing leaders do: I ran campaigns. Email sequences. Paid ads. Content calendars. Webinar funnels. Every quarter I'd hit my MQL number, get a high-five, and start over from zero the next quarter.</p>
+      <p>Then in 2019, I had a moment that changed everything. A client — a $40M ARR SaaS company — called and said: <em>"Your campaigns work great. But the second you stop running them, our pipeline collapses. We can't afford to keep paying agencies forever just to maintain a baseline."</em></p>
+      <p>That sentence reframed my entire career. <strong>Campaigns are temporary. Infrastructure is permanent.</strong> Most agencies sell you the first thing because it's how they stay employed. But what businesses actually need is the second thing — systems that compound, that operate without you, that make every deal you close make the next one easier.</p>
+      <p>So I stopped running campaigns. I started engineering revenue infrastructure. Same KPIs. Different operating model. The results haven't been close.</p>
+    </div>
+
+    <div class="story-block">
+      <div class="section-eyebrow">The Methodology</div>
+      <h2>Where the Engine Comes From</h2>
+      <p>The Intent-to-Revenue Engine™ wasn't designed in a strategy retreat. It came from <strong>2,400+ B2B audits I've personally run since 2021</strong>, mapping the exact patterns that separate companies that scale predictably from companies that grind through quarter after quarter of pipeline anxiety.</p>
+      <p>Across those audits, the same five structural gaps appeared in 90%+ of companies: poor intent visibility, slow scoring, generic outreach, premature human handoff, and zero compounding learning. The Engine is the systematic fix for all five — built once, refined across every industry from FinTech to industrial automation.</p>
+      <p>It's not theory. It's pattern recognition codified into a deployable operating system. <strong>Same architecture, calibrated to each client's specific context.</strong></p>
+    </div>
+
+    <div class="story-block">
+      <div class="section-eyebrow">The Mission</div>
+      <h2>Why I Operate Across Four Countries</h2>
+      <p>Lilian Consult isn't headquartered. We're <strong>distributed by design</strong>. Lagos. London. Texas. Quebec. Four countries, one team. Every client gets coverage across multiple time zones, regulatory frameworks, and market dynamics.</p>
+      <p>This matters because <strong>B2B revenue isn't a single-region game anymore</strong>. Your buyers, your competitors, and your talent are global. Your revenue infrastructure should be too. And being based in Nigeria gives us a structural cost advantage that we pass to clients — making world-class revenue engineering accessible to Series A startups, not just Fortune 500s.</p>
+      <p>It also means our team brings perspectives most consultancies don't: how to sell into emerging markets, how to operate across regulatory regimes, how to build infrastructure that works whether your customer is in Manhattan or Mumbai.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars-section">
+  <div class="container">
+    <div class="section-eyebrow">Operating Pillars</div>
+    <h2 class="section-title">What We Stand For</h2>
+    <p class="section-sub">Three non-negotiables that shape every engagement, every system, every recommendation.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">🏗️</div>
+        <h3>Infrastructure Over Campaigns</h3>
+        <p>Campaigns end. Systems compound. We build operating models that work without us — so when our engagement ends, you don't lose anything except the invoice.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🎯</div>
+        <h3>Outcomes Over Activity</h3>
+        <p>We don't sell hours, dashboards, or vanity metrics. We guarantee 100 qualified leads in 90 days. If the system doesn't deliver, we work for free until it does.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🌍</div>
+        <h3>Global Access, Local Knowledge</h3>
+        <p>We work across four countries because revenue isn't one-market. Every client gets multi-region coverage, multiple regulatory perspectives, and structurally lower delivery cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL FOOTPRINT -->
+<section class="global-section">
+  <div class="container">
+    <div class="global-card">
+      <div class="section-eyebrow">Global Footprint</div>
+      <h2 class="section-title">Operating Across 4 Countries, Built In Lagos</h2>
+      <p class="section-sub">Distributed team. Always-on coverage. Structurally lower costs that pass directly to clients.</p>
+      <div class="global-grid">
+        <div class="global-flag">
+          <div class="global-flag-emoji">🇬🇧</div>
+          <div class="global-flag-country">United Kingdom</div>
+          <div class="global-flag-city">London</div>
+        </div>
+        <div class="global-flag">
+          <div class="global-flag-emoji">🇺🇸</div>
+          <div class="global-flag-country">United States</div>
+          <div class="global-flag-city">Texas</div>
+        </div>
+        <div class="global-flag">
+          <div class="global-flag-emoji">🇨🇦</div>
+          <div class="global-flag-country">Canada</div>
+          <div class="global-flag-city">Quebec</div>
+        </div>
+        <div class="global-flag" style="border:1px solid rgba(0,212,255,0.3);">
+          <div class="global-flag-emoji">🇳🇬</div>
+          <div class="global-flag-country">Nigeria</div>
+          <div class="global-flag-city">Lagos · HQ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-card">
+      <h2>Want to Talk With <span>Lilian Directly?</span></h2>
+      <p>Most strategy calls are with our Revenue Architect team. Founders booking the Growth Engine plan get direct access to Lilian. Book your free 15-minute audit call below.</p>
+      <div class="final-cta-buttons">
+        <a href="https://calendly.com/lilian-lilianconsult" class="btn-primary">📅 Book 15-Min Strategy Call</a>
+        <a href="https://audit.lilianconsult.com" class="btn-secondary">🔍 Run Free Audit First</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script>
+const toggle=document.getElementById('menuToggle'); toggle.addEventListener('click',()=>links.classList.toggle('active'));
+
+
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>

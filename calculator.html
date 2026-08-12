@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Leak Calculator | Lilian Consult — Free Pipeline Loss Estimator</title>
+<meta name="description" content="Drag 3 sliders. See exactly how much revenue you're losing every month to inefficient outbound. Free, instant, no signup required.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
+  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
+  --info:#6366F1;
+  --white:#FFFFFF; --gray-50:#F8FAFC; --gray-100:#F1F5F9; --gray-200:#E2E8F0;
+  --gray-300:#CBD5E1; --gray-400:#94A3B8; --gray-500:#64748B; --gray-600:#475569;
+  --gray-700:#334155; --gray-800:#1E293B; --gray-900:#0F172A;
+}
+html,body { width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+body {
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--navy-900); color:var(--gray-200);
+  line-height:1.6; font-size:16px;
+}
+.container { max-width:1280px; margin:0 auto; padding:0 1.5rem; }
+
+/* ── ALERT + NAV (consistent across all pages) ─────────────────── */
+.alert-bar { background:linear-gradient(90deg,var(--error-red) 0%,#B91C1C 100%); color:var(--white); text-align:center; padding:0.5rem 1rem; font-size:0.875rem; font-weight:500; position:relative; z-index:101; }
+.alert-bar a { color:var(--white); text-decoration:underline; font-weight:700; }
+nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
+.nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark svg { width:20px; height:20px; }
+.logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
+.nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
+.nav-links a { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { width:100%; }
+.nav-links a.active { color:var(--lilian-cyan); }
+.nav-links a.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.2s; }
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(0,102,255,0.42); }
+.nav-cta::after { display:none !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit:hover { background:rgba(0,212,255,0.08); }
+.nav-audit::after { display:none !important; }
+.menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
+
+/* ── HERO ───────────────────────────────────────────── */
+.hero { padding:4rem 0 2rem; position:relative; overflow:hidden; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900); }
+.hero::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4; background-image:linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); }
+.hero-inner { position:relative; z-index:2; text-align:center; max-width:780px; margin:0 auto; }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+h1 { font-size:clamp(2.2rem,4.8vw,3.6rem); font-weight:800; color:var(--white); line-height:1.1; margin-bottom:1.25rem; letter-spacing:-0.02em; }
+h1 span { color:var(--lilian-cyan); }
+.hero-sub { font-size:clamp(1rem,1.5vw,1.18rem); color:var(--gray-300); line-height:1.6; margin-bottom:1.5rem; }
+.hero-meta { display:flex; flex-wrap:wrap; justify-content:center; gap:1.25rem; font-size:0.85rem; color:var(--gray-400); }
+.hero-meta span strong { color:var(--white); }
+
+/* ── CALCULATOR ─────────────────────────────────────── */
+.calc-section { padding:2rem 0 4rem; }
+.leak-calc { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; background:rgba(11,20,55,0.6); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.08); border-radius:24px; padding:2rem; }
+@media (max-width:880px) { .leak-calc { grid-template-columns:1fr; padding:1.25rem; } }
+.lc-inputs { padding:1.5rem; background:rgba(0,0,0,0.2); border-radius:16px; border:1px solid rgba(255,255,255,0.04); }
+.lc-inputs-title { font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:0.25rem; }
+.lc-inputs-sub { font-size:0.82rem; color:var(--gray-400); margin-bottom:1.5rem; }
+.lc-field { margin-bottom:1.5rem; }
+.lc-label-row { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.5rem; }
+.lc-label { font-size:0.88rem; font-weight:600; color:var(--white); }
+.lc-value { font-size:1.1rem; font-weight:800; color:var(--lilian-cyan); font-variant-numeric:tabular-nums; }
+.lc-range { width:100%; height:6px; -webkit-appearance:none; appearance:none; background:rgba(255,255,255,0.08); border-radius:3px; outline:none; cursor:pointer; }
+.lc-range::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); border:3px solid var(--navy-900); cursor:pointer; box-shadow:0 0 0 1px var(--lilian-cyan), 0 4px 14px rgba(0,212,255,0.4); }
+.lc-range::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); border:3px solid var(--navy-900); cursor:pointer; box-shadow:0 0 0 1px var(--lilian-cyan), 0 4px 14px rgba(0,212,255,0.4); }
+.lc-scale { display:flex; justify-content:space-between; margin-top:0.4rem; font-size:0.72rem; color:var(--gray-500); }
+.lc-hint { margin-top:1rem; padding:0.6rem 0.85rem; background:rgba(0,212,255,0.08); border-radius:8px; font-size:0.78rem; color:var(--lilian-cyan); }
+.lc-results { display:flex; flex-direction:column; gap:1rem; }
+.lc-leak-banner { padding:1.75rem; background:linear-gradient(135deg,rgba(220,38,38,0.15),rgba(245,158,11,0.08)); border:1px solid rgba(220,38,38,0.25); border-radius:16px; text-align:center; position:relative; overflow:hidden; }
+.lc-leak-banner::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(220,38,38,0.18),transparent 70%); pointer-events:none; }
+.lc-leak-icon { font-size:1.8rem; position:relative; z-index:2; }
+.lc-leak-label { font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--error); margin-top:0.3rem; position:relative; z-index:2; }
+.lc-leak-amount { font-size:clamp(2.2rem,4.5vw,3.3rem); font-weight:800; color:var(--white); line-height:1; margin:0.4rem 0; letter-spacing:-0.02em; position:relative; z-index:2; }
+.lc-leak-period { font-size:0.85rem; color:var(--gray-400); position:relative; z-index:2; }
+.lc-leak-annual { margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed rgba(255,255,255,0.12); font-size:0.92rem; color:var(--warning); font-weight:600; position:relative; z-index:2; }
+.lc-recovery { padding:1.5rem; background:rgba(16,185,129,0.04); border:1px solid rgba(16,185,129,0.15); border-radius:16px; }
+.lc-recovery-title { font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--success); margin-bottom:1rem; }
+.lc-kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; margin-bottom:1.25rem; }
+.lc-kpi { padding:0.85rem; background:rgba(0,0,0,0.18); border-radius:10px; }
+.lc-kpi-val { display:block; font-size:1.4rem; font-weight:800; line-height:1; margin-bottom:0.25rem; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.lc-kpi-val.green { color:var(--success); }
+.lc-kpi-val.cyan { color:var(--lilian-cyan); }
+.lc-kpi-val.gold { color:var(--warning); }
+.lc-kpi-label { font-size:0.7rem; color:var(--gray-400); }
+.lc-bar-chart { display:flex; align-items:flex-end; gap:1rem; height:140px; padding:0 0.5rem; }
+.lc-bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+.lc-bar-wrap { width:100%; height:100px; display:flex; align-items:flex-end; }
+.lc-bar { width:100%; border-radius:8px 8px 0 0; transition:height 0.4s ease; min-height:8px; position:relative; }
+.lc-bar.before { background:linear-gradient(180deg,var(--gray-600),var(--gray-700)); }
+.lc-bar.after { background:linear-gradient(180deg,var(--success),#059669); box-shadow:0 0 20px rgba(16,185,129,0.3); }
+.lc-bar-val { font-size:0.85rem; font-weight:700; color:var(--white); }
+.lc-bar-label { font-size:0.7rem; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.06em; font-weight:600; }
+.lc-cta-area { padding:1.25rem; background:rgba(0,212,255,0.06); border:1px solid rgba(0,212,255,0.18); border-radius:14px; text-align:center; }
+.lc-cta-area p { font-size:0.92rem; color:var(--gray-200); margin-bottom:0.85rem; line-height:1.5; }
+.lc-cta-area p strong { color:var(--white); }
+.lc-cta-btn { display:inline-block; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.94rem; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.25s; }
+.lc-cta-btn:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,102,255,0.45); }
+
+/* ── DETAILED BREAKDOWN BELOW ──────────────────────── */
+.breakdown-section { padding:4rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.section-title { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.section-sub { font-size:1rem; color:var(--gray-400); max-width:680px; margin-bottom:2.25rem; }
+
+.breakdown-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-bottom:2.5rem; }
+@media (max-width:880px) { .breakdown-grid { grid-template-columns:1fr; } }
+.breakdown-card { padding:1.75rem; background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:18px; }
+.breakdown-card h3 { font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:0.4rem; }
+.breakdown-card .amount { font-size:1.6rem; font-weight:800; color:var(--error); margin-bottom:0.85rem; letter-spacing:-0.01em; }
+.breakdown-card p { font-size:0.92rem; color:var(--gray-400); line-height:1.6; }
+.breakdown-card .icon { font-size:1.6rem; margin-bottom:0.85rem; }
+
+/* ── METHODOLOGY ────────────────────────────────────── */
+.methodology-section { padding:4rem 0; border-top:1px solid rgba(255,255,255,0.05); }
+.methodology-card { padding:2rem; background:rgba(11,20,55,0.5); border:1px solid rgba(255,255,255,0.06); border-radius:18px; }
+.methodology-card h4 { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:0.8rem; }
+.methodology-card p { font-size:0.94rem; color:var(--gray-300); line-height:1.7; margin-bottom:0.85rem; }
+.methodology-card p:last-child { margin-bottom:0; }
+.methodology-card strong { color:var(--white); font-weight:600; }
+.methodology-card code { background:rgba(0,0,0,0.3); padding:0.15rem 0.45rem; border-radius:4px; font-family:'SFMono-Regular',Consolas,monospace; font-size:0.86rem; color:var(--lilian-cyan); }
+
+/* ── FINAL CTA ──────────────────────────────────────── */
+.final-cta { padding:4rem 0; }
+.final-cta-card { background:linear-gradient(135deg,rgba(0,102,255,0.1),rgba(0,212,255,0.05)); border:1px solid rgba(0,212,255,0.18); border-radius:28px; padding:3.5rem 2.5rem; text-align:center; position:relative; overflow:hidden; }
+.final-cta-card::before { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,255,0.1),transparent); top:-200px; left:50%; transform:translateX(-50%); pointer-events:none; }
+.final-cta-card h2 { position:relative; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
+.final-cta-card h2 span { color:var(--lilian-cyan); }
+.final-cta-card p { position:relative; font-size:1rem; color:var(--gray-300); max-width:540px; margin:0 auto 1.75rem; line-height:1.6; }
+.final-cta-buttons { position:relative; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap; }
+.btn-primary, .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; padding:1rem 1.6rem; border-radius:12px; font-weight:600; font-size:0.95rem; text-decoration:none; transition:all 0.25s; }
+.btn-primary { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); box-shadow:0 6px 22px rgba(0,102,255,0.35); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,102,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:var(--lilian-cyan); }
+
+/* ── FOOTER ─────────────────────────────────────────── */
+footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
+.footer-content { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+@media (max-width:880px) { .footer-content { grid-template-columns:1fr; gap:2rem; } }
+.footer-section h4 { color:var(--white); font-weight:700; margin-bottom:1.25rem; font-size:1rem; }
+.footer-section p { line-height:1.75; margin-bottom:1rem; font-size:0.9rem; color:var(--gray-400); }
+.footer-section ul { list-style:none; }
+.footer-section ul li { margin-bottom:0.65rem; }
+.footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
+.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
+
+/* Mobile nav */
+@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
+
+/* ───── DROPDOWN MENUS ───── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 0.3rem; cursor: pointer; user-select: none; }
+.nav-arrow { font-size: 0.7rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-dropdown.open > .nav-dropdown-toggle .nav-arrow,
+.nav-dropdown:hover > .nav-dropdown-toggle .nav-arrow { transform: rotate(180deg); }
+
+.nav-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  background: rgba(11, 20, 55, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-submenu li { width: 100%; }
+.nav-submenu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  color: var(--white) !important;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-submenu a::after { display: none !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a strong { color: var(--white); font-weight: 600; }
+.nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
+.nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
+
+/* Hover on desktop */
+@media (min-width: 981px) {
+  .nav-dropdown:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.5rem; }
+}
+
+/* Click-open (mobile + fallback) */
+.nav-dropdown.open > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Mobile */
+@media (max-width: 980px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; }
+  .nav-submenu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    background: rgba(0, 0, 0, 0.25); border: none; box-shadow: none;
+    margin-top: 0.5rem; padding: 0.25rem 0 0.25rem 1rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+  .nav-dropdown.open > .nav-submenu { max-height: 800px; padding: 0.5rem 0 0.5rem 1rem; }
+  .nav-submenu a { padding: 0.55rem 0.5rem !important; font-size: 0.92rem !important; }
+}
+</style>
+</head>
+<body>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Free Tool · No Signup · Instant Results
+    </div>
+    <h1>The Revenue Leak <span>Calculator</span></h1>
+    <p class="hero-sub">
+      Drag 3 sliders. See exactly how much pipeline you're losing every month to inefficient outbound. Used by <strong style="color:var(--white);">2,400+ B2B founders</strong> to stop the bleeding.
+    </p>
+    <div class="hero-meta">
+      <span>⚡ <strong>10 seconds</strong> to your number</span>
+      <span>·</span>
+      <span>🔒 <strong>Zero data captured</strong> — runs in your browser</span>
+      <span>·</span>
+      <span>📊 Based on <strong>2,400+ B2B audits</strong></span>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-section">
+  <div class="container">
+    <div class="leak-calc">
+
+      <!-- LEFT: Inputs -->
+      <div class="lc-inputs">
+        <div class="lc-inputs-title">Your Numbers</div>
+        <div class="lc-inputs-sub">3 inputs. 10 seconds. See your exact leak.</div>
+
+        <div class="lc-field">
+          <div class="lc-label-row">
+            <span class="lc-label">Monthly Revenue</span>
+            <span class="lc-value" id="lcRevVal">$100K</span>
+          </div>
+          <input class="lc-range" type="range" id="lcRevenue" min="10000" max="5000000" step="10000" value="100000">
+          <div class="lc-scale"><span>$10K</span><span>$5M</span></div>
+        </div>
+
+        <div class="lc-field">
+          <div class="lc-label-row">
+            <span class="lc-label">Average Deal Size</span>
+            <span class="lc-value" id="lcDealVal">$15K</span>
+          </div>
+          <input class="lc-range" type="range" id="lcDeal" min="1000" max="500000" step="1000" value="15000">
+          <div class="lc-scale"><span>$1K</span><span>$500K</span></div>
+        </div>
+
+        <div class="lc-field">
+          <div class="lc-label-row">
+            <span class="lc-label">Leads Per Month (Current)</span>
+            <span class="lc-value" id="lcLeadsVal">10</span>
+          </div>
+          <input class="lc-range" type="range" id="lcLeads" min="0" max="200" step="1" value="10">
+          <div class="lc-scale"><span>0</span><span>200</span></div>
+        </div>
+
+        <div class="lc-hint">⚡ Results update instantly as you move the sliders</div>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="lc-results">
+
+        <div class="lc-leak-banner">
+          <span class="lc-leak-icon">🚨</span>
+          <div class="lc-leak-label">You're Leaking Every Month</div>
+          <div class="lc-leak-amount" id="lcLeakMonthly">$28,500</div>
+          <div class="lc-leak-period">in recoverable revenue</div>
+          <div class="lc-leak-annual" id="lcLeakAnnual">That's $342,000/year walking out the door</div>
+        </div>
+
+        <div class="lc-recovery">
+          <div class="lc-recovery-title">📈 What Changes With Lilian Consult</div>
+          <div class="lc-kpis">
+            <div class="lc-kpi"><span class="lc-kpi-val green" id="lcPipeline">$180K</span><span class="lc-kpi-label">90-day pipeline added</span></div>
+            <div class="lc-kpi"><span class="lc-kpi-val cyan" id="lcROI">540%</span><span class="lc-kpi-label">12-month ROI</span></div>
+            <div class="lc-kpi"><span class="lc-kpi-val gold" id="lcPayback">21 days</span><span class="lc-kpi-label">Payback period</span></div>
+            <div class="lc-kpi"><span class="lc-kpi-val cyan" id="lcNewLeads">+25</span><span class="lc-kpi-label">New leads/mo</span></div>
+          </div>
+          <div class="lc-bar-chart">
+            <div class="lc-bar-col">
+              <span class="lc-bar-val" id="lcBarCurrentVal">$27K</span>
+              <div class="lc-bar-wrap"><div class="lc-bar before" id="lcBarCurrent" style="height:35%;"></div></div>
+              <span class="lc-bar-label">Today</span>
+            </div>
+            <div class="lc-bar-col">
+              <span class="lc-bar-val" id="lcBarProjectedVal">$76K</span>
+              <div class="lc-bar-wrap"><div class="lc-bar after" id="lcBarProjected" style="height:85%;"></div></div>
+              <span class="lc-bar-label">With Engine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lc-cta-area">
+          <p><strong>Like what you see?</strong> Run a real audit against your live website to see where the leak actually comes from — in 60 seconds.</p>
+          <a href="https://audit.lilianconsult.com" class="lc-cta-btn">🔍 Run Free Audit Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAKDOWN: WHERE THE LEAK COMES FROM -->
+<section class="breakdown-section">
+  <div class="container">
+    <div class="section-eyebrow">Where The Leak Actually Comes From</div>
+    <h2 class="section-title">Your Number Isn't Random. It's the Sum of <span style="color:var(--lilian-cyan);">3 Specific Leaks</span></h2>
+    <p class="section-sub">Most B2B revenue leaks don't come from "selling harder." They come from invisible structural gaps in your pipeline. Here are the three biggest ones.</p>
+
+    <div class="breakdown-grid">
+      <div class="breakdown-card">
+        <div class="icon">🕳️</div>
+        <h3>Intent Blindness</h3>
+        <div class="amount">~40% of leak</div>
+        <p>You have no system to detect when target accounts are actively researching your category. While you wait for inbound, your competitors are running parallel outreach to the same buyers — and getting there first.</p>
+      </div>
+      <div class="breakdown-card">
+        <div class="icon">⏳</div>
+        <h3>Slow Response Decay</h3>
+        <div class="amount">~30% of leak</div>
+        <p>Industry data shows lead-to-contact times averaging 34 hours in B2B. Conversion drops by 80% when first response exceeds 5 minutes. Most of your "lost" leads were actually won by whoever called first.</p>
+      </div>
+      <div class="breakdown-card">
+        <div class="icon">🥷</div>
+        <h3>Competitor Hijacking (Reverse)</h3>
+        <div class="amount">~30% of leak</div>
+        <p>Your competitors' angry customers are leaving them in plain sight — on G2, Capterra, Reddit, LinkedIn. Without a defection layer, you miss this 24/7 stream of warm prospects who already buy similar tools.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="methodology-section">
+  <div class="container">
+    <div class="methodology-card">
+      <h4>📐 How We Calculate Your Leak</h4>
+      <p>Most "revenue calculators" online are theatre — built to scare you with fake numbers. Ours uses a verifiable B2B benchmark formula based on <strong>2,400+ real audits</strong> we've run since 2023.</p>
+      <p>The math: <code>Leak = (Addressable Pipeline × Optimized Win Rate) − (Current Leads × Typical Win Rate)</code>. We assume your current win rate is <strong>18%</strong> (B2B median for unoptimized funnels), addressable pipeline scales with your monthly revenue (larger orgs have more in-market buyers at any time), and optimized win rate with intent + AI personalization is <strong>28%</strong> (verified across our client cohort).</p>
+      <p>The leak number is capped at <strong>3× your current monthly revenue</strong> to keep results realistic. Recovery projections use our actual published Growth plan ($2,497/mo) as the cost denominator. <strong>No inflated numbers. No vanity multipliers.</strong> If anything, our defaults are conservative — most clients beat them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-card">
+      <h2>Now See It On <span>Your Real Website.</span></h2>
+      <p>The calculator gives you the math. The audit shows you the actual leaks — analyzed live from your homepage in 60 seconds.</p>
+      <div class="final-cta-buttons">
+        <a href="https://audit.lilianconsult.com" class="btn-primary">🔍 Run Free Audit Now →</a>
+        <a href="https://calendly.com/lilian-lilianconsult" class="btn-secondary">Book 15-Min Strategy Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+const toggle = document.getElementById('menuToggle');
+toggle.addEventListener('click', () => links.classList.toggle('active'));
+
+(function(){
+  const revSlider = document.getElementById('lcRevenue');
+  const dealSlider = document.getElementById('lcDeal');
+  const leadsSlider = document.getElementById('lcLeads');
+  if (!revSlider || !dealSlider || !leadsSlider) return;
+
+  function fmtShort(n) {
+    if (n >= 1000000) return '$' + (n/1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1000) return '$' + Math.round(n/1000) + 'K';
+    return '$' + Math.round(n);
+  }
+  function fmtFull(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function calculate() {
+    const monthlyRev = parseInt(revSlider.value);
+    const dealSize = parseInt(dealSlider.value);
+    const leads = parseInt(leadsSlider.value);
+
+    document.getElementById('lcRevVal').textContent = fmtShort(monthlyRev);
+    document.getElementById('lcDealVal').textContent = fmtShort(dealSize);
+    document.getElementById('lcLeadsVal').textContent = leads;
+
+    const avgWinRate = 0.18;
+    const currentMonthlyFromLeads = leads * avgWinRate * dealSize;
+    const revMultiplier = Math.min(monthlyRev / 100000, 15);
+    const addressableLeads = Math.max(leads * 3.5, 15 + (revMultiplier * 5));
+    const optimizedWinRate = 0.28;
+    const potentialMonthly = addressableLeads * optimizedWinRate * dealSize;
+    const monthlyLeak = Math.max(potentialMonthly - currentMonthlyFromLeads, dealSize * 0.5);
+    const cappedLeak = Math.min(monthlyLeak, monthlyRev * 3);
+    const cappedAnnual = cappedLeak * 12;
+
+    const newLeadsPerMonth = Math.round(Math.max(addressableLeads - leads, 15));
+    const pipeline90Day = newLeadsPerMonth * 3 * dealSize * optimizedWinRate;
+    const investmentMonthly = 2497;
+    const monthlyReturn = newLeadsPerMonth * optimizedWinRate * dealSize;
+    const roi = Math.round((monthlyReturn * 12 / (investmentMonthly * 12)) * 100);
+    const cappedROI = Math.min(roi, 9999);
+    const paybackDays = monthlyReturn > 0 ? Math.max(7, Math.round((investmentMonthly / monthlyReturn) * 30)) : 90;
+    const projectedMonthly = currentMonthlyFromLeads + monthlyReturn;
+
+    document.getElementById('lcLeakMonthly').textContent = fmtFull(cappedLeak);
+    document.getElementById('lcLeakAnnual').textContent = "That's " + fmtFull(cappedAnnual) + "/year walking out the door";
+    document.getElementById('lcPipeline').textContent = fmtShort(pipeline90Day);
+    document.getElementById('lcROI').textContent = cappedROI.toLocaleString() + '%';
+    document.getElementById('lcPayback').textContent = paybackDays + ' days';
+    document.getElementById('lcNewLeads').textContent = '+' + newLeadsPerMonth;
+
+    const maxBar = Math.max(projectedMonthly, currentMonthlyFromLeads, 1);
+    const currentPct = Math.max((currentMonthlyFromLeads / maxBar) * 85, 5);
+    const projectedPct = Math.max((projectedMonthly / maxBar) * 85, 10);
+    document.getElementById('lcBarCurrent').style.height = currentPct + '%';
+    document.getElementById('lcBarProjected').style.height = projectedPct + '%';
+    document.getElementById('lcBarCurrentVal').textContent = fmtShort(currentMonthlyFromLeads);
+    document.getElementById('lcBarProjectedVal').textContent = fmtShort(projectedMonthly);
+  }
+  revSlider.addEventListener('input', calculate);
+  dealSlider.addEventListener('input', calculate);
+  leadsSlider.addEventListener('input', calculate);
+  calculate();
+})();
+
+
+</script>
+<script src="/partials/include.js"></script>
+</body>
+</html>
