@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Revenue Infrastructure Insights | Lilian Consult — AI-Powered RevOps Thought Leadership</title>
+<title>Revenue Infrastructure Insights | Vanora Partners Engine — AI-Powered RevOps Thought Leadership</title>
 <meta name="description" content="Strategic analysis on intent-based selling, AI-powered revenue operations, competitor hijacking, and B2B pipeline engineering. By Lilian Francis.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 :root {
-  --lilian-navy:#0B1437; --navy-900:#0A0E1A;
-  --lilian-blue:#0066FF; --lilian-cyan:#00D4FF;
+  --vanora-navy:#0B1437; --navy-900:#0A0E1A;
+  --vanora-blue:#0066FF; --vanora-cyan:#00D4FF;
   --success:#10B981; --warning:#F59E0B; --error:#EF4444; --error-red:#DC2626;
   --info:#6366F1; --violet:#7c3aed;
   --white:#FFFFFF; --gray-50:#F8FAFC; --gray-100:#F1F5F9; --gray-200:#E2E8F0;
@@ -32,18 +32,18 @@ body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; backgrou
 nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,0.08); padding:1rem 0; }
 .nav-container { max-width:1280px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; }
 .logo { display:flex; align-items:center; gap:0.6rem; font-weight:800; font-size:1.15rem; color:var(--white); text-decoration:none; line-height:1.1; }
-.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
+.logo-mark { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,212,255,0.3); }
 .logo-mark svg { width:20px; height:20px; }
 .logo-text-line2 { font-size:0.7rem; font-weight:500; color:var(--gray-400); letter-spacing:0.08em; text-transform:uppercase; }
 .nav-links { list-style:none; display:flex; align-items:center; gap:2rem; }
 .nav-links a { color:var(--gray-300); text-decoration:none; font-weight:500; font-size:0.94rem; position:relative; padding:0.5rem 0; transition:color 0.2s; }
-.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--lilian-cyan); transition:width 0.25s; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--vanora-cyan); transition:width 0.25s; }
 .nav-links a:hover { color:var(--white); } .nav-links a:hover::after { width:100%; }
-.nav-links a.active { color:var(--lilian-cyan); } .nav-links a.active::after { width:100%; }
-.nav-cta { background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.2s; }
+.nav-links a.active { color:var(--vanora-cyan); } .nav-links a.active::after { width:100%; }
+.nav-cta { background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)) !important; color:var(--white) !important; padding:0.6rem 1.2rem !important; border-radius:10px; font-weight:600 !important; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.2s; }
 .nav-cta:hover { transform:translateY(-1px); box-shadow:0 8px 22px rgba(0,102,255,0.42); }
 .nav-cta::after { display:none !important; }
-.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--lilian-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
+.nav-audit { border:1px solid rgba(0,212,255,0.4) !important; color:var(--vanora-cyan) !important; padding:0.55rem 1rem !important; border-radius:10px; font-weight:600 !important; font-size:0.86rem !important; }
 .nav-audit:hover { background:rgba(0,212,255,0.08); } .nav-audit::after { display:none !important; }
 .menu-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer; }
 
@@ -51,27 +51,27 @@ nav#navbar { position:sticky; top:0; z-index:100; background:rgba(11,20,55,0.92)
 .hero { padding:4.5rem 0 3rem; position:relative; overflow:hidden; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,102,255,0.18) 0%,transparent 60%), var(--navy-900); }
 .hero::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:0.4; background-image:linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%); }
 .hero-inner { position:relative; z-index:2; text-align:center; max-width:780px; margin:0 auto; }
-.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--lilian-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
-.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--lilian-cyan); box-shadow:0 0 10px var(--lilian-cyan); }
+.eyebrow { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 1rem; border-radius:100px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); color:var(--vanora-cyan); font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--vanora-cyan); box-shadow:0 0 10px var(--vanora-cyan); }
 h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; color:var(--white); line-height:1.1; margin-bottom:1.25rem; letter-spacing:-0.025em; }
-h1 span { color:var(--lilian-cyan); }
+h1 span { color:var(--vanora-cyan); }
 .hero-sub { font-size:clamp(1.05rem,1.6vw,1.2rem); color:var(--gray-300); line-height:1.6; }
 
 /* FEATURED ARTICLE */
 .featured-section { padding:3.5rem 0; }
 .featured-card { background:rgba(11,20,55,0.6); border:1px solid rgba(0,212,255,0.2); border-radius:24px; padding:2.5rem; position:relative; overflow:hidden; }
-.featured-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--lilian-blue),var(--lilian-cyan),var(--success)); }
-.featured-tag { display:inline-block; padding:0.35rem 0.85rem; border-radius:100px; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
+.featured-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--vanora-blue),var(--vanora-cyan),var(--success)); }
+.featured-tag { display:inline-block; padding:0.35rem 0.85rem; border-radius:100px; background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)); color:var(--white); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.25rem; }
 .featured-meta { display:flex; flex-wrap:wrap; gap:1rem; font-size:0.82rem; color:var(--gray-400); margin-bottom:1rem; }
-.featured-meta span strong { color:var(--lilian-cyan); }
+.featured-meta span strong { color:var(--vanora-cyan); }
 .featured-card h2 { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
 .featured-lede { font-size:1.05rem; color:var(--gray-300); line-height:1.7; margin-bottom:1.5rem; max-width:760px; }
-.featured-cta { display:inline-flex; align-items:center; gap:0.4rem; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.25s; }
+.featured-cta { display:inline-flex; align-items:center; gap:0.4rem; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem; box-shadow:0 4px 14px rgba(0,102,255,0.3); transition:all 0.25s; }
 .featured-cta:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,102,255,0.45); }
 
 /* GRID */
 .grid-section { padding:3rem 0 5rem; border-top:1px solid rgba(255,255,255,0.05); }
-.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--lilian-cyan); margin-bottom:0.6rem; }
+.section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--vanora-cyan); margin-bottom:0.6rem; }
 .section-title { font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; letter-spacing:-0.02em; }
 .section-sub { font-size:1rem; color:var(--gray-400); max-width:680px; margin-bottom:2.25rem; }
 .insights-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
@@ -79,14 +79,14 @@ h1 span { color:var(--lilian-cyan); }
 .insight-card { padding:2rem; background:rgba(11,20,55,0.55); border:1px solid rgba(255,255,255,0.06); border-radius:18px; text-decoration:none; transition:all 0.3s; display:flex; flex-direction:column; gap:0.85rem; position:relative; }
 .insight-card:hover { transform:translateY(-3px); border-color:rgba(0,212,255,0.25); box-shadow:0 12px 40px rgba(0,0,0,0.3); }
 .insight-tag { display:inline-block; align-self:flex-start; padding:0.3rem 0.75rem; border-radius:100px; font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
-.tag-revops { background:rgba(0,212,255,0.12); color:var(--lilian-cyan); border:1px solid rgba(0,212,255,0.25); }
+.tag-revops { background:rgba(0,212,255,0.12); color:var(--vanora-cyan); border:1px solid rgba(0,212,255,0.25); }
 .tag-strategy { background:rgba(124,58,237,0.12); color:#A78BFA; border:1px solid rgba(124,58,237,0.25); }
 .tag-ai { background:rgba(16,185,129,0.12); color:var(--success); border:1px solid rgba(16,185,129,0.25); }
 .tag-enterprise { background:rgba(245,158,11,0.12); color:var(--warning); border:1px solid rgba(245,158,11,0.25); }
 .insight-meta { font-size:0.78rem; color:var(--gray-500); }
 .insight-card h3 { font-size:1.25rem; font-weight:700; color:var(--white); line-height:1.3; letter-spacing:-0.01em; }
 .insight-card p { font-size:0.94rem; color:var(--gray-400); line-height:1.6; flex:1; }
-.insight-card .read-more { color:var(--lilian-cyan); font-weight:600; font-size:0.88rem; display:inline-flex; align-items:center; gap:0.3rem; }
+.insight-card .read-more { color:var(--vanora-cyan); font-weight:600; font-size:0.88rem; display:inline-flex; align-items:center; gap:0.3rem; }
 .coming-soon-overlay { position:absolute; top:1rem; right:1rem; padding:0.3rem 0.65rem; background:rgba(245,158,11,0.15); color:var(--warning); border:1px solid rgba(245,158,11,0.3); border-radius:100px; font-size:0.65rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; }
 
 /* SUBSCRIBE */
@@ -96,7 +96,7 @@ h1 span { color:var(--lilian-cyan); }
 .subscribe-card p { font-size:1rem; color:var(--gray-300); max-width:560px; margin:0 auto 1.5rem; line-height:1.6; }
 .subscribe-card .channels { display:flex; justify-content:center; flex-wrap:wrap; gap:0.85rem; }
 .channel-pill { padding:0.85rem 1.5rem; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--white); text-decoration:none; font-weight:600; font-size:0.92rem; display:inline-flex; align-items:center; gap:0.5rem; transition:all 0.25s; }
-.channel-pill:hover { background:rgba(255,255,255,0.08); border-color:var(--lilian-cyan); transform:translateY(-2px); }
+.channel-pill:hover { background:rgba(255,255,255,0.08); border-color:var(--vanora-cyan); transform:translateY(-2px); }
 
 /* FOOTER */
 footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,255,255,0.05); }
@@ -107,10 +107,10 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
 .footer-section ul { list-style:none; }
 .footer-section ul li { margin-bottom:0.65rem; }
 .footer-section a { color:var(--gray-400); text-decoration:none; transition:color 0.2s; font-size:0.9rem; }
-.footer-section a:hover { color:var(--lilian-cyan); }
+.footer-section a:hover { color:var(--vanora-cyan); }
 .footer-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 1.5rem 0; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.85rem; color:var(--gray-500); }
 
-@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--lilian-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
+@media (max-width:980px) { .menu-toggle { display:block; } .nav-links { position:fixed; top:0; left:-100%; width:100%; height:100vh; flex-direction:column; background:var(--vanora-navy); padding:5rem 2rem 2rem; transition:left 0.3s; gap:0; } .nav-links.active { left:0; } .nav-links li { width:100%; padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-links a { font-size:1.1rem; } .nav-links a::after { display:none; } }
 
 /* ───── DROPDOWN MENUS ───── */
 .nav-dropdown { position: relative; }
@@ -151,7 +151,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
   transition: background 0.15s, color 0.15s;
 }
 .nav-submenu a::after { display: none !important; }
-.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--lilian-cyan) !important; }
+.nav-submenu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--vanora-cyan) !important; }
 .nav-submenu a strong { color: var(--white); font-weight: 600; }
 .nav-sub-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 0.4rem 0.5rem; pointer-events: none; }
 .nav-soon { font-size: 0.6rem; padding: 0.15rem 0.45rem; background: rgba(245,158,11,0.15); color: var(--warning, #F59E0B); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-left: 0.5rem; }
@@ -283,7 +283,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
     </div>
 
     <div style="font-size:1.05rem; color:var(--gray-200); line-height:1.85;">
-      <p style="font-size:1.2rem; color:var(--gray-100); margin-bottom:1.5rem; padding-left:1rem; border-left:3px solid var(--lilian-cyan);">
+      <p style="font-size:1.2rem; color:var(--gray-100); margin-bottom:1.5rem; padding-left:1rem; border-left:3px solid var(--vanora-cyan);">
         <strong style="color:var(--white);">The premise:</strong> Most B2B companies collect mountains of CRM data they never act on. The cost isn't the wasted data — it's the closed deals they never knew were possible.
       </p>
 
@@ -313,7 +313,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
       <p style="margin-bottom:1.25rem;">The system that turns wasted CRM data into pipeline isn't a tool. It's a 4-stage operating model that forces every data point into one of four buckets — and routes it accordingly.</p>
 
       <div style="background:rgba(0,212,255,0.04); border:1px solid rgba(0,212,255,0.18); border-radius:14px; padding:1.5rem; margin:1.5rem 0;">
-        <h3 style="color:var(--lilian-cyan); font-size:1.05rem; margin-bottom:1rem;">📐 The 4 Buckets</h3>
+        <h3 style="color:var(--vanora-cyan); font-size:1.05rem; margin-bottom:1rem;">📐 The 4 Buckets</h3>
         <ol style="list-style:decimal inside; color:var(--gray-200);">
           <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Trigger data</strong> — fires immediate actions (intent crossing threshold, dormant account waking up). Routes to: SDR Slack alert.</li>
           <li style="margin-bottom:0.85rem;"><strong style="color:var(--white);">Score data</strong> — updates probability rankings (engagement velocity, fit signals). Routes to: scoring engine.</li>
@@ -344,7 +344,7 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
         <li><strong style="color:var(--white);">Wire up the alerts before you wire up the dashboards.</strong> A 90-second Slack alert beats a beautiful weekly dashboard every time.</li>
       </ol>
 
-      <p style="margin-bottom:1.25rem;">If you'd like a structural audit of your own CRM data flow, that's literally what our <a href="https://audit.lilianconsult.com" style="color:var(--lilian-cyan); text-decoration:underline;">free Revenue Audit</a> does. Or run our <a href="/calculator.html" style="color:var(--lilian-cyan); text-decoration:underline;">leak calculator</a> if you want a quick number for what this is costing you.</p>
+      <p style="margin-bottom:1.25rem;">If you'd like a structural audit of your own CRM data flow, that's literally what our <a href="https://audit.vanorapartnersengine.com" style="color:var(--vanora-cyan); text-decoration:underline;">free Revenue Audit</a> does. Or run our <a href="/calculator.html" style="color:var(--vanora-cyan); text-decoration:underline;">leak calculator</a> if you want a quick number for what this is costing you.</p>
 
       <p style="margin-bottom:1.25rem; color:var(--gray-400); font-style:italic;">The $4.6M sitting invisible in your CRM right now? It's still there. You just need a system that sees it.</p>
 
@@ -352,8 +352,8 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
         <h3 style="color:var(--white); font-size:1.2rem; margin-bottom:0.75rem;">Like this analysis?</h3>
         <p style="color:var(--gray-300); margin-bottom:1.25rem;">Subscribe to receive each new article direct to your inbox — typically once or twice a month, no fluff.</p>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <a href="https://lilianconsult.substack.com" style="display:inline-block; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--lilian-blue),var(--lilian-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem;">Subscribe on Substack →</a>
-          <a href="https://medium.com/@lilianconsult" style="display:inline-block; padding:0.85rem 1.5rem; background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem;">Follow on Medium →</a>
+          <a href="https://vanorapartnersengine.substack.com" style="display:inline-block; padding:0.85rem 1.5rem; background:linear-gradient(135deg,var(--vanora-blue),var(--vanora-cyan)); color:var(--white); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem;">Subscribe on Substack →</a>
+          <a href="https://medium.com/@vanorapartnersengine" style="display:inline-block; padding:0.85rem 1.5rem; background:rgba(255,255,255,0.06); color:var(--white); border:1px solid rgba(255,255,255,0.18); border-radius:10px; text-decoration:none; font-weight:600; font-size:0.92rem;">Follow on Medium →</a>
         </div>
       </div>
 
@@ -368,9 +368,9 @@ footer { background:#050813; padding:4rem 0 2rem; border-top:1px solid rgba(255,
       <h2>Get New Articles First</h2>
       <p>Each new piece of long-form analysis goes to subscribers 1 week before it appears here. Choose your preferred channel:</p>
       <div class="channels">
-        <a href="https://lilianconsult.substack.com" class="channel-pill">📨 Substack</a>
-        <a href="https://medium.com/@lilianconsult" class="channel-pill">📝 Medium</a>
-        <a href="https://www.linkedin.com/company/lilianconsult" class="channel-pill">💼 LinkedIn</a>
+        <a href="https://vanorapartnersengine.substack.com" class="channel-pill">📨 Substack</a>
+        <a href="https://medium.com/@vanorapartnersengine" class="channel-pill">📝 Medium</a>
+        <a href="https://www.linkedin.com/company/vanorapartnersengine" class="channel-pill">💼 LinkedIn</a>
       </div>
     </div>
   </div>
